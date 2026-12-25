@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 
+import numpy as np
 import pytest
 
 pytest_plugins = ["pytester"]
@@ -190,6 +191,8 @@ SAME_RESULT = {
 
 @pytest.mark.parametrize("name", SAME_RESULT)
 def test_recording_does_not_change_the_result(pytester, name):
+    if name == "warnings that are counted" and tuple(map(int, np.__version__.split(".")[:2])) < (2, 3):
+        pytest.skip("older numpy refuses this comparison by itself")
     pytester.makepyfile(test_it=SAME_RESULT[name])
     pytester.runpytest_subprocess(*RUN).assert_outcomes(passed=1)
     pytester.runpytest_subprocess(*RUN, "--moved-out", "a.npz").assert_outcomes(passed=1)
