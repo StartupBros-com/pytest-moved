@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The versions in pyproject.toml are the oldest ones this plugin still works with. Raising them would lock out the older setups it is meant to compare.",
+  "packageRules": [{ "matchManagers": ["pep621"], "enabled": false }]
+}
