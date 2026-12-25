@@ -7,7 +7,7 @@
 random, not moved, and is left out.
 
 Random answers get their own check. `--rerun tests.txt` writes down the tests that hold one, or that hold a number that moved.
-Run only those with `pytest @tests.txt --moved-seed 1`, `2`, `3`... on both setups and pass the recordings back. A number that
+Run only those with `pytest --moved-only tests.txt --moved-seed 1`, `2`, `3`... on both setups and pass the recordings back. A number that
 other random draws change is judged by its spread: it moved only if all the draws before lie on one side of all the draws after.
 The numbers beside it that don't change with the draw are still compared as they are.
 
@@ -121,14 +121,14 @@ def spread(key, befores, afters, least=8):
     Otherwise (verdict, size). "moved": an entry that no draw changes is different now, an entry that the draws do change has all
     its values from before on one side of all its values from after (with a gap between them if it is one of many, see `_gap`),
     the same holds for the average or the typical size of those entries, or numbers are missing on one side only.
-    "small": it moved, by 0.1% or less. "inside": neither. "too few": fewer than `least` draws got to this line.
+    "small": it moved, by 0.1% or less. "inside": neither. "unjudged": fewer than `least` draws got to this line.
     """
     random, few, size, apart = False, False, 0.0, False
     limit = key[2] in LIMITS
     sides = {s for r in (*befores, *afters) for s in r.get(key, ())}
     runs = [[r[key] for r in one if key in r] for one in (befores, afters)]
     if min(map(len, runs)) < least:
-        return ("too few", 0.0) if any(runs) else None
+        return ("unjudged", 0.0) if any(runs) else None
     big = _size(*(v for one in runs for r in one for s, v in r.items() if not s.endswith(" size")))
     for side in sorted(sides):
         got = [[r[side] for r in one if side in r] for one in runs]
@@ -176,7 +176,7 @@ def spread(key, befores, afters, least=8):
             apart = True
             size = max(size, float(np.max(_entries(v[0].mean(0), v[1].mean(0), max(np.abs(v[0]).max(), np.abs(v[1]).max()))[clear])))
     if not random:
-        return ("too few", 0.0) if few else None
+        return ("unjudged", 0.0) if few else None
     return ("moved" if size > REPORT else "small" if apart else "inside"), size
 
 
@@ -239,7 +239,8 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
     if seeds_before and seeds_after:
         befores, afters = [load(f)[1] for f in seeds_before], [as_before(load(f)[1]) for f in seeds_after]
         for k in [*random, *(k for s, k, *_ in rows if s > REPORT)]:
-            verdict = spread(k, befores, afters)
+            # A number that differs between two runs of one setup, and not from seed to seed, is random in a way nothing here can judge.
+            verdict = spread(k, befores, afters) or (("unjudged", 0.0) if k in random else None)
             if verdict:
                 drawn[k] = verdict
         rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] not in ("inside", "small")]
@@ -272,7 +273,7 @@ def main():
         with open(a.rerun, "w") as fh:
             fh.writelines(t + "\n" for t in r["rerun"])
     level = {t: sum(s > t for s, *_ in r["moved"]) for t in (0, 1e-9, 1e-6, 1e-3, 1e-2)}
-    judged = {v: sorted(((size, k) for k, (w, size) in r["drawn"].items() if w == v), key=lambda x: -x[0]) for v in ("inside", "small", "moved", "too few")}
+    judged = {v: sorted(((size, k) for k, (w, size) in r["drawn"].items() if w == v), key=lambda x: -x[0]) for v in ("inside", "small", "moved", "unjudged")}
     if a.json:
         lists = {k: r[k] for k in ("unreadable", "near_zero", "gone")} | {"reordered": [k for _, k, *_ in r["reordered"]]}
         out = {k: v for k, v in r.items() if k not in ("moved", "drawn", "lines", "edited", *lists)} | {"edited": len(r["edited"])}
@@ -310,10 +311,10 @@ def report(r, level, judged, a):
         i = int(sizes[side].argmax())
         print(f"  {100 * s:9.4g}%  {x[side][i]:.8g} -> {y[side][i]:.8g}\n{'':12}{at(k)}")
     if r["drawn"]:
-        same, small, moved, few = (len(judged[v]) for v in ("inside", "small", "moved", "too few"))
-        print(f"Random answers, judged by {len(a.seeds_before)} draws on each side: {same} the same within their spread, {small} moved by 0.1% or less, {moved} by more, {few} with too few draws to tell.")
+        same, small, moved, few = (len(judged[v]) for v in ("inside", "small", "moved", "unjudged"))
+        print(f"Random answers, judged by {len(a.seeds_before)} draws on each side: {same} the same within their spread, {small} moved by 0.1% or less, {moved} by more, {few} that could not be judged.")
         for size, k in judged["moved"][:a.top]:
-            print(f"  {100 * size:9.4g}%  {at(k)}")
+            print(f"      changed  {at(k)}" if size == float("inf") else f"  {100 * size:9.4g}%  {at(k)}")
     if r["reordered"]:
         print(f"Same numbers, another order: {len(r['reordered'])}. Harmless in a loop, but a list matched by position can now mean something else:")
         for k in list(dict.fromkeys(k[:3] for _, k, *_ in r["reordered"]))[:a.top]:
