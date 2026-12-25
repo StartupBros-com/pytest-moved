@@ -275,6 +275,23 @@ def test_a_loop_that_runs_once_more_is_listed_not_moved(pytester):
     assert (r["recount"], r["gone"], r["level"]["0"]) == (1, 0, 1)  # y did move, and is still seen
 
 
+@pytest.mark.parametrize(("before", "after", "fails"), [
+    ([1.0, 2.0, 3.0], [1.0], True), ([1.0], [1.0, 999.0], True), ([1.0, 2.0, 3.0], [500.0, 600.0], True), ([1.0, 2.0], [1.0, 2.0, 2.0], False), ([1.0, 2.0], [1.0, 2.0, 2.0000001], False)])
+@pytest.mark.parametrize("other", ["", "    y = 7.0\n    assert y == 7.0\n"])
+def test_a_line_that_ran_more_or_fewer_times_is_always_listed(pytester, before, after, fails, other):
+    t = "def test_a():\n    for x in {}:\n        assert x > 0.5\n" + other
+    r = twice(pytester, t.format(before), t.format(after))
+    assert (r["recount"], r["gone"], r["level"]["0"]) == (1, 0, 0)
+    out = subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", "--fail-above", "1"], capture_output=True, text=True)
+    assert "ran a different number of times, so their numbers can't be matched: 1" in out.stdout and "assert x > 0.5" in out.stdout
+    assert (out.returncode != 0) == fails and ("holds numbers the other side doesn't have" in out.stderr) == fails
+
+
+def test_one_of_two_identical_lines_that_is_removed_is_listed(pytester):
+    t = "def test_a():\n    r = 1.0\n    assert r > 0\n    r = 2.0\n{}"
+    assert twice(pytester, t.format("    assert r > 0\n"), t.format(""))["recount"] == 1
+
+
 def test_a_line_replaced_by_another_one_is_gone_not_moved(pytester):
     t = "def test_a():\n    n_rows, p = 12, 0.01\n    assert {}\n"
     r = twice(pytester, t.format("n_rows > 0"), t.format("p < 0.05"))
