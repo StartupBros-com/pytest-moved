@@ -385,7 +385,7 @@ def test_it_says_so_when_plain_asserts_are_not_recorded(pytester):
     with_it.stdout.no_fnmatch_line("moved: pytest passed on no*")
 
 
-def drawn(pytester, before, after, draws=8):
+def drawn(pytester, before, after, draws=10):
     """Record both versions once, then the tests that ask for it with other seeds, as the README says."""
     def record(source, name, *args):
         pytester.makepyfile(test_it=source)
@@ -417,6 +417,38 @@ DRAW = {
     "python": "[random.Random(42).gauss({}, 0.1) for _ in range(50)]",
     "python seed": "(random.seed(42), [random.gauss({}, 0.1) for _ in range(50)])[1]",
 }
+
+
+def test_a_random_answer_with_too_few_draws_is_listed_and_not_called_moved(pytester):
+    """The odds are worked out for 10 draws a side. With 8, a random answer falls apart into before and after 14 times as often."""
+    t = "import numpy as np\ndef test_mean():\n    y = np.random.default_rng(1).normal({}, 0.1, 50).mean(); assert y > 0\n"
+    first, r = drawn(pytester, t.format(1.0), t.format(3.0), draws=9)
+    assert first["level"]["0.001"] == 1
+    assert [v for _, v, _ in r["drawn"]] == ["unjudged"] and r["level"]["0.001"] == 0 and r["undecided"] == 1
+    seeds = [f"{x}{i}.npz" for x in "ab" for i in range(1, 10)]
+    out = subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", "--seeds-before", *seeds[:9], "--seeds-after", *seeds[9:], "--fail-above", "1"], capture_output=True, text=True, cwd=pytester.path)
+    assert "9 draws before and 9 after" in out.stdout and "Could not be judged" in out.stdout and "test_it.py::test_mean" in out.stdout.split("Could not be judged")[1]
+    assert out.returncode and "too few draws" in out.stderr
+
+
+@pytest.mark.parametrize("draws", [1, 9])
+def test_an_unseeded_answer_with_too_few_draws_does_not_pass_the_check(pytester, draws):
+    t = "import numpy as np\ndef test_mean():\n    y = np.random.default_rng().normal({}, 0.1, 50).mean(); assert y > 0\n"
+    def record(m, name, *args):
+        pytester.makepyfile(test_it=t.format(m))
+        pytester.runpytest_subprocess(*RUN, "--moved-out", name, *args)
+        return name
+    base = [record(1, "a.npz"), record(3, "b.npz"), "--again", record(1, "a_.npz"), "--again-after", record(3, "b_.npz")]
+    seeds = [[record(m, f"{n}{i}.npz", "--moved-seed", str(i)) for i in range(1, draws + 1)] for n, m in (("a", 1), ("b", 3))]
+    out = subprocess.run([sys.executable, "-m", "moved", *base, "--seeds-before", *seeds[0], "--seeds-after", *seeds[1], "--fail-above", "1"], capture_output=True, text=True, cwd=pytester.path)
+    assert "1 that could not be judged" in out.stdout
+    assert out.returncode and "too few draws" in out.stderr
+
+
+def test_a_fixed_answer_counts_as_moved_however_few_draws_got_to_it(pytester):
+    t = "import numpy as np\ndef test_both():\n    y = np.random.default_rng(1).normal(1, 0.1, 50).mean(); assert y > 0\n    x = {}; assert x < 9\n"
+    _, r = drawn(pytester, t.format(1.0), t.format(3.0), draws=9)
+    assert r["level"]["0.001"] == 1 and "x < 9" in r["top"][0]["where"]
 
 
 @pytest.mark.parametrize("how", DRAW)

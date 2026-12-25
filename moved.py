@@ -115,21 +115,26 @@ def _gap(m):
     return float(np.interp(np.log(m), np.log([2, 7, 18, 48, 113, 260, 1600, 9000]), [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1]))
 
 
+def _differ(x, y):
+    """Are two draws of one comparison different by more than rounding?"""
+    return x.keys() != y.keys() or any(v.shape != y[s].shape or not np.allclose(v, y[s], rtol=1e-9, atol=0, equal_nan=True) for s, v in x.items())
+
+
 @np.errstate(all="ignore")
-def spread(key, befores, afters, least=8):
+def spread(key, befores, afters, least=10):
     """What other random draws say about one comparison: None if they give the same numbers each time, so it isn't random.
 
     Otherwise (verdict, size). "moved": an entry that no draw changes is different now, an entry that the draws do change has all
     its values from before on one side of all its values from after (with a gap between them if it is one of many, see `_gap`),
     the same holds for the average or the typical size of those entries, or numbers are missing on one side only.
-    "small": it moved, by 0.1% or less. "inside": neither. "unjudged": fewer than `least` draws got to this line.
+    "small": it moved, by 0.1% or less. "inside": neither. "unjudged": it is random, and fewer than `least` draws got to this line.
     """
     random, few, size, apart = False, False, 0.0, False
     limit = key[2] in LIMITS
     sides = {s for r in (*befores, *afters) for s in r.get(key, ())}
     runs = [[r[key] for r in one if key in r] for one in (befores, afters)]
     if min(map(len, runs)) < least:
-        return ("unjudged", 0.0) if any(runs) else None
+        return ("unjudged", 0.0) if any(_differ(x, one[0]) for one in runs for x in one[1:]) else None
     big = _size(*(v for one in runs for r in one for s, v in r.items() if not s.endswith(" size")))
     for side in sorted(sides):
         got = [[r[side] for r in one if side in r] for one in runs]
@@ -259,18 +264,22 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
             rows.append((s, k, a, b))
     rows.sort(key=lambda r: -r[0])
     rerun = sorted({k[0] for k in random} | {k[0] for s, k, *_ in rows if s > REPORT})
-    drawn = {}
+    drawn, undecided = {}, []
     if seeds_before and seeds_after:
         befores, afters = [load(f)[1] for f in seeds_before], [as_before(load(f)[1]) for f in seeds_after]
         for k in [*random, *(k for s, k, *_ in rows if s > REPORT)]:
             # A number that differs between two runs of one setup, and not from seed to seed, is random in a way nothing here can judge.
-            verdict = k[:3] not in uneven and spread(k, befores, afters) or (("unjudged", 0.0) if k in random else None)
-            if verdict:
-                drawn[k] = verdict
-        rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] not in ("inside", "small")]
+            verdict = k[:3] not in uneven and spread(k, befores, afters)
+            few = min(sum(k in r for r in one) for one in (befores, afters)) < 10
+            if verdict and verdict[0] == "unjudged" or not verdict and k in random and few and k[:3] not in uneven:  # more draws would settle it
+                undecided.append((shift(da[k], db[k], k[2]) or 0.0 if k in da and k in db else 0.0, k))
+            if verdict or k in random:
+                drawn[k] = verdict or ("unjudged", 0.0)
+        undecided.sort(key=lambda x: -x[0])
+        rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] == "moved"]
     return {"rerun": rerun, "drawn": drawn, "edited": set(edited.values()), "lines": {**lines_b, **lines},
             "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone, "recount": [line for _, line in recount], "unmatched": max((far for far, _ in recount), default=0.0),
-            "reordered": order, "newly_failing": sorted(t for t, r in oa.items() if r == "passed" and ob.get(t) != "passed"), "moved": rows}
+            "reordered": order, "undecided": undecided, "newly_failing": sorted(t for t, r in oa.items() if r == "passed" and ob.get(t) != "passed"), "moved": rows}
 
 
 def _count(n, one, many=None):
@@ -299,7 +308,7 @@ def main():
     level = {t: sum(s > t for s, *_ in r["moved"]) for t in (0, 1e-9, 1e-6, 1e-3, 1e-2)}
     judged = {v: sorted(((size, k) for k, (w, size) in r["drawn"].items() if w == v), key=lambda x: -x[0]) for v in ("inside", "small", "moved", "unjudged")}
     if a.json:
-        lists = {k: r[k] for k in ("unreadable", "near_zero", "gone", "recount")} | {"reordered": [k for _, k, *_ in r["reordered"]]}
+        lists = {k: r[k] for k in ("unreadable", "near_zero", "gone", "recount")} | {q: [k for _, k, *_ in r[q]] for q in ("reordered", "undecided")}
         out = {k: v for k, v in r.items() if k not in ("moved", "drawn", "lines", "edited", *lists)} | {"edited": len(r["edited"])}
         print(json.dumps({**out, "drawn": [[name(k), *v] for k, v in r["drawn"].items()], **{k: len(v) for k, v in lists.items()}, "level": {str(k): v for k, v in level.items()},
                           "top": [{"shift": s, "where": name(k)} for s, k, *_ in r["moved"][:50]], **{f"{k}_where": [name(x) for x in v[:50]] for k, v in lists.items()}}))
@@ -309,6 +318,8 @@ def main():
         worst = max([s for s, *_ in r["moved"]] + [s for s, _ in judged["moved"]], default=0.0)
         if worst * 100 > a.fail_above:
             sys.exit(f"A number moved by more than {a.fail_above}%.")
+        if any(s * 100 > a.fail_above for s, _ in r["undecided"]):
+            sys.exit(f"A random number differs by more than {a.fail_above}%, and it has too few draws to say whether it moved. It needs 10 on each side.")
         if r["unmatched"] * 100 > a.fail_above:
             sys.exit("A line ran a different number of times and holds numbers the other side doesn't have, so nothing can be said about them.")
         if not r["comparisons"]:
@@ -323,7 +334,7 @@ def report(r, level, judged, a):
         note = f"\n{'':14}(this line was edited, so it may compare something else now)" if k[:3] in r["edited"] else ""
         return (f"{test}\n{'':14}{file}:{line}  {code}" if line else f"{test} ({text})") + note
 
-    if not (r["comparisons"] or r["newly_failing"] or r["gone"] or r["recount"]):
+    if not (r["comparisons"] or r["random_left_out"] or r["newly_failing"] or r["gone"] or r["recount"]):
         sys.exit("Nothing to compare: no test passed in both recordings with a number in it. Was the plugin on, and are these two runs of the same tests?")
     print(f"{_count(r['green_tests'], 'test')} passed before and after. {_count(r['comparisons'], 'comparison')}, {r['random_left_out']} random ones left out.")
     print(f"Moved by more than 0.1%: {level[1e-3]}.  By less: {level[0] - level[1e-3]}.")
@@ -338,9 +349,13 @@ def report(r, level, judged, a):
         print(f"  {100 * s:9.4g}%  {x[side][i]:.8g} -> {y[side][i]:.8g}\n{'':12}{at(k)}")
     if r["drawn"]:
         same, small, moved, few = (len(judged[v]) for v in ("inside", "small", "moved", "unjudged"))
-        print(f"Random answers, judged by {len(a.seeds_before)} draws on each side: {same} the same within their spread, {small} moved by 0.1% or less, {moved} by more, {few} that could not be judged.")
+        print(f"Random answers, judged by {len(a.seeds_before)} draws before and {len(a.seeds_after)} after: {same} the same within their spread, {small} moved by 0.1% or less, {moved} by more, {few} that could not be judged.")
         for size, k in judged["moved"][:a.top]:
             print(f"      changed  {at(k)}" if size == float("inf") else f"  {100 * size:9.4g}%  {at(k)}")
+        if judged["unjudged"]:
+            print("Could not be judged, because fewer than 10 draws on a side got to it or no seed controls it:")
+            for test in list(dict.fromkeys(k[0] for _, k in judged["unjudged"]))[:a.top]:
+                print(f"{'':12}{test}")
     if r["reordered"]:
         print(f"Same numbers, another order: {len(r['reordered'])}. Harmless in a loop, but a list matched by position can now mean something else:")
         for k in list(dict.fromkeys(k[:3] for _, k, *_ in r["reordered"]))[:a.top]:

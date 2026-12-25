@@ -35,7 +35,7 @@ library_case pastas tests/test_model.py "test_to_file_and_load or test_copy"
 echo "== scikit-posthocs, branch before the fix against branch after it, tests as they stood before the fix"
 P=f59c84509515a4562f37a9048e0eeaf35f7af9c9; F=58bd852128f2dfac6e95e4695d0e1b7974b248f2
 [ -d sp ] || git clone -q https://github.com/maximtrp/scikit-posthocs sp
-cd sp; git config user.email a@example.invalid; git config user.name x; git -c advice.detachedHead=false checkout -qf $P; git branch -qf before $P
+cd sp || exit 1; git config user.email a@example.invalid; git config user.name x; git -c advice.detachedHead=false checkout -qf $P; git branch -qf before $P
 git checkout -qB after $F; git rm -rq tests; git checkout -q $P -- tests; git commit -qm "the fix, with the old tests"
 cd ..; [ -f drift-env/.ok ] || { uv venv -q --clear --python 3.12 drift-env; uv pip install -q --python drift-env/bin/python pytest==8.4.1 pytest-drift==0.1.17 numpy scipy statsmodels "pandas<3" seaborn matplotlib && touch drift-env/.ok; }
 cd sp; echo "== the tests as they are"

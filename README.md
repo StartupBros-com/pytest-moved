@@ -71,7 +71,7 @@ pytest --moved-only tests.txt -o enable_assertion_pass_hook=true --moved-seed $N
 moved before.npz after.npz --seeds-before before?*.npz --seeds-after after?*.npz
 ```
 
-`--moved-seed` shifts the whole-number seeds given to numpy and to Python's `random`, the ones inside libraries included. A random answer counts as moved only when all 10 draws before lie on one side of all 10 draws after. In a long array, where one number out of many could do that by luck, there also has to be a gap between them. If nothing really changed, that happens about once in 20,000 comparisons at most, unless the answer jumps between two far values. Numbers that are missing (NaN) on one side only always count. Numbers beside it that no draw changes are still compared as they are.
+`--moved-seed` shifts the whole-number seeds given to numpy and to Python's `random`, the ones inside libraries included. A random answer counts as moved only when all 10 draws before lie on one side of all 10 draws after. In a long array, where one number out of many could do that by luck, there also has to be a gap between them. If nothing really changed, that happens about once in 20,000 comparisons at most, unless the answer jumps between two far values. With fewer draws luck does it more often, so a random answer that fewer than 10 draws a side got to is listed as one that couldn't be judged. `--fail-above` still fails on such a number if it differs, and says why. Numbers that are missing (NaN) on one side only always count. Numbers beside it that no draw changes are still compared as they are.
 
 ## What it reads
 
@@ -105,9 +105,9 @@ This version then ran on 100 research packages. Each stayed at its last release 
 - 202,761 tests pass before and after, and hold 901,475 comparisons.
 - 68 of those tests hold a number that moved by more than 0.1%, in 17 packages.
 - In 4 of them the answer is wrong (3 causes, the ones reported above). In 40 a real answer moved. 22 aren't results: file sizes, thread counts, rounding. 2 aren't settled.
-- 34,248 random numbers changed and stayed inside their usual spread, so they raised no alarm. 746 couldn't be judged.
+- 34,193 random numbers changed and stayed inside their usual spread, so they raised no alarm. 799 couldn't be judged.
 
-Those labels are one pass, by AI agents and me.
+AI agents made those labels in one pass, and no person has checked them yet.
 
 AI agents wrote most of this code, under my direction. The tests, the trial and the case above are there so you can check it without trusting them or me.
 
