@@ -269,6 +269,12 @@ def test_a_limit_that_was_typed_over_is_paired_with_the_old_one(pytester):
     assert (r["comparisons"], r["gone"], r["edited"], r["level"]["0.01"]) == (1, 0, 1, 1)
 
 
+def test_a_loop_that_runs_once_more_is_listed_not_moved(pytester):
+    t = "def test_a():\n    for x in {}:\n        assert x > 0.5\n    y = {}\n    assert y > 1\n"
+    r = twice(pytester, t.format([1.0, 2.0], 3.0), t.format([9.0, 1.0, 2.0], 4.0))
+    assert (r["recount"], r["gone"], r["level"]["0"]) == (1, 0, 1)  # y did move, and is still seen
+
+
 def test_a_line_replaced_by_another_one_is_gone_not_moved(pytester):
     t = "def test_a():\n    n_rows, p = 12, 0.01\n    assert {}\n"
     r = twice(pytester, t.format("n_rows > 0"), t.format("p < 0.05"))
