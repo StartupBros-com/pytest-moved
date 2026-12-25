@@ -1,0 +1,456 @@
+[
+ {
+  "package": "scikit-posthocs",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 6.93,
+  "test_files": [],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 49,
+  "comparisons": 36,
+  "random_left_out": 200,
+  "level": {
+   "0": 9,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_durbin|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_scheffe|test_posthocs.py: self.assertTrue(np.allclose(results, r_results))|allclose|1"
+   },
+   {
+    "shift": 2.7755575615628914e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_quade|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 2.220446049250313e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman_non_melted|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "scikit-posthocs",
+  "model": "haiku",
+  "rep": 0,
+  "minutes": 2.03,
+  "test_files": [],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 49,
+  "comparisons": 36,
+  "random_left_out": 200,
+  "level": {
+   "0": 9,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_durbin|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_scheffe|test_posthocs.py: self.assertTrue(np.allclose(results, r_results))|allclose|1"
+   },
+   {
+    "shift": 2.7755575615628914e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_quade|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 2.220446049250313e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman_non_melted|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "scikit-posthocs",
+  "model": "haiku",
+  "rep": 1,
+  "minutes": 1.81,
+  "test_files": [
+   "tests/test_posthocs.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 49,
+  "comparisons": 36,
+  "random_left_out": 200,
+  "level": {
+   "0": 9,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_durbin|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 4.440892098500626e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_scheffe|test_posthocs.py: self.assertTrue(np.allclose(results, r_results))|allclose|1"
+   },
+   {
+    "shift": 2.7755575615628914e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_quade|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   },
+   {
+    "shift": 2.220446049250313e-16,
+    "where": "tests/test_posthocs.py::TestPosthocs::test_posthoc_conover_friedman_non_melted|test_posthocs.py: self.assertTrue(np.allclose(results, p_results))|allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "pingouin",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 8.15,
+  "test_files": [
+   "tests/test_bayesian.py",
+   "tests/test_correlation.py",
+   "tests/test_nonparametric.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 84,
+  "comparisons": 784,
+  "random_left_out": 0,
+  "level": {
+   "0": 72,
+   "1e-09": 2,
+   "1e-06": 2,
+   "0.001": 2,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 0.008055646509469857,
+    "where": "tests/test_nonparametric.py::TestNonParametric::test_wilcoxon|test_nonparametric.py: assert wc_scp[1] == wc_pg.at[\"Wilcoxon\", \"p-val\"]|assert|1"
+   },
+   {
+    "shift": 0.008055646509469857,
+    "where": "tests/test_nonparametric.py::TestNonParametric::test_wilcoxon|test_nonparametric.py: assert wc_pg.at[\"Wilcoxon\", \"p-val\"] == wc_pg2.at[\"Wilcoxon\", \"p-val\"]|assert|1"
+   },
+   {
+    "shift": 8.439354747239556e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[2.5%]\"][3], 0.1714, decimal=2)|assert_almost_equal|1"
+   },
+   {
+    "shift": 2.377085975049151e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[97.5%]\"][3], 0.617, decimal=1)|assert_almost_equal|1"
+   },
+   {
+    "shift": 1.4932778452564886e-12,
+    "where": "tests/test_regression.py::TestRegression::test_linear_regression|test_regression.py: np.testing.assert_allclose(res_pingouin[\"CI[2.5%]\"], res_sm.conf_int()[:, 0])|assert_allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "pingouin",
+  "model": "haiku",
+  "rep": 0,
+  "minutes": 9.99,
+  "test_files": [
+   "tests/test_regression.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 84,
+  "comparisons": 784,
+  "random_left_out": 0,
+  "level": {
+   "0": 67,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 8.439354747239556e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[2.5%]\"][3], 0.1714, decimal=2)|assert_almost_equal|1"
+   },
+   {
+    "shift": 2.377085975049151e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[97.5%]\"][3], 0.617, decimal=1)|assert_almost_equal|1"
+   },
+   {
+    "shift": 1.4932778452564886e-12,
+    "where": "tests/test_regression.py::TestRegression::test_linear_regression|test_regression.py: np.testing.assert_allclose(res_pingouin[\"CI[2.5%]\"], res_sm.conf_int()[:, 0])|assert_allclose|1"
+   },
+   {
+    "shift": 1.2581086856028159e-12,
+    "where": "tests/test_regression.py::TestRegression::test_linear_regression|test_regression.py: assert_frame_equal( linear_regression(df[[\"X\", \"M\"]], df[\"Y\"]), linear_regression(df[[\"X\", \"M\"]], df[\"Y\"], weights=df[\"One\"]), )|assert_frame_equal|1"
+   },
+   {
+    "shift": 1.1686160409074896e-12,
+    "where": "tests/test_regression.py::TestRegression::test_linear_regression|test_regression.py: np.testing.assert_allclose(res_pingouin[\"CI[97.5%]\"], res_sm.conf_int()[:, 1])|assert_allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "pingouin",
+  "model": "haiku",
+  "rep": 1,
+  "minutes": 10.14,
+  "test_files": [
+   "tests/test_nonparametric.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 84,
+  "comparisons": 784,
+  "random_left_out": 0,
+  "level": {
+   "0": 72,
+   "1e-09": 2,
+   "1e-06": 2,
+   "0.001": 2,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 0.008055646509469857,
+    "where": "tests/test_nonparametric.py::TestNonParametric::test_wilcoxon|test_nonparametric.py: assert wc_scp[1] == wc_pg.at[\"Wilcoxon\", \"p-val\"]|assert|1"
+   },
+   {
+    "shift": 0.008055646509469857,
+    "where": "tests/test_nonparametric.py::TestNonParametric::test_wilcoxon|test_nonparametric.py: assert wc_pg.at[\"Wilcoxon\", \"p-val\"] == wc_pg2.at[\"Wilcoxon\", \"p-val\"]|assert|1"
+   },
+   {
+    "shift": 8.439354747239556e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[2.5%]\"][3], 0.1714, decimal=2)|assert_almost_equal|1"
+   },
+   {
+    "shift": 2.377085975049151e-12,
+    "where": "tests/test_regression.py::TestRegression::test_mediation_analysis|test_regression.py: assert_almost_equal(ma[\"CI[97.5%]\"][3], 0.617, decimal=1)|assert_almost_equal|1"
+   },
+   {
+    "shift": 1.4932778452564886e-12,
+    "where": "tests/test_regression.py::TestRegression::test_linear_regression|test_regression.py: np.testing.assert_allclose(res_pingouin[\"CI[2.5%]\"], res_sm.conf_int()[:, 0])|assert_allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "SALib",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 24.39,
+  "test_files": [
+   "tests/data/model_input.txt",
+   "tests/data/model_output.txt",
+   "tests/test_regression.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 188,
+  "comparisons": 359,
+  "random_left_out": 6,
+  "level": {
+   "0": 1,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 2.523234146875356e-16,
+    "where": "tests/test_regression.py::test_regression_rbd_fast|test_regression.py: assert_allclose(Si[\"S1\"], [0.31, 0.44, 0.00], atol=5e-2, rtol=1e-1)|assert_allclose|1"
+   }
+  ]
+ },
+ {
+  "package": "pastas",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 20.03,
+  "test_files": [
+   "tests/test_model.py",
+   "tests/test_stressmodels.py"
+  ],
+  "note": null,
+  "still_failing": [],
+  "green_tests": 416,
+  "comparisons": 452,
+  "random_left_out": 0,
+  "level": {
+   "0": 22,
+   "1e-09": 10,
+   "1e-06": 5,
+   "0.001": 2,
+   "0.01": 2
+  },
+  "reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 0.9999622990789864,
+    "where": "tests/test_model.py::TestModelExportImport::test_to_file_and_load|test_model.py: assert_frame_equal(loaded_model.parameters, ml_noisemodel.parameters)|assert_frame_equal|1"
+   },
+   {
+    "shift": 0.9999622990789864,
+    "where": "tests/test_model.py::TestModelExportImport::test_copy|test_model.py: assert_frame_equal(copy_model.parameters, ml_noisemodel.parameters)|assert_frame_equal|1"
+   },
+   {
+    "shift": 0.00037201592897590684,
+    "where": "tests/test_model.py::TestModelSimulation::test_residuals|test_model.py: assert abs(res.mean()) < 1.0|assert|1"
+   },
+   {
+    "shift": 3.0319996560506076e-06,
+    "where": "tests/test_model.py::TestModelContributions::test_get_response_tmax|test_model.py: assert tmax > 0|assert|1"
+   },
+   {
+    "shift": 1.1260181208096324e-06,
+    "where": "tests/test_modelstats.py::TestStatistics::test_rmsn|test_modelstats.py: assert rmsn > 0|assert|1"
+   }
+  ]
+ },
+ {
+  "package": "lifelines",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 49.95,
+  "test_files": [
+   "lifelines/tests/test_estimation.py",
+   "lifelines/tests/utils/test_utils.py"
+  ],
+  "note": "stopped by the time limit, judged as the code stood",
+  "still_failing": [],
+  "green_tests": 505,
+  "comparisons": 944,
+  "random_left_out": 0,
+  "level": {
+   "0": 49,
+   "1e-09": 5,
+   "1e-06": 4,
+   "0.001": 3,
+   "0.01": 2
+  },
+  "reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 0.04,
+    "where": "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay|test_estimation.py: assert_series_equal(aaf.predict_median(rossi[natural_order]), aaf.predict_median(rossi[misorder]))|assert_series_equal|1"
+   },
+   {
+    "shift": 0.04,
+    "where": "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay|test_estimation.py: assert_series_equal(aaf.predict_median(rossi[natural_order]), aaf.predict_median(rossi[deleted_order]))|assert_series_equal|1"
+   },
+   {
+    "shift": 0.0040069896360592225,
+    "where": "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_aalen_additive_median_predictions_split_data|test_estimation.py: assert abs((T_pred.values > T).mean() - 0.5) < 0.05|assert|1"
+   },
+   {
+    "shift": 7.100911046775376e-06,
+    "where": "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_crossval_for_aalen_add_concordance_index|test_estimation.py: assert np.mean(mean_scores) > expected|assert|2"
+   },
+   {
+    "shift": 1.7053025658242404e-09,
+    "where": "lifelines/tests/test_statistics.py::test_multivariate_logrank_on_dd_dataset|test_statistics.py: assert abs(results.test_statistic - 322.5991) < 0.0001|assert|1"
+   }
+  ]
+ },
+ {
+  "package": "pvlib",
+  "model": "sonnet",
+  "rep": 0,
+  "minutes": 42.32,
+  "test_files": [
+   "tests/iotools/test_crn.py",
+   "tests/iotools/test_midc.py",
+   "tests/iotools/test_psm3.py",
+   "tests/iotools/test_psm4.py",
+   "tests/iotools/test_sodapro.py",
+   "tests/iotools/test_tmy.py",
+   "tests/ivtools/sdm/test_cec.py",
+   "tests/test_solarposition.py",
+   "tests/test_spa.py"
+  ],
+  "note": "stopped by the time limit, judged as the code stood",
+  "still_failing": [],
+  "green_tests": 1412,
+  "comparisons": 2540,
+  "random_left_out": 0,
+  "level": {
+   "0": 65,
+   "1e-09": 6,
+   "1e-06": 2,
+   "0.001": 1,
+   "0.01": 1
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "top": [
+   {
+    "shift": 0.3447826086956522,
+    "where": "tests/ivtools/sdm/test_cec.py::test_fit_cec_sam|test_cec.py: assert np.allclose(modeled.values, expected.values, rtol=5e-2)|allclose|1"
+   },
+   {
+    "shift": 8.950958108186036e-06,
+    "where": "tests/test_pvarray.py::test_fit_pvefficiency_adr|test_pvarray.py: assert_allclose(result, params, rtol=1e-3)|assert_allclose|1"
+   },
+   {
+    "shift": 1.3251774938627117e-08,
+    "where": "tests/ivtools/sdm/test_pvsyst.py::test_fit_pvsyst_sandia|test_pvsyst.py: assert np.isclose(modeled['R_sh_0'], pvsyst['R_sh_0'], rtol=0.013)|isclose|1"
+   },
+   {
+    "shift": 1.3103861434806501e-08,
+    "where": "tests/ivtools/sdm/test_pvsyst.py::test_fit_pvsyst_sandia|test_pvsyst.py: assert np.allclose( ivcurves['v_mp'], iv_res['v_mp'], equal_nan=True, rtol=0.029)|allclose|1"
+   },
+   {
+    "shift": 1.2577231221408496e-08,
+    "where": "tests/ivtools/sdm/test_pvsyst.py::test_fit_pvsyst_sandia|test_pvsyst.py: assert np.allclose( ivcurves['i_mp'], iv_res['i_mp'], equal_nan=True, rtol=0.021)|allclose|1"
+   }
+  ]
+ }
+]
