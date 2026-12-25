@@ -16,8 +16,10 @@ set, swapped columns), numbers too close to zero for a relative size to mean any
 makes, and plain asserts whose text holds a different count of numbers.
 """
 import argparse
+import difflib
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -102,18 +104,27 @@ def _apart(x, y):
     return (x.max(0) < y.min(0)) | (y.max(0) < x.min(0))
 
 
+def _gap(m):
+    """How far apart the draws of one number among m must lie, as a share of how wide they are.
+
+    20 draws of an unchanged answer fall apart into the 10 before and the 10 after once in 92,378 times. Among many numbers one
+    of them will, so there the gap has to be wider. These widths keep the chance for the whole array at about 1 in 20,000 or less for flat,
+    bell-shaped and long-tailed draws. An answer that jumps between two far values can do it more often.
+    """
+    return float(np.interp(np.log(m), np.log([2, 7, 18, 48, 113, 260, 1600, 9000]), [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1]))
+
+
 @np.errstate(all="ignore")
 def spread(key, befores, afters, least=8):
     """What other random draws say about one comparison: None if they give the same numbers each time, so it isn't random.
 
     Otherwise (verdict, size). "moved": an entry that no draw changes is different now, an entry that the draws do change has all
-    its values from before on one side of all its values from after, or the same holds for the average or the typical size of
-    those entries. "small": it moved, by 0.1% or less. "inside": neither. "too few": fewer than `least` draws got to this line.
-
-    With 10 draws on each side, an answer that stayed the same is taken for moved less than once in 20,000. To keep that true
-    for a long array, one entry among many has to be further apart than either set of draws is wide.
+    its values from before on one side of all its values from after (with a gap between them if it is one of many, see `_gap`),
+    the same holds for the average or the typical size of those entries, or numbers are missing on one side only.
+    "small": it moved, by 0.1% or less. "inside": neither. "too few": fewer than `least` draws got to this line.
     """
     random, few, size, apart = False, False, 0.0, False
+    limit = key[2] in LIMITS
     sides = {s for r in (*befores, *afters) for s in r.get(key, ())}
     runs = [[r[key] for r in one if key in r] for one in (befores, afters)]
     if min(map(len, runs)) < least:
@@ -124,33 +135,42 @@ def spread(key, befores, afters, least=8):
         if min(map(len, got)) < least:
             few = True
             continue
-        lengths = [np.array([v.size for v in one], float) for one in got]
+        # How many numbers there are: written down for a sampled array, counted for the others.
+        lengths = [np.concatenate(one) if side.endswith(" size") else np.array([v.size for v in one], float) for one in got]
+        random |= any(np.ptp(x) > 0 for x in lengths)
+        if _apart(*lengths):
+            return "moved", float("inf")
+        if side.endswith(" size"):
+            continue
+        missing = [np.array([np.sum(~np.isfinite(v)) for v in one], float) for one in got]
+        random |= any(np.ptp(x) > 0 for x in missing)
+        if (missing[0].max() > 0) != (missing[1].max() > 0) or _apart(*missing):
+            return "moved", float("inf")
         if np.ptp(np.concatenate(lengths)):
-            random |= any(np.ptp(x) > 0 for x in lengths)
-            if _apart(*lengths):
-                return "moved", float("inf")
-            v = [np.array([[np.mean(f), np.sqrt(np.mean(f * f))] if (f := x[np.isfinite(x)]).size else [0.0, 0.0] for x in one]) for one in got]
+            loose = got
         else:
             x, y = (np.stack(one) for one in got)
-            finite = np.isfinite(x), np.isfinite(y)
-            if np.any(finite[0].all(0) & ~finite[1].any(0) | finite[1].all(0) & ~finite[0].any(0)):
+            ok = np.isfinite(x).all(0) & np.isfinite(y).all(0)
+            wide = np.maximum(np.ptp(x, 0), np.ptp(y, 0))
+            fixed, drawn = ok & (wide <= 1e-9 * big), ok & (wide > 1e-9 * big)
+            size = max(size, float(np.max(_entries(x[0], y[0], big, limit)[fixed], initial=0.0)))
+            stuck = ~ok & np.all([np.all((z == z[0]) | (np.isnan(z) & np.isnan(z[0])), 0) for z in (x, y)], 0)  # no draw changes it, and it is infinite or missing
+            here, there = np.isfinite(x), np.isfinite(y)
+            swapped = here.all(0) & ~there.any(0) | there.all(0) & ~here.any(0)  # always there before and never after, or the other way round
+            if np.any(swapped | stuck & (x[0] != y[0]) & ~(np.isnan(x[0]) & np.isnan(y[0]))):
                 return "moved", float("inf")
-            random |= any(np.any(f.any(0) & ~f.all(0)) for f in finite)
-            ok = finite[0].all(0) & finite[1].all(0)
-            x, y = x[:, ok], y[:, ok]
-            wide = np.maximum(np.ptp(x, 0), np.ptp(y, 0)) if x.size else np.zeros(0)
-            drawn = wide > 1e-9 * big
-            size = max(size, float(np.max(_entries(x[0], y[0], big, key[2] in LIMITS)[~drawn], initial=0.0)))
-            if not drawn.any():
+            fixed |= stuck
+            if fixed.all():
                 continue
             random = True
-            x, y, wide = x[:, drawn], y[:, drawn], wide[drawn]
-            gap = np.maximum(y.min(0) - x.max(0), x.min(0) - y.max(0))
-            clear = gap > (wide if drawn.sum() > 1 else 0)
-            if clear.any():
-                apart = True
-                size = max(size, float(np.max(_entries(x.mean(0), y.mean(0), big, key[2] in LIMITS)[clear])))
-            v = [np.stack([z.mean(1), np.sqrt((z * z).mean(1))], 1) for z in (x, y)]
+            loose = [[v[~fixed] for v in z] for z in (x, y)]
+            if drawn.any():
+                x, y, wide = x[:, drawn], y[:, drawn], wide[drawn]
+                clear = np.maximum(y.min(0) - x.max(0), x.min(0) - y.max(0)) > _gap(max(2, drawn.sum())) * wide
+                if clear.any():
+                    apart = True
+                    size = max(size, float(np.max(_entries(x.mean(0), y.mean(0), big, limit)[clear])))
+        v = [np.array([[np.mean(f), np.sqrt(np.mean(f * f))] if (f := z[np.isfinite(z)]).size else [0.0, 0.0] for z in one]) for one in loose]
         clear = _apart(*v)
         if clear.any():
             apart = True
@@ -163,7 +183,8 @@ def spread(key, befores, afters, least=8):
 def _edited(da, db, green):
     """Lines that were rewritten in between, such as an expected number typed over: {(test, new text, kind): the old one}.
 
-    In each test, the lines found on one side only are paired in the order they ran, when both sides have as many of them.
+    In each test, the lines found on one side only are paired in the order they ran, when both sides have as many of them and
+    the two still look alike. A line that was replaced by another one altogether is not compared.
     """
     only = {}
     for which, (mine, other) in enumerate(((da, db), (db, da))):
@@ -171,7 +192,11 @@ def _edited(da, db, green):
         for line in dict.fromkeys(k[:3] for k in mine if k[0] in green):
             if line not in there:
                 only.setdefault((line[0], line[2]), ([], []))[which].append(line)
-    return {new: old for a, b in only.values() if len(a) == len(b) for old, new in zip(a, b)}
+    def alike(old, new):
+        # A number that was typed over doesn't make it another line.
+        old, new = (re.sub(r"\d+(\.\d*)?(e[-+]?\d+)?", "0", x[1].partition(": ")[2].removeprefix("assert ")) for x in (old, new))
+        return difflib.SequenceMatcher(None, old, new, autojunk=False).ratio() > 0.7
+    return {new: old for a, b in only.values() if len(a) == len(b) for old, new in zip(a, b) if alike(old, new)}
 
 
 def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_after=()):

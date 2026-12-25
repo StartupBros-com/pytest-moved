@@ -58,7 +58,7 @@ jobs:
           install: pip install ".[test]"
 ```
 
-It runs your tests on the code from before and after the change and writes what moved on the run's page. [Here's one](https://github.com/StartupBros-com/pytest-moved/pull/1): a change that looks like a tidy-up, passes every test and makes an error bar 11% too small. It only reports. To make the check fail as well, set `fail-above: 1` (percent). Then it also fails when there was nothing to compare, so a broken test run can't pass for a quiet one.
+It runs your tests on the code from before and after the change and writes what moved on the run's page. [Here's one](https://github.com/StartupBros-com/pytest-moved/pull/1): a change that looks like a tidy-up, passes every test and makes an error bar 11% too small. It only reports. To make the check fail as well, set `fail-above: 1` (percent). Then it also fails when there was nothing to compare at all. Tests that break are left to your usual test run.
 
 ### When a result is random
 
@@ -71,14 +71,14 @@ pytest @tests.txt -o enable_assertion_pass_hook=true --moved-seed $N --moved-out
 moved before.npz after.npz --seeds-before before?*.npz --seeds-after after?*.npz
 ```
 
-`--moved-seed` shifts the whole-number seeds given to numpy and to Python's `random`, the ones inside libraries included. A random answer counts as moved only when all 10 draws before lie on one side of all 10 draws after. If nothing really changed, that happens less than once in 20,000 comparisons. Numbers beside it that no draw changes are still compared as they are.
+`--moved-seed` shifts the whole-number seeds given to numpy and to Python's `random`, the ones inside libraries included. A random answer counts as moved only when all 10 draws before lie on one side of all 10 draws after. In a long array, where one number out of many could do that by luck, there also has to be a gap between them. If nothing really changed, that happens about once in 20,000 comparisons at most, unless the answer jumps between two far values. Numbers that are missing (NaN) on one side only always count. Numbers beside it that no draw changes are still compared as they are.
 
 ## What it reads
 
 - both sides of the comparisons in `numpy.testing` (`assert_allclose`, `assert_array_equal` and 6 more) and `pandas.testing` (frames and series), and of `numpy.allclose`, `isclose` and `array_equal`, `pytest.approx` and `math.isclose`
 - the numbers in plain `assert` lines, from the text pytest writes for them (that's what the `-o` option turns on)
 
-Tolerances play no part, so loosening one can't hide a change.
+Tolerances play no part, so loosening one can't hide a change. (If someone changes a limit written in a plain `assert`, that shows up as an edited line.)
 
 ## What it can't do
 
@@ -89,7 +89,7 @@ Tolerances play no part, so loosening one can't hide a change.
 - Each number is measured against itself. If it moved by less than a millionth of the largest number in the same comparison, it's measured against that one, because that's how small rounding is.
 - Numbers very close to zero (under 1e-12, or under 1e-6 when the test compares them with zero or with a limit) get no size, because rounding would look like a huge move. If they changed, they're counted on a line of their own.
 - From an array of more than 4,096 numbers it keeps an even sample, and from 1 line in a loop it keeps the first 200 comparisons. When pytest shortens the text of a long `assert`, that one isn't kept. `moved` prints how often each of these happened.
-- It matches comparisons by test and by the text of the line. If a line was rewritten, it's compared with the one it replaced and marked, because an expected number that got typed over is just what you want to see. If lines were added to or removed from a test as well, the ones it can't match are listed as gone.
+- It matches comparisons by test and by the text of the line. If a line was edited, it's compared with the one it replaced and marked, because an expected number that got typed over is just what you want to see. Lines that were replaced by something else, or removed, are listed as gone.
 - The same numbers in a different order are listed apart from the moved ones. Read that list: a column order that changed is how the lifelines bug shows up.
 - Before each test it sets Python's and numpy's global random seeds, so that 1 failing test doesn't shift the random numbers of every later one. That can change a test's own result in 2 cases: it retries on fresh random data, or it counts on a seed set earlier, at the top of its file or by another test. `--moved-no-seed` turns it off.
 - While it records, it swaps numpy's, pandas' and `math`'s comparison functions for stand-ins that act the same. Code that checks for one of them with `is`, or pickles one it picked up earlier, can tell the difference.
