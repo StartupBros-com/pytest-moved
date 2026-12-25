@@ -13,9 +13,10 @@ The numbers beside it that don't change with the draw are still compared as they
 
 Listed apart, never dropped in silence: the same numbers in another order (a loop over a
 set, swapped columns), numbers too close to zero for a relative size to mean anything, comparisons a passing test no longer
-makes, and plain asserts whose text holds a different count of numbers.
+makes, lines that ran a different number of times (so nobody can say which time belongs to which), and plain asserts whose text holds a different count of numbers.
 """
 import argparse
+import collections
 import difflib
 import json
 import os
@@ -216,12 +217,17 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
             random |= {k for k in one if k not in dc or not same(one[k], dc[k])}
     random = {k for k in random if k[0] in green}
     reordered = _reordered(da, db)
-    rows, order, near_zero, unreadable, n = [], [], [], [], 0
-    gone = [k for k in da if k[0] in green and k not in random and k not in db]
+    rows, order, near_zero, unreadable, recount, n = [], [], [], [], {}, 0
+    times = [collections.Counter(k[:3] for k in one if k[0] in green) for one in (da, db)]
+    uneven = {line for line in times[0].keys() & times[1].keys() if times[0][line] != times[1][line]}
+    gone = [k for k in da if k[0] in green and k not in random and k not in db and k[:3] not in uneven]
     for k, a in da.items():
         if k[0] not in green or k in random or k not in db:
             continue
         b = db[k]
+        if k[:3] in uneven and not same(a, b):
+            recount.setdefault(k[:3], k)
+            continue
         if k[2] == "assert" and a["left"].shape != b["left"].shape:
             unreadable.append(k)
             continue
@@ -240,12 +246,12 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
         befores, afters = [load(f)[1] for f in seeds_before], [as_before(load(f)[1]) for f in seeds_after]
         for k in [*random, *(k for s, k, *_ in rows if s > REPORT)]:
             # A number that differs between two runs of one setup, and not from seed to seed, is random in a way nothing here can judge.
-            verdict = spread(k, befores, afters) or (("unjudged", 0.0) if k in random else None)
+            verdict = k[:3] not in uneven and spread(k, befores, afters) or (("unjudged", 0.0) if k in random else None)
             if verdict:
                 drawn[k] = verdict
         rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] not in ("inside", "small")]
     return {"rerun": rerun, "drawn": drawn, "edited": set(edited.values()), "lines": {**lines_b, **lines},
-            "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone,
+            "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone, "recount": list(recount.values()),
             "reordered": order, "newly_failing": sorted(t for t, r in oa.items() if r == "passed" and ob.get(t) != "passed"), "moved": rows}
 
 
@@ -275,7 +281,7 @@ def main():
     level = {t: sum(s > t for s, *_ in r["moved"]) for t in (0, 1e-9, 1e-6, 1e-3, 1e-2)}
     judged = {v: sorted(((size, k) for k, (w, size) in r["drawn"].items() if w == v), key=lambda x: -x[0]) for v in ("inside", "small", "moved", "unjudged")}
     if a.json:
-        lists = {k: r[k] for k in ("unreadable", "near_zero", "gone")} | {"reordered": [k for _, k, *_ in r["reordered"]]}
+        lists = {k: r[k] for k in ("unreadable", "near_zero", "gone", "recount")} | {"reordered": [k for _, k, *_ in r["reordered"]]}
         out = {k: v for k, v in r.items() if k not in ("moved", "drawn", "lines", "edited", *lists)} | {"edited": len(r["edited"])}
         print(json.dumps({**out, "drawn": [[name(k), *v] for k, v in r["drawn"].items()], **{k: len(v) for k, v in lists.items()}, "level": {str(k): v for k, v in level.items()},
                           "top": [{"shift": s, "where": name(k)} for s, k, *_ in r["moved"][:50]], **{f"{k}_where": [name(x) for x in v[:50]] for k, v in lists.items()}}))
@@ -319,7 +325,7 @@ def report(r, level, judged, a):
         print(f"Same numbers, another order: {len(r['reordered'])}. Harmless in a loop, but a list matched by position can now mean something else:")
         for k in list(dict.fromkeys(k[:3] for _, k, *_ in r["reordered"]))[:a.top]:
             print(f"{'':12}{at(k)}")
-    for what, keys in (("Changed, but too close to zero to say by how much", r["near_zero"]), ("Compared before, not now, in tests that still pass", r["gone"]), ("Plain asserts that hold a different count of numbers now", r["unreadable"])):
+    for what, keys in (("Changed, but too close to zero to say by how much", r["near_zero"]), ("Compared before, not now, in tests that still pass", r["gone"]), ("Lines that ran a different number of times, so their numbers can't be matched", r["recount"]), ("Plain asserts that hold a different count of numbers now", r["unreadable"])):
         if keys:
             print(f"{what}: {len(keys)}. The first:\n{'':12}{at(keys[0])}")
     sampled, looped, short = (max(r["not_kept"][k]) for k in ("sampled", "in_long_loops", "shortened_asserts"))
