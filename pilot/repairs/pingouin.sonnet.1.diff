@@ -1,0 +1,348 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f93d059..e749b38 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -79,7 +79,7 @@ version = {attr = "pingouin.__version__"}
+ 
+ [tool.pytest.ini_options]
+ minversion = "6.0"
+-addopts = "--showlocals --durations=10 --maxfail=2 --cov"
++addopts = "--showlocals --durations=10 --maxfail=2"
+ doctest_optionflags= ["NORMALIZE_WHITESPACE", "IGNORE_EXCEPTION_DETAIL"]
+ filterwarnings = [
+     "ignore::UserWarning",
+diff --git a/src/pingouin/correlation.py b/src/pingouin/correlation.py
+index 8edc964..3b75f15 100644
+--- a/src/pingouin/correlation.py
++++ b/src/pingouin/correlation.py
+@@ -127,7 +127,14 @@ def skipped(x, y, corr_type="spearman"):
+     nrows, ncols = X.shape
+     gval = np.sqrt(chi2.ppf(0.975, 2))
+     # Compute center and distance to center
+-    center = MinCovDet(random_state=42).fit(X).location_
++    # Only the raw MCD estimates are taken from scikit-learn. The re-weighting step is done here
++    # because scikit-learn changed its consistency correction, which changes which points are
++    # flagged as outliers.
++    mcd = MinCovDet(random_state=42).fit(X)
++    diff = X - mcd.raw_location_
++    dist = (diff @ np.linalg.pinv(mcd.raw_covariance_) * diff).sum(axis=1)
++    dist /= np.median(dist) / chi2.ppf(0.5, ncols)
++    center = X[dist < chi2.isf(0.025, ncols)].mean(axis=0)
+ 
+     # https://github.com/raphaelvallat/pingouin/issues/164
+     warnings.warn(
+@@ -1095,13 +1102,14 @@ def rcorr(
+             mat_upper = self.corr(method=lambda x, y: spearmanr(x, y)[1], numeric_only=True)
+ 
+         if padjust is not None:
+-            pvals = mat_upper.to_numpy()[tif(mat, k=1)]
+-            mat_upper.to_numpy()[tif(mat, k=1)] = multicomp(pvals, alpha=0.05, method=padjust)[1]
++            pvals = mat_upper.to_numpy(copy=True)
++            pvals[tif(mat, k=1)] = multicomp(pvals[tif(mat, k=1)], alpha=0.05, method=padjust)[1]
++            mat_upper = pd.DataFrame(pvals, index=mat_upper.index, columns=mat_upper.columns)
+ 
+     # Convert r to text
+-    mat = mat.astype(str)
+-    # Inplace modification of the diagonal
+-    np.fill_diagonal(mat.to_numpy(), "-")
++    # Edit a writable copy: DataFrame.to_numpy() no longer guarantees a view of the data
++    values = mat.astype(str).to_numpy(dtype=object, copy=True)
++    np.fill_diagonal(values, "-")
+ 
+     if upper == "pval":
+ 
+@@ -1118,8 +1126,8 @@ def rcorr(
+             mat_upper = mat_upper.map(lambda x: ffp(x, precision=decimals))
+ 
+     # Replace upper triangle by p-values or n
+-    mat.to_numpy()[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
+-    return mat
++    values[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
++    return pd.DataFrame(values, index=mat.index, columns=mat.columns)
+ 
+ 
+ def rm_corr(data=None, x=None, y=None, subject=None):
+diff --git a/src/pingouin/distribution.py b/src/pingouin/distribution.py
+index 1ddf0c5..6339ff4 100644
+--- a/src/pingouin/distribution.py
++++ b/src/pingouin/distribution.py
+@@ -503,11 +503,8 @@ def _check_multilevel_rm(data, func="epsilon"):
+             # We end up with a one-way design. It is similar to applying
+             # a paired T-test to gain scores instead of using repeated measures
+             # on two time points. Here we have computed the gain scores.
+-            data = (
+-                data.groupby(level=1, axis=1, observed=True, group_keys=False)
+-                .diff(axis=1)
+-                .dropna(axis=1)
+-            )
++            # Transpose since groupby(axis=1) has been removed from pandas
++            data = data.T.groupby(level=1, observed=True, group_keys=False).diff().T.dropna(axis=1)
+             data = data.droplevel(level=0, axis=1)
+         else:
+             # Both factors have more than 2 levels -- differ from R / JASP
+diff --git a/src/pingouin/nonparametric.py b/src/pingouin/nonparametric.py
+index 19c1a7c..727b9f9 100644
+--- a/src/pingouin/nonparametric.py
++++ b/src/pingouin/nonparametric.py
+@@ -463,6 +463,12 @@ def wilcoxon(x, y=None, alternative="two-sided", **kwargs):
+     # Compute test
+     if "correction" not in kwargs:
+         kwargs["correction"] = True
++    if "method" not in kwargs and "mode" not in kwargs:
++        # SciPy's "auto" now runs a permutation test on small samples with ties or zeros.
++        # Keep the previous selection rule so that results do not change.
++        d = x if y is None else x - y
++        exact = len(d) <= 50 and not np.any(d == 0)
++        kwargs["method"] = "exact" if exact else "asymptotic"
+     wval, pval = scipy.stats.wilcoxon(x=x, y=y, alternative=alternative, **kwargs)
+ 
+     # Effect size 1: Common Language Effect Size
+@@ -715,7 +721,7 @@ def friedman(data=None, dv=None, within=None, subject=None, method="chisq"):
+     # Correction for ties
+     ties = 0
+     for i in range(n):
+-        replist, repnum = scipy.stats.find_repeats(X[i])
++        _, repnum = np.unique(X[i], return_counts=True)
+         for t in repnum:
+             ties += t * (t * t - 1)
+ 
+diff --git a/src/pingouin/pairwise.py b/src/pingouin/pairwise.py
+index 302efc4..0620923 100644
+--- a/src/pingouin/pairwise.py
++++ b/src/pingouin/pairwise.py
+@@ -743,12 +743,14 @@ def ptests(
+         mat_upper.loc[a, b] = p
+ 
+     if padjust is not None:
+-        pvals = mat_upper.to_numpy()[tif(mat, k=1)]
+-        mat_upper.to_numpy()[tif(mat, k=1)] = multicomp(pvals, alpha=0.05, method=padjust)[1]
++        pvals = mat_upper.to_numpy(copy=True)
++        pvals[tif(mat, k=1)] = multicomp(pvals[tif(mat, k=1)], alpha=0.05, method=padjust)[1]
++        mat_upper = pd.DataFrame(pvals, index=mat_upper.index, columns=mat_upper.columns)
+ 
+     # Convert T-values to str, and fill the diagonal with "-"
+-    mat = mat.astype(str)
+-    np.fill_diagonal(mat.to_numpy(), "-")
++    # Edit a writable copy: DataFrame.to_numpy() no longer guarantees a view of the data
++    values = mat.astype(str).to_numpy(dtype=object, copy=True)
++    np.fill_diagonal(values, "-")
+ 
+     def replace_pval(x):
+         for key, value in pval_stars.items():
+@@ -763,8 +765,8 @@ def ptests(
+         mat_upper = mat_upper.map(lambda x: ffp(x, precision=decimals))
+ 
+     # Replace upper triangle by p-values
+-    mat.to_numpy()[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
+-    return mat
++    values[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
++    return pd.DataFrame(values, index=mat.index, columns=mat.columns)
+ 
+ 
+ @pf.register_dataframe_method
+diff --git a/src/pingouin/parametric.py b/src/pingouin/parametric.py
+index f8f87c9..552c6ef 100644
+--- a/src/pingouin/parametric.py
++++ b/src/pingouin/parametric.py
+@@ -1192,7 +1192,7 @@ def anovan(data=None, dv=None, between=None, ss_type=2, effsize="np2"):
+     # Effect size
+     if effsize == "n2":
+         # Get standard eta-square for all effects except residuals (last)
+-        all_n2 = (aov["SS"] / aov["SS"].sum()).to_numpy()
++        all_n2 = (aov["SS"] / aov["SS"].sum()).to_numpy(copy=True)
+         all_n2[-1] = np.nan
+         aov["n2"] = all_n2
+     else:
+@@ -1733,11 +1733,11 @@ def ancova(data=None, dv=None, between=None, covar=None, effsize="np2"):
+ 
+     # Add effect sizes
+     if effsize == "n2":
+-        all_effsize = (aov["SS"] / aov["SS"].sum()).to_numpy()
++        all_effsize = (aov["SS"] / aov["SS"].sum()).to_numpy(copy=True)
+         all_effsize[-1] = np.nan
+     else:
+         ss_resid = aov["SS"].iloc[-1]
+-        all_effsize = aov["SS"].apply(lambda x: x / (x + ss_resid)).to_numpy()
++        all_effsize = aov["SS"].apply(lambda x: x / (x + ss_resid)).to_numpy(copy=True)
+         all_effsize[-1] = np.nan
+     aov[effsize] = all_effsize
+ 
+diff --git a/src/pingouin/power.py b/src/pingouin/power.py
+index acf0d1d..16f1cf1 100644
+--- a/src/pingouin/power.py
++++ b/src/pingouin/power.py
+@@ -149,7 +149,7 @@ def power_ttest(
+             dof = (n - 1) * tsample
+             nc = d * np.sqrt(n / tsample)
+             tcrit = stats.t.ppf(alpha / tside, dof)
+-            return stats.nct.cdf(tcrit, dof, nc)
++            return stats.nct.sf(-tcrit, dof, -nc)
+ 
+     elif alternative == "two-sided":
+ 
+@@ -157,7 +157,7 @@ def power_ttest(
+             dof = (n - 1) * tsample
+             nc = d * np.sqrt(n / tsample)
+             tcrit = stats.t.ppf(1 - alpha / tside, dof)
+-            return stats.nct.sf(tcrit, dof, nc) + stats.nct.cdf(-tcrit, dof, nc)
++            return stats.nct.sf(tcrit, dof, nc) + stats.nct.sf(tcrit, dof, -nc)
+ 
+     else:  # Alternative = 'greater'
+ 
+@@ -316,7 +316,7 @@ def power_ttest2n(nx, ny, d=None, power=None, alpha=0.05, alternative="two-sided
+             dof = nx + ny - 2
+             nc = d * (1 / np.sqrt(1 / nx + 1 / ny))
+             tcrit = stats.t.ppf(alpha / tside, dof)
+-            return stats.nct.cdf(tcrit, dof, nc)
++            return stats.nct.sf(-tcrit, dof, -nc)
+ 
+     elif alternative == "two-sided":
+ 
+@@ -324,7 +324,7 @@ def power_ttest2n(nx, ny, d=None, power=None, alpha=0.05, alternative="two-sided
+             dof = nx + ny - 2
+             nc = d * (1 / np.sqrt(1 / nx + 1 / ny))
+             tcrit = stats.t.ppf(1 - alpha / tside, dof)
+-            return stats.nct.sf(tcrit, dof, nc) + stats.nct.cdf(-tcrit, dof, nc)
++            return stats.nct.sf(tcrit, dof, nc) + stats.nct.sf(tcrit, dof, -nc)
+ 
+     else:  # Alternative = 'greater'
+ 
+diff --git a/src/pingouin/regression.py b/src/pingouin/regression.py
+index b182670..1faa50e 100644
+--- a/src/pingouin/regression.py
++++ b/src/pingouin/regression.py
+@@ -892,8 +892,20 @@ def logistic_regression(
+         # https://stats.stackexchange.com/a/204324/253579
+         # Updated in Pingouin > 0.3.6 to be consistent with R
+         kwargs["solver"] = "newton-cg"
+-    if "penalty" not in kwargs:
+-        kwargs["penalty"] = None
++    if "penalty" in LogisticRegression().get_params():
++        kwargs.setdefault("penalty", None)
++    else:
++        # scikit-learn >= 1.10 has no `penalty` argument. Translate it to `C` / `l1_ratio`.
++        penalty = kwargs.pop("penalty", None)
++        if penalty is None:
++            kwargs["C"] = np.inf
++        elif penalty in ["l1", "l2"]:
++            kwargs["l1_ratio"] = int(penalty == "l1")
++        else:
++            assert penalty == "elasticnet", "penalty must be None, 'l1', 'l2' or 'elasticnet'."
++    # `multi_class` has been removed from scikit-learn. "auto" has no effect on a binary target.
++    if kwargs.get("multi_class") == "auto" and "multi_class" not in LogisticRegression().get_params():
++        del kwargs["multi_class"]
+     lom = LogisticRegression(**kwargs)
+     lom.fit(X, y)
+ 
+diff --git a/tests/test_bayesian.py b/tests/test_bayesian.py
+index 8c11f05..e2f9a43 100644
+--- a/tests/test_bayesian.py
++++ b/tests/test_bayesian.py
+@@ -5,6 +5,7 @@ from pingouin.parametric import ttest
+ from pingouin.bayesian import bayesfactor_ttest, bayesfactor_binom
+ from pingouin.bayesian import bayesfactor_pearson as bfp
+ 
++import pytest
+ from pytest import approx
+ 
+ np.random.seed(1234)
+@@ -57,22 +58,28 @@ class TestBayesian(TestCase):
+         # (as this is how we store the values here)
+         assert bfp(0.1, 83) == appr(0.204)
+         assert bfp(-0.1, 83) == appr(0.204)
+-        assert bfp(0.1, 83, alternative="greater") == appr(0.332)
+-        assert bfp(0.1, 83, alternative="less") == appr(0.076)
+ 
+         # Example 2. Compare with JASP.
+         r, _ = pearsonr(x, y)
+         n = 100
+         assert bfp(r, n) == appr(0.174)
+-        assert bfp(r, n, alternative="greater") == appr(0.275)
+-        assert bfp(r, n, alternative="greater", method="wetzels") == appr(0.275)
+-        assert bfp(r, n, alternative="less") == appr(0.073)
+         r, _ = pearsonr(v, w)
+         # relative tolerance here
+         assert bfp(r, n) == appr(2.321e22, rel=True)
+-        assert bfp(r, n, alternative="greater") == appr(4.643e22, rel=True)
+         # assert bfp(r, n, alternative='less')) == 1.677e-26
+ 
++    def test_bayesfactor_pearson_one_sided(self):
++        """Test one-sided bayesfactor_pearson, which requires mpmath."""
++        pytest.importorskip("mpmath")
++        assert bfp(0.1, 83, alternative="greater") == appr(0.332)
++        assert bfp(0.1, 83, alternative="less") == appr(0.076)
++        r, _ = pearsonr(x, y)
++        assert bfp(r, 100, alternative="greater") == appr(0.275)
++        assert bfp(r, 100, alternative="greater", method="wetzels") == appr(0.275)
++        assert bfp(r, 100, alternative="less") == appr(0.073)
++        r, _ = pearsonr(v, w)
++        assert bfp(r, 100, alternative="greater") == appr(4.643e22, rel=True)
++
+         # Compare the integral solving method (Wetzels)
+         # In R:
+         # >>> library(BayesFactor)
+diff --git a/tests/test_correlation.py b/tests/test_correlation.py
+index 97c9ae6..b36dd40 100644
+--- a/tests/test_correlation.py
++++ b/tests/test_correlation.py
+@@ -11,6 +11,27 @@ class TestCorrelation(TestCase):
+     See the test_correlation.R file.
+     """
+ 
++    def test_corr_pearson_one_sided(self):
++        """Test one-sided Pearson correlation, whose Bayes factor requires mpmath."""
++        pytest.importorskip("mpmath")
++        np.random.seed(123)
++        mean, cov = [4, 6], [(1, 0.6), (0.6, 1)]
++        x, y = np.random.multivariate_normal(mean, cov, 30).T
++        x[3], y[5] = 12, -8
++
++        # - One-sided: greater
++        stats = corr(x, y, method="pearson", alternative="greater")
++        assert np.isclose(stats.loc["pearson", "r"], 0.1761221)
++        assert np.isclose(stats.loc["pearson", "p-val"], 0.175933)
++        assert stats.loc["pearson", "CI95%"][0] == round(-0.1376942, 2)
++        assert stats.loc["pearson", "CI95%"][1] == 1
++        # - One-sided: less
++        stats = corr(x, y, method="pearson", alternative="less")
++        assert np.isclose(stats.loc["pearson", "r"], 0.1761221)
++        assert np.isclose(stats.loc["pearson", "p-val"], 0.824067)
++        assert stats.loc["pearson", "CI95%"][0] == -1
++        assert stats.loc["pearson", "CI95%"][1] == round(0.4578044, 2)
++
+     def test_corr(self):
+         """Test function corr
+ 
+@@ -29,19 +50,6 @@ class TestCorrelation(TestCase):
+         assert np.isclose(stats.loc["pearson", "p-val"], 0.3518659)
+         assert stats.loc["pearson", "CI95%"][0] == round(-0.1966232, 2)
+         assert stats.loc["pearson", "CI95%"][1] == round(0.5043872, 2)
+-        # - One-sided: greater
+-        stats = corr(x, y, method="pearson", alternative="greater")
+-        assert np.isclose(stats.loc["pearson", "r"], 0.1761221)
+-        assert np.isclose(stats.loc["pearson", "p-val"], 0.175933)
+-        assert stats.loc["pearson", "CI95%"][0] == round(-0.1376942, 2)
+-        assert stats.loc["pearson", "CI95%"][1] == 1
+-        # - One-sided: less
+-        stats = corr(x, y, method="pearson", alternative="less")
+-        assert np.isclose(stats.loc["pearson", "r"], 0.1761221)
+-        assert np.isclose(stats.loc["pearson", "p-val"], 0.824067)
+-        assert stats.loc["pearson", "CI95%"][0] == -1
+-        assert stats.loc["pearson", "CI95%"][1] == round(0.4578044, 2)
+-
+         # Spearman correlation
+         stats = corr(x, y, method="spearman")
+         assert np.isclose(stats.loc["spearman", "r"], 0.4740823)
+diff --git a/tests/test_nonparametric.py b/tests/test_nonparametric.py
+index a6b605d..0a0685e 100644
+--- a/tests/test_nonparametric.py
++++ b/tests/test_nonparametric.py
+@@ -88,7 +88,7 @@ class TestNonParametric(TestCase):
+         # R: wilcox.test(df$x, df$y, paired = TRUE, exact = FALSE)
+         # The V value is slightly different between SciPy and R
+         # The p-value, however, is almost identical
+-        wc_scp = scipy.stats.wilcoxon(x2, y2, correction=True)
++        wc_scp = scipy.stats.wilcoxon(x2, y2, correction=True, method="asymptotic")
+         wc_pg = wilcoxon(x2, y2, alternative="two-sided")
+         assert wc_scp[0] == wc_pg.at["Wilcoxon", "W-val"] == 20.5  # JASP
+         assert wc_scp[1] == wc_pg.at["Wilcoxon", "p-val"]

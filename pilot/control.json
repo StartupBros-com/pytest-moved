@@ -1,0 +1,911 @@
+[
+ {
+  "package": "emcee",
+  "setup": "old",
+  "status": "ran",
+  "without": 126,
+  "with": 126,
+  "in_both": 126,
+  "same_result": 126,
+  "without_counts": {
+   "passed": 126
+  },
+  "with_counts": {
+   "passed": 126
+  },
+  "different": {}
+ },
+ {
+  "package": "emcee",
+  "setup": "new",
+  "status": "ran",
+  "without": 126,
+  "with": 126,
+  "in_both": 126,
+  "same_result": 126,
+  "without_counts": {
+   "passed": 126
+  },
+  "with_counts": {
+   "passed": 126
+  },
+  "different": {}
+ },
+ {
+  "package": "lmfit",
+  "setup": "old",
+  "status": "ran",
+  "without": 675,
+  "with": 675,
+  "in_both": 675,
+  "same_result": 675,
+  "without_counts": {
+   "passed": 657,
+   "skipped": 18
+  },
+  "with_counts": {
+   "passed": 657,
+   "skipped": 18
+  },
+  "different": {}
+ },
+ {
+  "package": "lmfit",
+  "setup": "new",
+  "status": "ran",
+  "without": 675,
+  "with": 675,
+  "in_both": 675,
+  "same_result": 675,
+  "without_counts": {
+   "passed": 657,
+   "skipped": 18
+  },
+  "with_counts": {
+   "passed": 657,
+   "skipped": 18
+  },
+  "different": {}
+ },
+ {
+  "package": "SALib",
+  "setup": "old",
+  "status": "ran",
+  "without": 190,
+  "with": 190,
+  "in_both": 190,
+  "same_result": 189,
+  "without_counts": {
+   "passed": 189,
+   "skipped": 1
+  },
+  "with_counts": {
+   "passed": 188,
+   "skipped": 1,
+   "failed": 1
+  },
+  "different": {
+   "tests.test_regression.test_regression_delta_svm": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "SALib",
+  "setup": "new",
+  "status": "ran",
+  "without": 190,
+  "with": 190,
+  "in_both": 190,
+  "same_result": 190,
+  "without_counts": {
+   "passed": 159,
+   "skipped": 1,
+   "failed": 30
+  },
+  "with_counts": {
+   "passed": 159,
+   "skipped": 1,
+   "failed": 30
+  },
+  "different": {}
+ },
+ {
+  "package": "pingouin",
+  "setup": "old",
+  "status": "ran",
+  "without": 88,
+  "with": 88,
+  "in_both": 88,
+  "same_result": 88,
+  "without_counts": {
+   "passed": 84,
+   "failed": 4
+  },
+  "with_counts": {
+   "passed": 84,
+   "failed": 4
+  },
+  "different": {}
+ },
+ {
+  "package": "pingouin",
+  "setup": "new",
+  "status": "ran",
+  "without": 88,
+  "with": 88,
+  "in_both": 88,
+  "same_result": 88,
+  "without_counts": {
+   "passed": 73,
+   "failed": 15
+  },
+  "with_counts": {
+   "passed": 73,
+   "failed": 15
+  },
+  "different": {}
+ },
+ {
+  "package": "lifelines",
+  "setup": "old",
+  "status": "ran",
+  "without": 620,
+  "with": 620,
+  "in_both": 620,
+  "same_result": 617,
+  "without_counts": {
+   "passed": 508,
+   "skipped": 86,
+   "failed": 26
+  },
+  "with_counts": {
+   "passed": 505,
+   "skipped": 86,
+   "failed": 29
+  },
+  "different": {
+   "lifelines.tests.test_estimation.TestGeneralizedGammaFitter.test_inverse_weibull_inference": [
+    "passed",
+    "failed"
+   ],
+   "lifelines.tests.test_estimation.TestGeneralizedGammaFitter.test_weibull_data_inference": [
+    "passed",
+    "failed"
+   ],
+   "lifelines.tests.test_estimation.TestWeibullFitter.test_left_censorship_inference[750]": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "lifelines",
+  "setup": "new",
+  "status": "ran",
+  "without": 620,
+  "with": 620,
+  "in_both": 620,
+  "same_result": 617,
+  "without_counts": {
+   "passed": 517,
+   "failed": 17,
+   "skipped": 86
+  },
+  "with_counts": {
+   "passed": 514,
+   "failed": 20,
+   "skipped": 86
+  },
+  "different": {
+   "lifelines.tests.test_estimation.TestGeneralizedGammaFitter.test_inverse_weibull_inference": [
+    "passed",
+    "failed"
+   ],
+   "lifelines.tests.test_estimation.TestGeneralizedGammaFitter.test_weibull_data_inference": [
+    "passed",
+    "failed"
+   ],
+   "lifelines.tests.test_estimation.TestWeibullFitter.test_left_censorship_inference[750]": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "pvlib",
+  "setup": "old",
+  "status": "ran",
+  "without": 1458,
+  "with": 1458,
+  "in_both": 1458,
+  "same_result": 1458,
+  "without_counts": {
+   "passed": 1412,
+   "skipped": 16,
+   "failed": 30
+  },
+  "with_counts": {
+   "passed": 1412,
+   "skipped": 16,
+   "failed": 30
+  },
+  "different": {}
+ },
+ {
+  "package": "pvlib",
+  "setup": "new",
+  "status": "ran",
+  "without": 1449,
+  "with": 1448,
+  "in_both": 1448,
+  "same_result": 1448,
+  "without_counts": {
+   "failed": 58,
+   "passed": 1375,
+   "skipped": 16
+  },
+  "with_counts": {
+   "passed": 1375,
+   "skipped": 16,
+   "failed": 57
+  },
+  "different": {}
+ },
+ {
+  "package": "scikit-posthocs",
+  "setup": "old",
+  "status": "ran",
+  "without": 49,
+  "with": 49,
+  "in_both": 49,
+  "same_result": 49,
+  "without_counts": {
+   "passed": 49
+  },
+  "with_counts": {
+   "passed": 49
+  },
+  "different": {}
+ },
+ {
+  "package": "scikit-posthocs",
+  "setup": "new",
+  "status": "ran",
+  "without": 1,
+  "with": 0,
+  "in_both": 0,
+  "same_result": 0,
+  "without_counts": {
+   "failed": 1
+  },
+  "with_counts": {},
+  "different": {}
+ },
+ {
+  "package": "networkx",
+  "setup": "old",
+  "status": "ran",
+  "without": 6417,
+  "with": 6413,
+  "in_both": 6413,
+  "same_result": 6413,
+  "without_counts": {
+   "skipped": 68,
+   "passed": 6348,
+   "failed": 1
+  },
+  "with_counts": {
+   "passed": 6348,
+   "skipped": 64,
+   "failed": 1
+  },
+  "different": {}
+ },
+ {
+  "package": "networkx",
+  "setup": "new",
+  "status": "ran",
+  "without": 6417,
+  "with": 6413,
+  "in_both": 6413,
+  "same_result": 6413,
+  "without_counts": {
+   "skipped": 68,
+   "passed": 6348,
+   "failed": 1
+  },
+  "with_counts": {
+   "passed": 6348,
+   "skipped": 64,
+   "failed": 1
+  },
+  "different": {}
+ },
+ {
+  "package": "MetPy",
+  "setup": "old",
+  "status": "ran",
+  "without": 683,
+  "with": 683,
+  "in_both": 683,
+  "same_result": 683,
+  "without_counts": {
+   "skipped": 37,
+   "passed": 646
+  },
+  "with_counts": {
+   "skipped": 37,
+   "passed": 646
+  },
+  "different": {}
+ },
+ {
+  "package": "MetPy",
+  "setup": "new",
+  "status": "ran",
+  "without": 683,
+  "with": 683,
+  "in_both": 683,
+  "same_result": 683,
+  "without_counts": {
+   "skipped": 37,
+   "passed": 645,
+   "failed": 1
+  },
+  "with_counts": {
+   "skipped": 37,
+   "passed": 645,
+   "failed": 1
+  },
+  "different": {}
+ },
+ {
+  "package": "photutils",
+  "setup": "old",
+  "status": "ran",
+  "without": 1742,
+  "with": 1742,
+  "in_both": 1742,
+  "same_result": 1742,
+  "without_counts": {
+   "passed": 1569,
+   "skipped": 173
+  },
+  "with_counts": {
+   "passed": 1569,
+   "skipped": 173
+  },
+  "different": {}
+ },
+ {
+  "package": "photutils",
+  "setup": "new",
+  "status": "ran",
+  "without": 1742,
+  "with": 1742,
+  "in_both": 1742,
+  "same_result": 1742,
+  "without_counts": {
+   "passed": 1568,
+   "skipped": 173,
+   "failed": 1
+  },
+  "with_counts": {
+   "passed": 1568,
+   "skipped": 173,
+   "failed": 1
+  },
+  "different": {}
+ },
+ {
+  "package": "librosa",
+  "setup": "old",
+  "status": "ran",
+  "without": 14200,
+  "with": 14200,
+  "in_both": 14200,
+  "same_result": 14200,
+  "without_counts": {
+   "skipped": 599,
+   "passed": 10048,
+   "failed": 3553
+  },
+  "with_counts": {
+   "skipped": 599,
+   "passed": 10048,
+   "failed": 3553
+  },
+  "different": {}
+ },
+ {
+  "package": "librosa",
+  "setup": "new",
+  "status": "ran",
+  "without": 14200,
+  "with": 14200,
+  "in_both": 14200,
+  "same_result": 14200,
+  "without_counts": {
+   "skipped": 555,
+   "passed": 10048,
+   "failed": 3597
+  },
+  "with_counts": {
+   "skipped": 555,
+   "passed": 10048,
+   "failed": 3597
+  },
+  "different": {}
+ },
+ {
+  "package": "umap-learn",
+  "setup": "old",
+  "status": "ran",
+  "without": 208,
+  "with": 208,
+  "in_both": 208,
+  "same_result": 208,
+  "without_counts": {
+   "passed": 138,
+   "skipped": 62,
+   "failed": 8
+  },
+  "with_counts": {
+   "passed": 138,
+   "skipped": 62,
+   "failed": 8
+  },
+  "different": {}
+ },
+ {
+  "package": "umap-learn",
+  "setup": "new",
+  "status": "ran",
+  "without": 208,
+  "with": 208,
+  "in_both": 208,
+  "same_result": 208,
+  "without_counts": {
+   "passed": 133,
+   "skipped": 62,
+   "failed": 13
+  },
+  "with_counts": {
+   "passed": 133,
+   "skipped": 62,
+   "failed": 13
+  },
+  "different": {}
+ },
+ {
+  "package": "pyhf",
+  "setup": "old",
+  "status": "no recording"
+ },
+ {
+  "package": "pyhf",
+  "setup": "new",
+  "status": "no recording"
+ },
+ {
+  "package": "pastas",
+  "setup": "old",
+  "status": "ran",
+  "without": 458,
+  "with": 456,
+  "in_both": 456,
+  "same_result": 456,
+  "without_counts": {
+   "skipped": 6,
+   "passed": 416,
+   "failed": 36
+  },
+  "with_counts": {
+   "passed": 416,
+   "failed": 36,
+   "skipped": 4
+  },
+  "different": {}
+ },
+ {
+  "package": "pastas",
+  "setup": "new",
+  "status": "ran",
+  "without": 458,
+  "with": 456,
+  "in_both": 456,
+  "same_result": 456,
+  "without_counts": {
+   "skipped": 6,
+   "passed": 399,
+   "failed": 53
+  },
+  "with_counts": {
+   "passed": 399,
+   "failed": 53,
+   "skipped": 4
+  },
+  "different": {}
+ },
+ {
+  "package": "dynesty",
+  "setup": "old",
+  "status": "ran",
+  "without": 219,
+  "with": 219,
+  "in_both": 219,
+  "same_result": 219,
+  "without_counts": {
+   "passed": 190,
+   "failed": 29
+  },
+  "with_counts": {
+   "passed": 190,
+   "failed": 29
+  },
+  "different": {}
+ },
+ {
+  "package": "dynesty",
+  "setup": "new",
+  "status": "ran",
+  "without": 219,
+  "with": 219,
+  "in_both": 219,
+  "same_result": 219,
+  "without_counts": {
+   "passed": 190,
+   "failed": 29
+  },
+  "with_counts": {
+   "passed": 190,
+   "failed": 29
+  },
+  "different": {}
+ },
+ {
+  "package": "pygam",
+  "setup": "old",
+  "status": "ran",
+  "without": 140,
+  "with": 140,
+  "in_both": 140,
+  "same_result": 140,
+  "without_counts": {
+   "passed": 140
+  },
+  "with_counts": {
+   "passed": 140
+  },
+  "different": {}
+ },
+ {
+  "package": "pygam",
+  "setup": "new",
+  "status": "ran",
+  "without": 140,
+  "with": 140,
+  "in_both": 140,
+  "same_result": 140,
+  "without_counts": {
+   "passed": 140
+  },
+  "with_counts": {
+   "passed": 140
+  },
+  "different": {}
+ },
+ {
+  "package": "scikit-bio",
+  "setup": "old",
+  "status": "ran",
+  "without": 3013,
+  "with": 3013,
+  "in_both": 3013,
+  "same_result": 3013,
+  "without_counts": {
+   "passed": 2920,
+   "skipped": 93
+  },
+  "with_counts": {
+   "passed": 2920,
+   "skipped": 93
+  },
+  "different": {}
+ },
+ {
+  "package": "scikit-bio",
+  "setup": "new",
+  "status": "ran",
+  "without": 3013,
+  "with": 3013,
+  "in_both": 3013,
+  "same_result": 3013,
+  "without_counts": {
+   "passed": 2782,
+   "failed": 138,
+   "skipped": 93
+  },
+  "with_counts": {
+   "passed": 2782,
+   "failed": 138,
+   "skipped": 93
+  },
+  "different": {}
+ },
+ {
+  "package": "statsmodels",
+  "setup": "old",
+  "status": "ran",
+  "without": 17988,
+  "with": 17988,
+  "in_both": 17988,
+  "same_result": 17988,
+  "without_counts": {
+   "passed": 17121,
+   "skipped": 864,
+   "failed": 3
+  },
+  "with_counts": {
+   "passed": 17121,
+   "skipped": 864,
+   "failed": 3
+  },
+  "different": {}
+ },
+ {
+  "package": "statsmodels",
+  "setup": "new",
+  "status": "ran",
+  "without": 11783,
+  "with": 11721,
+  "in_both": 11721,
+  "same_result": 11721,
+  "without_counts": {
+   "failed": 1201,
+   "passed": 10258,
+   "skipped": 324
+  },
+  "with_counts": {
+   "passed": 10258,
+   "skipped": 324,
+   "failed": 1139
+  },
+  "different": {}
+ },
+ {
+  "package": "tslearn",
+  "setup": "old",
+  "status": "ran",
+  "without": 52,
+  "with": 50,
+  "in_both": 50,
+  "same_result": 50,
+  "without_counts": {
+   "failed": 2,
+   "passed": 43,
+   "skipped": 7
+  },
+  "with_counts": {
+   "passed": 43,
+   "skipped": 7
+  },
+  "different": {}
+ },
+ {
+  "package": "tslearn",
+  "setup": "new",
+  "status": "ran",
+  "without": 52,
+  "with": 50,
+  "in_both": 50,
+  "same_result": 50,
+  "without_counts": {
+   "failed": 2,
+   "passed": 43,
+   "skipped": 7
+  },
+  "with_counts": {
+   "passed": 43,
+   "skipped": 7
+  },
+  "different": {}
+ },
+ {
+  "package": "ruptures",
+  "setup": "old",
+  "status": "no recording"
+ },
+ {
+  "package": "ruptures",
+  "setup": "new",
+  "status": "no recording"
+ },
+ {
+  "package": "hyperspy",
+  "setup": "old",
+  "status": "ran",
+  "without": 4142,
+  "with": 4139,
+  "in_both": 4139,
+  "same_result": 4137,
+  "without_counts": {
+   "skipped": 44,
+   "passed": 4097,
+   "failed": 1
+  },
+  "with_counts": {
+   "passed": 4095,
+   "skipped": 41,
+   "failed": 3
+  },
+  "different": {
+   "tests.misc.test_dictionary_tree_browser.TestDictionaryBrowser.test_length[lazy]": [
+    "passed",
+    "failed"
+   ],
+   "tests.test_io.TestIOOverwriting.test_io_overwriting_None_existing_file_n": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "hyperspy",
+  "setup": "new",
+  "status": "ran",
+  "without": 943,
+  "with": 860,
+  "in_both": 860,
+  "same_result": 859,
+  "without_counts": {
+   "failed": 88,
+   "skipped": 13,
+   "passed": 842
+  },
+  "with_counts": {
+   "passed": 841,
+   "failed": 9,
+   "skipped": 10
+  },
+  "different": {
+   "tests.misc.test_dictionary_tree_browser.TestDictionaryBrowser.test_length[lazy]": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "specutils",
+  "setup": "old",
+  "status": "ran",
+  "without": 687,
+  "with": 687,
+  "in_both": 687,
+  "same_result": 686,
+  "without_counts": {
+   "passed": 554,
+   "skipped": 133
+  },
+  "with_counts": {
+   "passed": 553,
+   "skipped": 133,
+   "failed": 1
+  },
+  "different": {
+   "tests.test_fitting.test_single_peak_fit_with_and_without_uncertainties": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "specutils",
+  "setup": "new",
+  "status": "ran",
+  "without": 687,
+  "with": 687,
+  "in_both": 687,
+  "same_result": 686,
+  "without_counts": {
+   "passed": 553,
+   "skipped": 133,
+   "failed": 1
+  },
+  "with_counts": {
+   "passed": 552,
+   "skipped": 133,
+   "failed": 2
+  },
+  "different": {
+   "tests.test_fitting.test_single_peak_fit_with_and_without_uncertainties": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "arviz",
+  "setup": "old",
+  "status": "ran",
+  "without": 3541,
+  "with": 3539,
+  "in_both": 3539,
+  "same_result": 3539,
+  "without_counts": {
+   "skipped": 30,
+   "passed": 3506,
+   "failed": 5
+  },
+  "with_counts": {
+   "passed": 3506,
+   "skipped": 28,
+   "failed": 5
+  },
+  "different": {}
+ },
+ {
+  "package": "arviz",
+  "setup": "new",
+  "status": "ran",
+  "without": 3541,
+  "with": 3539,
+  "in_both": 3539,
+  "same_result": 3539,
+  "without_counts": {
+   "skipped": 30,
+   "failed": 1423,
+   "passed": 2088
+  },
+  "with_counts": {
+   "failed": 1423,
+   "passed": 2088,
+   "skipped": 28
+  },
+  "different": {}
+ },
+ {
+  "package": "xclim",
+  "setup": "old",
+  "status": "ran",
+  "without": 1718,
+  "with": 1718,
+  "in_both": 1718,
+  "same_result": 1717,
+  "without_counts": {
+   "passed": 1621,
+   "skipped": 97
+  },
+  "with_counts": {
+   "passed": 1620,
+   "skipped": 97,
+   "failed": 1
+  },
+  "different": {
+   "tests.test_indicators.test_registering": [
+    "passed",
+    "failed"
+   ]
+  }
+ },
+ {
+  "package": "xclim",
+  "setup": "new",
+  "status": "ran",
+  "without": 1718,
+  "with": 1718,
+  "in_both": 1718,
+  "same_result": 1718,
+  "without_counts": {
+   "failed": 1706,
+   "skipped": 12
+  },
+  "with_counts": {
+   "failed": 1706,
+   "skipped": 12
+  },
+  "different": {}
+ }
+]

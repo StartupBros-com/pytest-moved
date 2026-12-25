@@ -1,0 +1,352 @@
+diff --git a/pvlib/solarposition.py b/pvlib/solarposition.py
+index 7284191..4bc1b45 100644
+--- a/pvlib/solarposition.py
++++ b/pvlib/solarposition.py
+@@ -1350,11 +1350,12 @@ def hour_angle(times, longitude, equation_of_time):
+         Corresponding timestamps, must be localized to the timezone for the
+         ``longitude``.
+ 
+-        A `pytz.exceptions.AmbiguousTimeError` will be raised if any of the
+-        given times are on a day when the local daylight savings transition
+-        happens at midnight.  If you're working with such a timezone,
+-        consider converting to a non-DST timezone (e.g. GMT-4) before
+-        calling this function.
++        An exception (``ValueError`` with pandas>=3,
++        `pytz.exceptions.AmbiguousTimeError` with older versions) will be
++        raised if any of the given times are on a day when the local daylight
++        savings transition happens at midnight.  If you're working with such a
++        timezone, consider converting to a non-DST timezone (e.g. GMT-4)
++        before calling this function.
+     longitude : numeric
+         Longitude in degrees
+     equation_of_time : numeric
+diff --git a/pvlib/spa.py b/pvlib/spa.py
+index d4181aa..f278939 100644
+--- a/pvlib/spa.py
++++ b/pvlib/spa.py
+@@ -1042,7 +1042,8 @@ def solar_position(unixtime, lat, lon, elev, pressure, temp, delta_t,
+     unixtime : numpy array
+         Array of unix/epoch timestamps to calculate solar position for.
+         Unixtime is the number of seconds since Jan. 1, 1970 00:00:00 UTC.
+-        A pandas.DatetimeIndex is easily converted using .view(np.int64)/10**9
++        A timezone-aware DatetimeIndex ``times`` is easily converted using
++        (times - pd.Timestamp('1970-01-01', tz='UTC')) / pd.Timedelta('1s')
+     lat : float
+         Latitude to calculate solar position for
+     lon : float
+@@ -1221,7 +1222,8 @@ def earthsun_distance(unixtime, delta_t, numthreads):
+     unixtime : numpy array
+         Array of unix/epoch timestamps to calculate solar position for.
+         Unixtime is the number of seconds since Jan. 1, 1970 00:00:00 UTC.
+-        A pandas.DatetimeIndex is easily converted using .view(np.int64)/10**9
++        A timezone-aware DatetimeIndex ``times`` is easily converted using
++        (times - pd.Timestamp('1970-01-01', tz='UTC')) / pd.Timedelta('1s')
+     delta_t : float or array
+         Difference between terrestrial time and UT. USNO has tables.
+     numthreads : int
+diff --git a/tests/iotools/test_crn.py b/tests/iotools/test_crn.py
+index 882e553..6fdb22a 100644
+--- a/tests/iotools/test_crn.py
++++ b/tests/iotools/test_crn.py
+@@ -35,7 +35,7 @@ def columns_unmapped():
+ def dtypes():
+     return [
+         dtype('int64'), dtype('int64'), dtype('int64'), dtype('int64'),
+-        dtype('int64'), dtype('O'), dtype('float64'), dtype('float64'),
++        dtype('int64'), str, dtype('float64'), dtype('float64'),
+         dtype('float64'), dtype('float64'), dtype('float64'),
+         dtype('int64'), dtype('float64'), dtype('O'), dtype('int64'),
+         dtype('float64'), dtype('int64'), dtype('float64'),
+diff --git a/tests/iotools/test_midc.py b/tests/iotools/test_midc.py
+index 9a327d1..e97bf3f 100644
+--- a/tests/iotools/test_midc.py
++++ b/tests/iotools/test_midc.py
+@@ -1,6 +1,5 @@
+ import pandas as pd
+ import pytest
+-import pytz
+ 
+ from pvlib.iotools import midc
+ from tests.conftest import TESTS_DATA_DIR, RERUNS, RERUNS_DELAY
+@@ -43,7 +42,7 @@ def test_midc__format_index_tz_conversion():
+     data = pd.read_csv(MIDC_TESTFILE)
+     data = data.rename(columns={'MST': 'PST'})
+     data = midc._format_index(data)
+-    assert data.index[0].tz == pytz.timezone('Etc/GMT+8')
++    assert str(data.index[0].tz) == 'Etc/GMT+8'
+ 
+ 
+ def test_midc__format_index_raw():
+diff --git a/tests/iotools/test_psm3.py b/tests/iotools/test_psm3.py
+index 39de06d..9278315 100644
+--- a/tests/iotools/test_psm3.py
++++ b/tests/iotools/test_psm3.py
+@@ -55,7 +55,7 @@ def assert_psm3_equal(data, metadata, expected):
+     for mf in METADATA_FIELDS:
+         assert mf in metadata
+     # check timezone
+-    assert (data.index.tzinfo.zone == 'Etc/GMT%+d' % -metadata['Time Zone'])
++    assert (str(data.index.tz) == 'Etc/GMT%+d' % -metadata['Time Zone'])
+ 
+ 
+ @pytest.mark.remote_data
+diff --git a/tests/iotools/test_psm4.py b/tests/iotools/test_psm4.py
+index 6447aed..6778a8f 100644
+--- a/tests/iotools/test_psm4.py
++++ b/tests/iotools/test_psm4.py
+@@ -49,7 +49,7 @@ def assert_psm4_equal(data, metadata, expected):
+     for mf in METADATA_FIELDS:
+         assert mf in metadata
+     # check timezone
+-    assert (data.index.tzinfo.zone == 'Etc/GMT%+d' % -metadata['Time Zone'])
++    assert (str(data.index.tz) == 'Etc/GMT%+d' % -metadata['Time Zone'])
+ 
+ 
+ @pytest.mark.remote_data
+diff --git a/tests/iotools/test_sodapro.py b/tests/iotools/test_sodapro.py
+index 7105e9a..4476e1d 100644
+--- a/tests/iotools/test_sodapro.py
++++ b/tests/iotools/test_sodapro.py
+@@ -21,20 +21,21 @@ testfile_radiation_monthly = TESTS_DATA_DIR / 'cams_radiation_monthly.csv'
+ 
+ index_verbose = pd.date_range('2020-06-01 12', periods=4, freq='1min',
+                               tz='UTC')
+-index_monthly = pd.date_range('2020-01-01', periods=4, freq='1M')
++index_monthly = pd.date_range('2020-01-01', periods=4,
++                              freq=pd.offsets.MonthEnd())
+ 
+ 
+ dtypes_mcclear_verbose = [
+-    'object', 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
++    str, 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64', 'float64', 'int64', 'float64',
+     'float64', 'float64', 'float64']
+ 
+ dtypes_mcclear = [
+-    'object', 'float64', 'float64', 'float64', 'float64', 'float64']
++    str, 'float64', 'float64', 'float64', 'float64', 'float64']
+ 
+ dtypes_radiation_verbose = [
+-    'object', 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
++    str, 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64', 'int64', 'float64', 'float64',
+@@ -42,7 +43,7 @@ dtypes_radiation_verbose = [
+     'float64', 'float64']
+ 
+ dtypes_radiation = [
+-    'object', 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
++    str, 'float64', 'float64', 'float64', 'float64', 'float64', 'float64',
+     'float64', 'float64', 'float64', 'float64']
+ 
+ 
+diff --git a/tests/iotools/test_tmy.py b/tests/iotools/test_tmy.py
+index 63d37ac..5632fb1 100644
+--- a/tests/iotools/test_tmy.py
++++ b/tests/iotools/test_tmy.py
+@@ -86,7 +86,7 @@ def test_gh865_read_tmy3_feb_leapyear_hr24():
+     assert all(data.index[:-1].year == 1990)
+     assert data.index[-1].year == 1991
+     # let's do a quick sanity check, are the indices monotonically increasing?
+-    assert all(np.diff(data.index.view(np.int64)) == 3600000000000)
++    assert all(data.index[1:] - data.index[:-1] == pd.Timedelta('1h'))
+     # according to the TMY3 manual, each record corresponds to the previous
+     # hour so check that the 1st hour is 1AM and the last hour is midnite
+     assert data.index[0].hour == 1
+diff --git a/tests/ivtools/sdm/test_cec.py b/tests/ivtools/sdm/test_cec.py
+index ed4cab8..82643e8 100644
+--- a/tests/ivtools/sdm/test_cec.py
++++ b/tests/ivtools/sdm/test_cec.py
+@@ -20,7 +20,12 @@ def test_fit_cec_sam(cec_params_cansol_cs5p_220p):
+             beta_voc=specs['beta_voc'],
+             gamma_pmp=specs['gamma_pmp'],
+             cells_in_series=specs['cells_in_series'])
+-    expected = pd.Series(cec_params_cansol_cs5p_220p['params'])
++    # The fixture 'params' are also inputs to other tests. PySAM 8.0.0 finds a
++    # slightly different solution, which also reproduces the input datasheet
++    # values, so the expected results are listed separately here.
++    expected = pd.Series({'I_L_ref': 5.056, 'I_o_ref': 9.12e-11,
++                          'R_sh_ref': 822.94, 'R_s': 1.008, 'a_ref': 2.358,
++                          'Adjust': 1.507})
+     modeled = pd.Series(index=expected.index, data=np.nan)
+     modeled['a_ref'] = a_ref
+     modeled['I_L_ref'] = I_L_ref
+diff --git a/tests/test_solarposition.py b/tests/test_solarposition.py
+index 88093e0..a035470 100644
+--- a/tests/test_solarposition.py
++++ b/tests/test_solarposition.py
+@@ -159,6 +159,8 @@ def test_sun_rise_set_transit_spa(expected_rise_set_spa, golden, delta_t):
+     frame = pd.DataFrame({'sunrise': sunrise,
+                           'sunset': sunset,
+                           'transit': transit}, index=times)
++    # the default datetime unit varies between pandas versions
++    frame = frame.astype('datetime64[ns, UTC]')
+ 
+     result = solarposition.sun_rise_set_transit_spa(times, south.latitude,
+                                                     south.longitude,
+@@ -182,7 +184,8 @@ def test_sun_rise_set_transit_spa(expected_rise_set_spa, golden, delta_t):
+     for col, data in result.items():
+         result_rounded[col] = data.dt.round('s').tz_convert('MST')
+ 
+-    assert_frame_equal(expected_rise_set_spa, result_rounded)
++    assert_frame_equal(
++        expected_rise_set_spa.astype('datetime64[ns, MST]'), result_rounded)
+ 
+ 
+ @requires_ephem
+@@ -726,7 +729,9 @@ def test_hour_angle_with_tricky_timezones():
+         '2014-09-07 02:00:00',
+     ]).tz_localize('America/Santiago', nonexistent='shift_forward')
+ 
+-    with pytest.raises(pytz.exceptions.NonExistentTimeError):
++    # pandas < 3 raises the pytz exception, pandas >= 3 raises ValueError
++    with pytest.raises((pytz.exceptions.NonExistentTimeError, ValueError),
++                       match='nonexistent|00:00:00'):
+         times.normalize()
+ 
+     # should not raise `pytz.exceptions.NonExistentTimeError`
+@@ -740,7 +745,9 @@ def test_hour_angle_with_tricky_timezones():
+         '2014-11-02 02:00:00',
+     ]).tz_localize('America/Havana', ambiguous=[True, True, False, False])
+ 
+-    with pytest.raises(pytz.exceptions.AmbiguousTimeError):
++    # pandas < 3 raises the pytz exception, pandas >= 3 raises ValueError
++    with pytest.raises((pytz.exceptions.AmbiguousTimeError, ValueError),
++                       match='ambiguous|00:00:00'):
+         solarposition.hour_angle(times, longitude, eot)
+ 
+ 
+@@ -797,10 +804,10 @@ def test_sun_rise_set_transit_geometric(expected_rise_set_spa, golden_mst):
+ 
+ @pytest.mark.parametrize('tz', [None, 'utc', 'US/Eastern'])
+ def test__datetime_to_unixtime(tz):
+-    # for pandas < 2.0 where "unit" doesn't exist in pd.date_range. note that
+-    # unit of ns is the only option in pandas<2, and the default in pandas 2.x
++    # for pandas < 2.0 where "unit" doesn't exist in pd.date_range. The
++    # default unit varies between pandas versions, so convert to ns explicitly
+     times = pd.date_range(start='2019-01-01', freq='h', periods=3, tz=tz)
+-    expected = times.view(np.int64)/10**9
++    expected = times.values.astype('datetime64[ns]').astype(np.int64)/10**9
+     actual = solarposition._datetime_to_unixtime(times)
+     np.testing.assert_equal(expected, actual)
+ 
+diff --git a/tests/test_spa.py b/tests/test_spa.py
+index 67cab4c..4c07758 100644
+--- a/tests/test_spa.py
++++ b/tests/test_spa.py
+@@ -22,7 +22,8 @@ from .conftest import requires_numba
+ 
+ times = (pd.date_range('2003-10-17 12:30:30', periods=1, freq='D')
+            .tz_localize('MST'))
+-unixtimes = np.array(times.tz_convert('UTC').view(np.int64)*1.0/10**9)
++unixtimes = np.array(times.tz_convert('UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9)
+ 
+ lat = 39.742476
+ lon = -105.1786
+@@ -259,15 +260,18 @@ class SpaBase:
+         times = pd.DatetimeIndex([dt.datetime(1996, 7, 5, 0),
+                                   dt.datetime(2004, 12, 4, 0)]
+                                  ).tz_localize(
+-                                     'UTC').view(np.int64)*1.0/10**9
++                                     'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunrise = pd.DatetimeIndex([dt.datetime(1996, 7, 5, 7, 8, 15),
+                                     dt.datetime(2004, 12, 4, 4, 38, 57)]
+                                    ).tz_localize(
+-                                       'UTC').view(np.int64)*1.0/10**9
++                                       'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunset = pd.DatetimeIndex([dt.datetime(1996, 7, 5, 17, 1, 4),
+                                    dt.datetime(2004, 12, 4, 19, 2, 2)]
+                                   ).tz_localize(
+-                                      'UTC').view(np.int64)*1.0/10**9
++                                      'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         times = np.array(times)
+         sunrise = np.array(sunrise)
+         sunset = np.array(sunset)
+@@ -277,13 +281,16 @@ class SpaBase:
+ 
+         times = pd.DatetimeIndex([dt.datetime(1994, 1, 2), ]
+                                  ).tz_localize(
+-                                     'UTC').view(np.int64)*1.0/10**9
++                                     'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunset = pd.DatetimeIndex([dt.datetime(1994, 1, 2, 16, 59, 55), ]
+                                   ).tz_localize(
+-                                      'UTC').view(np.int64)*1.0/10**9
++                                      'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunrise = pd.DatetimeIndex([dt.datetime(1994, 1, 2, 7, 8, 12), ]
+                                    ).tz_localize(
+-                                       'UTC').view(np.int64)*1.0/10**9
++                                       'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         times = np.array(times)
+         sunrise = np.array(sunrise)
+         sunset = np.array(sunset)
+@@ -298,19 +305,22 @@ class SpaBase:
+                                   dt.datetime(2015, 8, 2),
+                                   dt.datetime(2015, 12, 2)],
+                                  ).tz_localize(
+-                                     'UTC').view(np.int64)*1.0/10**9
++                                     'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunrise = pd.DatetimeIndex([dt.datetime(2015, 1, 2, 7, 19),
+                                     dt.datetime(2015, 4, 2, 5, 43),
+                                     dt.datetime(2015, 8, 2, 5, 1),
+                                     dt.datetime(2015, 12, 2, 7, 1)],
+                                    ).tz_localize(
+-                                       'MST').view(np.int64)*1.0/10**9
++                                       'MST').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunset = pd.DatetimeIndex([dt.datetime(2015, 1, 2, 16, 49),
+                                    dt.datetime(2015, 4, 2, 18, 24),
+                                    dt.datetime(2015, 8, 2, 19, 10),
+                                    dt.datetime(2015, 12, 2, 16, 38)],
+                                   ).tz_localize(
+-                                      'MST').view(np.int64)*1.0/10**9
++                                      'MST').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         times = np.array(times)
+         sunrise = np.array(sunrise)
+         sunset = np.array(sunset)
+@@ -324,19 +334,20 @@ class SpaBase:
+                                   dt.datetime(2015, 8, 2),
+                                   dt.datetime(2015, 12, 2)],
+                                  ).tz_localize(
+-                                     'UTC').view(np.int64)*1.0/10**9
++                                     'UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunrise = pd.DatetimeIndex([dt.datetime(2015, 1, 2, 7, 36),
+                                     dt.datetime(2015, 4, 2, 5, 58),
+                                     dt.datetime(2015, 8, 2, 5, 13),
+                                     dt.datetime(2015, 12, 2, 7, 17)],
+-                                   ).tz_localize('Asia/Shanghai').view(
+-                                       np.int64)*1.0/10**9
++                                   ).tz_localize('Asia/Shanghai').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         sunset = pd.DatetimeIndex([dt.datetime(2015, 1, 2, 17, 0),
+                                    dt.datetime(2015, 4, 2, 18, 39),
+                                    dt.datetime(2015, 8, 2, 19, 28),
+                                    dt.datetime(2015, 12, 2, 16, 50)],
+-                                  ).tz_localize('Asia/Shanghai').view(
+-                                      np.int64)*1.0/10**9
++                                  ).tz_localize('Asia/Shanghai').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         times = np.array(times)
+         sunrise = np.array(sunrise)
+         sunset = np.array(sunset)
+@@ -348,7 +359,8 @@ class SpaBase:
+     def test_earthsun_distance(self):
+         times = (pd.date_range('2003-10-17 12:30:30', periods=1, freq='D')
+                    .tz_localize('MST'))
+-        unixtimes = times.tz_convert('UTC').view(np.int64)*1.0/10**9
++        unixtimes = times.tz_convert('UTC').values.astype(
++    'datetime64[ns]').astype(np.int64)*1.0/10**9
+         unixtimes = np.array(unixtimes)
+         result = self.spa.earthsun_distance(unixtimes, 64.0, 1)
+         assert_almost_equal(R, result, 6)

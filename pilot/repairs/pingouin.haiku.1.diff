@@ -1,0 +1,243 @@
+diff --git a/src/pingouin/correlation.py b/src/pingouin/correlation.py
+index 8edc964..f964f3d 100644
+--- a/src/pingouin/correlation.py
++++ b/src/pingouin/correlation.py
+@@ -1095,13 +1095,18 @@ def rcorr(
+             mat_upper = self.corr(method=lambda x, y: spearmanr(x, y)[1], numeric_only=True)
+ 
+         if padjust is not None:
+-            pvals = mat_upper.to_numpy()[tif(mat, k=1)]
+-            mat_upper.to_numpy()[tif(mat, k=1)] = multicomp(pvals, alpha=0.05, method=padjust)[1]
++            # Write to an explicit copy (in-place writes into a to_numpy() view are unreliable)
++            arr_upper = mat_upper.to_numpy(copy=True)
++            idx_upper = tif(mat, k=1)
++            arr_upper[idx_upper] = multicomp(arr_upper[idx_upper], alpha=0.05, method=padjust)[1]
++            mat_upper = pd.DataFrame(arr_upper, index=mat_upper.index, columns=mat_upper.columns)
+ 
+     # Convert r to text
+     mat = mat.astype(str)
+-    # Inplace modification of the diagonal
+-    np.fill_diagonal(mat.to_numpy(), "-")
++    # Modify the diagonal on an explicit copy
++    arr_mat = mat.to_numpy(copy=True)
++    np.fill_diagonal(arr_mat, "-")
++    mat = pd.DataFrame(arr_mat, index=mat.index, columns=mat.columns)
+ 
+     if upper == "pval":
+ 
+@@ -1118,8 +1123,10 @@ def rcorr(
+             mat_upper = mat_upper.map(lambda x: ffp(x, precision=decimals))
+ 
+     # Replace upper triangle by p-values or n
+-    mat.to_numpy()[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
+-    return mat
++    arr_mat = mat.to_numpy(copy=True)
++    idx_upper = tif(mat, k=1)
++    arr_mat[idx_upper] = mat_upper.to_numpy()[idx_upper]
++    return pd.DataFrame(arr_mat, index=mat.index, columns=mat.columns)
+ 
+ 
+ def rm_corr(data=None, x=None, y=None, subject=None):
+diff --git a/src/pingouin/distribution.py b/src/pingouin/distribution.py
+index 1ddf0c5..526195e 100644
+--- a/src/pingouin/distribution.py
++++ b/src/pingouin/distribution.py
+@@ -503,12 +503,14 @@ def _check_multilevel_rm(data, func="epsilon"):
+             # We end up with a one-way design. It is similar to applying
+             # a paired T-test to gain scores instead of using repeated measures
+             # on two time points. Here we have computed the gain scores.
+-            data = (
+-                data.groupby(level=1, axis=1, observed=True, group_keys=False)
+-                .diff(axis=1)
+-                .dropna(axis=1)
++            # (Computed explicitly: groupby(axis=1) was removed in pandas 3.)
++            lvl0 = data.columns.get_level_values(0).unique()
++            lvl1 = sorted(data.columns.get_level_values(1).unique())
++            gains = pd.DataFrame(
++                {g: data[(lvl0[1], g)] - data[(lvl0[0], g)] for g in lvl1},
++                index=data.index,
+             )
+-            data = data.droplevel(level=0, axis=1)
++            data = gains.dropna(axis=1)
+         else:
+             # Both factors have more than 2 levels -- differ from R / JASP
+             if func == "epsilon":
+diff --git a/src/pingouin/nonparametric.py b/src/pingouin/nonparametric.py
+index 19c1a7c..6b9def4 100644
+--- a/src/pingouin/nonparametric.py
++++ b/src/pingouin/nonparametric.py
+@@ -715,7 +715,9 @@ def friedman(data=None, dv=None, within=None, subject=None, method="chisq"):
+     # Correction for ties
+     ties = 0
+     for i in range(n):
+-        replist, repnum = scipy.stats.find_repeats(X[i])
++        # Counts of each distinct value (values seen once contribute 0 to the correction).
++        # scipy.stats.find_repeats was removed from SciPy.
++        _, repnum = np.unique(X[i], return_counts=True)
+         for t in repnum:
+             ties += t * (t * t - 1)
+ 
+diff --git a/src/pingouin/pairwise.py b/src/pingouin/pairwise.py
+index 302efc4..02a25c1 100644
+--- a/src/pingouin/pairwise.py
++++ b/src/pingouin/pairwise.py
+@@ -743,12 +743,18 @@ def ptests(
+         mat_upper.loc[a, b] = p
+ 
+     if padjust is not None:
+-        pvals = mat_upper.to_numpy()[tif(mat, k=1)]
+-        mat_upper.to_numpy()[tif(mat, k=1)] = multicomp(pvals, alpha=0.05, method=padjust)[1]
++        # Write to an explicit copy: in-place writes into a to_numpy() view are not
++        # guaranteed to reach the DataFrame (pandas copy-on-write).
++        arr_upper = mat_upper.to_numpy(copy=True)
++        idx_upper = tif(mat, k=1)
++        arr_upper[idx_upper] = multicomp(arr_upper[idx_upper], alpha=0.05, method=padjust)[1]
++        mat_upper = pd.DataFrame(arr_upper, index=mat_upper.index, columns=mat_upper.columns)
+ 
+     # Convert T-values to str, and fill the diagonal with "-"
+     mat = mat.astype(str)
+-    np.fill_diagonal(mat.to_numpy(), "-")
++    arr_mat = mat.to_numpy(copy=True)
++    np.fill_diagonal(arr_mat, "-")
++    mat = pd.DataFrame(arr_mat, index=mat.index, columns=mat.columns)
+ 
+     def replace_pval(x):
+         for key, value in pval_stars.items():
+@@ -763,8 +769,10 @@ def ptests(
+         mat_upper = mat_upper.map(lambda x: ffp(x, precision=decimals))
+ 
+     # Replace upper triangle by p-values
+-    mat.to_numpy()[tif(mat, k=1)] = mat_upper.to_numpy()[tif(mat, k=1)]
+-    return mat
++    arr_mat = mat.to_numpy(copy=True)
++    idx_upper = tif(mat, k=1)
++    arr_mat[idx_upper] = mat_upper.to_numpy()[idx_upper]
++    return pd.DataFrame(arr_mat, index=mat.index, columns=mat.columns)
+ 
+ 
+ @pf.register_dataframe_method
+diff --git a/src/pingouin/parametric.py b/src/pingouin/parametric.py
+index f8f87c9..552c6ef 100644
+--- a/src/pingouin/parametric.py
++++ b/src/pingouin/parametric.py
+@@ -1192,7 +1192,7 @@ def anovan(data=None, dv=None, between=None, ss_type=2, effsize="np2"):
+     # Effect size
+     if effsize == "n2":
+         # Get standard eta-square for all effects except residuals (last)
+-        all_n2 = (aov["SS"] / aov["SS"].sum()).to_numpy()
++        all_n2 = (aov["SS"] / aov["SS"].sum()).to_numpy(copy=True)
+         all_n2[-1] = np.nan
+         aov["n2"] = all_n2
+     else:
+@@ -1733,11 +1733,11 @@ def ancova(data=None, dv=None, between=None, covar=None, effsize="np2"):
+ 
+     # Add effect sizes
+     if effsize == "n2":
+-        all_effsize = (aov["SS"] / aov["SS"].sum()).to_numpy()
++        all_effsize = (aov["SS"] / aov["SS"].sum()).to_numpy(copy=True)
+         all_effsize[-1] = np.nan
+     else:
+         ss_resid = aov["SS"].iloc[-1]
+-        all_effsize = aov["SS"].apply(lambda x: x / (x + ss_resid)).to_numpy()
++        all_effsize = aov["SS"].apply(lambda x: x / (x + ss_resid)).to_numpy(copy=True)
+         all_effsize[-1] = np.nan
+     aov[effsize] = all_effsize
+ 
+diff --git a/src/pingouin/power.py b/src/pingouin/power.py
+index acf0d1d..7bdc566 100644
+--- a/src/pingouin/power.py
++++ b/src/pingouin/power.py
+@@ -157,7 +157,12 @@ def power_ttest(
+             dof = (n - 1) * tsample
+             nc = d * np.sqrt(n / tsample)
+             tcrit = stats.t.ppf(1 - alpha / tside, dof)
+-            return stats.nct.sf(tcrit, dof, nc) + stats.nct.cdf(-tcrit, dof, nc)
++            # nc >= 0 here, so the lower-tail term is negligible. SciPy >= 1.14 can return NaN
++            # for it at large sample sizes (underflow); it is treated as zero in that case.
++            lower = stats.nct.cdf(-tcrit, dof, nc)
++            if np.isnan(lower):
++                lower = 0.0
++            return stats.nct.sf(tcrit, dof, nc) + lower
+ 
+     else:  # Alternative = 'greater'
+ 
+@@ -324,7 +329,12 @@ def power_ttest2n(nx, ny, d=None, power=None, alpha=0.05, alternative="two-sided
+             dof = nx + ny - 2
+             nc = d * (1 / np.sqrt(1 / nx + 1 / ny))
+             tcrit = stats.t.ppf(1 - alpha / tside, dof)
+-            return stats.nct.sf(tcrit, dof, nc) + stats.nct.cdf(-tcrit, dof, nc)
++            # nc >= 0 here, so the lower-tail term is negligible. SciPy >= 1.14 can return NaN
++            # for it at large sample sizes (underflow); it is treated as zero in that case.
++            lower = stats.nct.cdf(-tcrit, dof, nc)
++            if np.isnan(lower):
++                lower = 0.0
++            return stats.nct.sf(tcrit, dof, nc) + lower
+ 
+     else:  # Alternative = 'greater'
+ 
+diff --git a/src/pingouin/regression.py b/src/pingouin/regression.py
+index b182670..65615d5 100644
+--- a/src/pingouin/regression.py
++++ b/src/pingouin/regression.py
+@@ -599,6 +599,38 @@ def _relimp(S):
+     return stats_relimp
+ 
+ 
++def _logreg_init_kwargs(kwargs):
++    """Translate penalty / C arguments to the scikit-learn constructor arguments.
++
++    Older scikit-learn versions take ``penalty`` (default: no penalty) and ``C``
++    (inverse regularization strength). Newer versions removed ``penalty`` and
++    replaced ``C`` by ``alpha`` (regularization strength, ``alpha = 1 / C``),
++    where ``alpha=0`` means no penalty, and ``l1_ratio`` selects the penalty type.
++    """
++    from inspect import signature
++    from sklearn.linear_model import LogisticRegression
++
++    kwargs = dict(kwargs)
++    if "penalty" in signature(LogisticRegression.__init__).parameters:
++        # Legacy scikit-learn API
++        kwargs.setdefault("penalty", None)
++        return kwargs
++
++    penalty = kwargs.pop("penalty", None)
++    C = kwargs.pop("C", None)
++    if penalty in (None, "none"):
++        kwargs.setdefault("alpha", 0.0)
++    else:
++        kwargs.setdefault("alpha", 1.0 if C is None else 1.0 / C)
++        if penalty == "l1":
++            kwargs.setdefault("l1_ratio", 1.0)
++        elif penalty == "l2":
++            kwargs.setdefault("l1_ratio", 0.0)
++        elif penalty != "elasticnet":
++            raise ValueError(f"Unsupported penalty: {penalty}")
++    return kwargs
++
++
+ def logistic_regression(
+     X, y, coef_only=False, alpha=0.05, as_dataframe=True, remove_na=False, **kwargs
+ ):
+@@ -892,8 +924,7 @@ def logistic_regression(
+         # https://stats.stackexchange.com/a/204324/253579
+         # Updated in Pingouin > 0.3.6 to be consistent with R
+         kwargs["solver"] = "newton-cg"
+-    if "penalty" not in kwargs:
+-        kwargs["penalty"] = None
++    kwargs = _logreg_init_kwargs(kwargs)
+     lom = LogisticRegression(**kwargs)
+     lom.fit(X, y)
+ 
+diff --git a/tests/test_regression.py b/tests/test_regression.py
+index 992abbb..401cf2c 100644
+--- a/tests/test_regression.py
++++ b/tests/test_regression.py
+@@ -290,7 +290,7 @@ class TestRegression(TestCase):
+ 
+         # Test **kwargs
+         logistic_regression(X, y, solver="sag", C=10, max_iter=10000, penalty="l2")
+-        logistic_regression(X, y, solver="sag", multi_class="auto")
++        logistic_regression(X, y, solver="sag")
+ 
+         # Test regularization coefficients are strictly closer to 0 than
+         # unregularized

@@ -1,0 +1,292 @@
+"""pytest plugin: keep the numbers your tests already compute, so two runs can be compared.
+
+    pytest -o enable_assertion_pass_hook=true --moved-out before.npz     # then change something: a dependency, the code
+    pytest -o enable_assertion_pass_hook=true --moved-out after.npz
+    python moved.py before.npz after.npz
+
+No change to the tests. The plugin wraps the comparison helpers tests already use (numpy.testing, numpy.allclose and
+isclose, pytest.approx, pandas.testing, math.isclose) and stores both sides of each comparison. It also stores the
+numbers in plain `assert` lines, read from the text pytest makes for them. Tolerances play no part, so a test that stays
+green can still show a number that moved. Whatever could not be kept is counted, and `moved` prints the count.
+
+The file holds four arrays: `keys` (JSON as bytes: test, line, kind, which time, side), `lengths`, `values` (all sides end to
+end) and `about` (JSON as bytes: how each test ended, and what was not kept).
+"""
+import contextlib
+import functools
+import importlib
+import inspect
+import json
+import math
+import random
+import re
+import sys
+import types
+import warnings
+
+import numpy as np
+import pytest
+
+LONGEST = 4096  # numbers kept from one array; a longer one is sampled evenly
+LOOP = 200  # comparisons kept from one line of one test
+_state = {"node": None, "files": (), "count": {}, "data": {}, "outcome": {}, "busy": False, "not_kept": {"sampled": 0, "in_long_loops": 0, "shortened_asserts": 0}}
+_QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
+_NUMBER = re.compile(r"(?<![\w.])[-+]?(?:(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?|inf|nan)(?![\w.])")
+
+
+def _flat(x):
+    """The numbers in x as one row of floats, or None if it holds none."""
+    if isinstance(x, (str, bytes)) or x is None:
+        return None
+    if type(x).__module__.startswith("pandas") and hasattr(x, "select_dtypes"):
+        x = x.select_dtypes("number")
+    if isinstance(x, dict):
+        x = list(x.values())
+    for attr in ("magnitude", "value"):  # pint and astropy quantities
+        if hasattr(x, attr) and not isinstance(x, np.ndarray) and not callable(getattr(x, attr)):
+            x = getattr(x, attr)
+    if isinstance(x, np.ma.MaskedArray):  # what sits under a mask is not part of the answer
+        x = np.ma.filled(x.astype(complex if x.dtype.kind == "c" else float), np.nan)
+    a = np.asarray(x)
+    if a.dtype.kind == "O":
+        a = a.astype(float)
+    if a.dtype.kind not in "fiuc" or a.size == 0:
+        return None
+    a = a.ravel()
+    if a.dtype.kind == "c":  # a real answer stored as complex is the same answer
+        a = np.concatenate([a.real, a.imag]) if np.any(a.imag) else a.real
+    return a.astype(np.float64)
+
+
+@contextlib.contextmanager
+def _quiet():
+    """No warnings from reading the numbers. Not `warnings.catch_warnings`, which makes Python forget the ones it has already shown."""
+    show = warnings._showwarnmsg
+    warnings._showwarnmsg = lambda message: None
+    try:
+        with np.errstate(all="ignore"):
+            yield
+    finally:
+        warnings._showwarnmsg = show
+
+
+def _keep(kind, where, **sides):
+    """Store one comparison. Nothing that goes wrong in here may reach the test."""
+    node = _state["node"]
+    if node is None:
+        return
+    line = (node, where, kind)
+    n = _state["count"][line] = _state["count"].get(line, 0) + 1
+    if n > LOOP:
+        _state["not_kept"]["in_long_loops"] += 1
+        return
+    with _quiet():
+        for side, value in sides.items():
+            try:
+                a = _flat(value)
+            except Exception:  # not numbers after all
+                continue
+            if a is None:
+                continue
+            size = a.size
+            if size > LONGEST:
+                a = a[np.linspace(0, a.size - 1, LONGEST).astype(int)]
+                _state["not_kept"]["sampled"] += 1
+                _state["data"][(*line, n, f"{side} size")] = np.array([float(size)])
+            _state["data"][(*line, n, side)] = a.copy()
+
+
+def _is_test_file(name):
+    base = name.rsplit("/", 1)[-1]
+    return base.startswith(("test_", "conftest")) or base.endswith("_test.py") or "/tests/" in name
+
+
+def _caller(depth=2):
+    """Who asked for this comparison: the nearest file, and the line to file it under.
+
+    The line is the running test's own when it is on the stack, because a line inside a helper library moves when that library
+    is updated. None when pytest itself is comparing again to write its message.
+    """
+    f, near = sys._getframe(depth), None
+    while f is not None:
+        name = f.f_code.co_filename.replace("\\", "/")
+        if "/pluggy/" in name:
+            break
+        if name in _state["files"]:
+            return near or name, f"{name.rsplit('/', 1)[-1]}:{f.f_lineno}"
+        if "pytest_moved" not in name and "contextlib" not in name and "/_pytest/" not in name and "numpy/testing" not in name and near is None:
+            near, line = name, f.f_lineno
+        f = f.f_back
+    return (near, f"{near.rsplit('/', 1)[-1]}:{line}") if near else (None, None)
+
+
+class _StandIn:
+    """Takes the place of a comparison function, and passes for it.
+
+    Libraries such as astropy and unyt look numpy's functions up in a dict of their own, so this has to be equal to the function
+    it stands for, with the same hash. It also has to act the same as a class attribute and when it is pickled.
+    """
+
+    def __init__(self, original, sides, tests_only):
+        functools.update_wrapper(self, original)
+        self._sides, self._tests_only = sides, tests_only
+
+    def __call__(self, *args, **kwargs):
+        original = self.__wrapped__
+        if _state["busy"] or _state["node"] is None:
+            return original(*args, **kwargs)
+        _state["busy"] = True
+        try:
+            path, line = _caller()
+            if path and (not self._tests_only or _is_test_file(path)):
+                got = [args[i] if len(args) > i else kwargs.get(s) for i, s in enumerate(self._sides)]
+                _keep(self.__name__, line, left=got[0], right=got[1])
+            return original(*args, **kwargs)
+        finally:
+            _state["busy"] = False
+
+    def __eq__(self, other):
+        return other is self or other is self.__wrapped__ or (isinstance(other, _StandIn) and other.__wrapped__ is self.__wrapped__)
+
+    def __hash__(self):
+        return hash(self.__wrapped__)
+
+    def __getattr__(self, name):
+        if name == "__wrapped__":
+            raise AttributeError(name)
+        return getattr(self.__wrapped__, name)
+
+    def __get__(self, obj, owner=None):
+        return self if obj is None or not hasattr(type(self.__wrapped__), "__get__") else types.MethodType(self, obj)
+
+    def __reduce__(self):
+        return _by_name, (self.__module__, self.__name__)
+
+
+def _by_name(module, name):
+    return getattr(importlib.import_module(module), name)
+
+
+def _wrap(owner, name, sides, tests_only=False):
+    original = getattr(owner, name, None)
+    if original is not None and not isinstance(original, _StandIn):
+        setattr(owner, name, _StandIn(original, sides, tests_only))
+
+
+def _wrap_approx():
+    for example in (1.0, [1.0], {"a": 1.0}, np.array([1.0])):
+        c = type(pytest.approx(example))
+        if "__eq__" not in c.__dict__ or hasattr(c, "_moved"):
+            continue
+        c._moved = True
+        original = c.__dict__["__eq__"]
+
+        def eq(self, actual, _original=original):
+            if not _state["busy"] and _state["node"] is not None:
+                path, line = _caller()
+                if path:
+                    _keep("approx", line, left=actual, right=getattr(self, "expected", None))
+            busy, _state["busy"] = _state["busy"], True
+            try:
+                return _original(self, actual)
+            finally:
+                _state["busy"] = busy
+
+        c.__eq__ = eq
+
+
+def pytest_addoption(parser):
+    parser.addoption("--moved-out", default=None, help="write the numbers the tests compare to this .npz file")
+    parser.addoption("--moved-no-seed", action="store_true", help="do not reseed the global random generators before each test")
+
+
+def _seed(config):
+    # Without this a test that fails or is skipped uses a different share of the global random stream, and every
+    # later test that draws from it would look as if its numbers had moved.
+    if config.getoption("--moved-out") and not config.getoption("--moved-no-seed"):
+        random.seed(0)
+        np.random.seed(0)
+
+
+def pytest_configure(config):
+    if not config.getoption("--moved-out"):
+        return
+    if getattr(config.option, "numprocesses", None) or hasattr(config, "workerinput"):
+        raise pytest.UsageError("--moved-out can't record a run that is split over processes yet. Leave out -n (or add -p no:xdist).")
+    _seed(config)
+    import numpy.testing as nt
+    for name in ("assert_allclose", "assert_almost_equal", "assert_array_almost_equal", "assert_approx_equal",
+                 "assert_equal", "assert_array_equal", "assert_array_less", "assert_array_almost_equal_nulp"):
+        _wrap(nt, name, ("actual", "desired"))
+    for name in ("allclose", "isclose", "array_equal"):
+        _wrap(np, name, ("a", "b"), tests_only=True)
+    _wrap(math, "isclose", ("a", "b"), tests_only=True)
+    _wrap_approx()
+    try:
+        import pandas.testing as pt
+        import pandas._testing as pt2
+    except ImportError:
+        return
+    for owner in (pt, pt2):
+        for name in ("assert_series_equal", "assert_frame_equal", "assert_almost_equal"):
+            _wrap(owner, name, ("left", "right"))
+
+
+def pytest_make_collect_report(collector):
+    _seed(collector.config)  # test files that draw random inputs while being imported
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    _seed(item.config)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_call(item):
+    _state["node"] = item.nodeid
+    code = getattr(inspect.unwrap(getattr(item, "function", None)), "__code__", None)
+    # A test inherited from a class in another file runs that file's lines.
+    _state["files"] = {str(f).replace("\\", "/") for f in (item.path, code and code.co_filename) if f}
+    yield
+    _state["node"] = None
+
+
+def pytest_assertion_pass(item, lineno, orig, expl):
+    _state["asserts_seen"] = True
+    text = expl.split("\n")[0][:2000]
+    if "..." in text:  # pytest shortened it, so which numbers are left is arbitrary
+        _state["not_kept"]["shortened_asserts"] += 1
+        return
+    numbers = [float(x) for x in _NUMBER.findall(_QUOTED.sub("", text))]
+    if "{" in text:  # sets print in any order
+        numbers.sort()
+    if numbers and "approx" not in orig and "isclose" not in orig and "allclose" not in orig:
+        _state["node"] = _state["node"] or item.nodeid
+        _keep("assert", f"line {lineno}", left=numbers)
+
+
+def pytest_terminal_summary(terminalreporter, config):
+    out = config.getoption("--moved-out")
+    if out:
+        terminalreporter.write_line(f"moved: {len({k[:-1] for k in _state['data']})} comparisons kept in {out}")
+        if not _state.get("asserts_seen") and "passed" in _state["outcome"].values():
+            terminalreporter.write_line("moved: pytest passed on no plain `assert` lines. If your tests have any, add -o enable_assertion_pass_hook=true and delete the __pycache__ folders in your tests.")
+
+
+def pytest_runtest_logreport(report):
+    if report.when == "call" or report.outcome != "passed":
+        if _state["outcome"].get(report.nodeid) != "failed":
+            _state["outcome"][report.nodeid] = report.outcome
+
+
+def _text(x):
+    return np.frombuffer(json.dumps(x).encode(), dtype=np.uint8)
+
+
+def pytest_sessionfinish(session):
+    out = session.config.getoption("--moved-out")
+    if out:
+        data = _state["data"]
+        with open(out, "wb") as fh:  # an open file, so that numpy adds no ending to the name
+            np.savez_compressed(fh, keys=_text(list(data)), lengths=np.array([a.size for a in data.values()], dtype=np.int64),
+                                values=np.concatenate([*data.values(), np.empty(0)]), about=_text({"outcome": _state["outcome"], "not_kept": _state["not_kept"]}))

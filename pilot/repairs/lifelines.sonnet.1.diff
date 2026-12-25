@@ -1,0 +1,394 @@
+diff --git a/lifelines/fitters/__init__.py b/lifelines/fitters/__init__.py
+index 686e44f..ed1382b 100644
+--- a/lifelines/fitters/__init__.py
++++ b/lifelines/fitters/__init__.py
+@@ -2,7 +2,7 @@
+ from __future__ import annotations
+ from functools import partial, wraps
+ from inspect import getfullargspec
+-from datetime import datetime
++from datetime import datetime, timezone
+ from textwrap import dedent
+ import typing as t
+ import collections
+@@ -1229,8 +1229,8 @@ class ParametricUnivariateFitter(UnivariateFitter):
+         # use numerical solver to find the value p = e^{-H(t)}. I think I could use `root` in scipy
+         # instead of the scalar version. TODO
+         def _find_root(_p):
+-            f = lambda t: _p - self.survival_function_at_times(t).values
+-            fprime = lambda t: self.survival_function_at_times(t).values * self.hazard_at_times(t).values
++            f = lambda t: _p - self.survival_function_at_times(t).values.item()
++            fprime = lambda t: self.survival_function_at_times(t).values.item() * self.hazard_at_times(t).values.item()
+             return root_scalar(f, bracket=(1e-10, 2 * self.timeline[-1]), fprime=fprime, x0=1.0).root
+ 
+         try:
+@@ -1776,7 +1776,7 @@ class ParametricRegressionFitter(RegressionFitter):
+         fit_options: Optional[dict] = None,
+     ) -> ParametricRegressionFitter:
+ 
+-        self._time_fit_was_called = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S") + " UTC"
++        self._time_fit_was_called = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+         self._n_examples = df.shape[0]
+         self.weights_col = weights_col
+         self.entry_col = entry_col
+@@ -1821,11 +1821,11 @@ class ParametricRegressionFitter(RegressionFitter):
+ 
+         self._check_values_pre_fitting(Xs, utils.coalesce(Ts[1], Ts[0]), E, weights, entries)
+ 
+-        _norm_std = Xs.std(0)
++        _norm_std = Xs.std(axis=0)
+         _index = Xs.columns
+ 
+         self._cols_to_not_penalize = self._find_cols_to_not_penalize(_norm_std)
+-        self._norm_std = Xs.std(0)
++        self._norm_std = Xs.std(axis=0)
+         _constant_cols = pd.Series(
+             [_norm_std.loc[param_name, variable_name] < 1e-8 for (param_name, variable_name) in _index], index=_index
+         )
+@@ -3236,7 +3236,7 @@ class ParametericAFTRegressionFitter(ParametricRegressionFitter):
+         """
+         See https://github.com/CamDavidsonPilon/lifelines/issues/664
+         """
+-        constant_col = (Xs.std(0) < 1e-8).idxmax()
++        constant_col = (Xs.std(axis=0) < 1e-8).idxmax()
+ 
+         def _transform_ith_param(param):
+             if param <= 0:
+diff --git a/lifelines/fitters/aalen_additive_fitter.py b/lifelines/fitters/aalen_additive_fitter.py
+index 1f39f2c..6eb3520 100644
+--- a/lifelines/fitters/aalen_additive_fitter.py
++++ b/lifelines/fitters/aalen_additive_fitter.py
+@@ -1,6 +1,6 @@
+ # -*- coding: utf-8 -*-
+ import warnings
+-from datetime import datetime
++from datetime import datetime, timezone
+ import time
+ 
+ import numpy as np
+@@ -153,7 +153,7 @@ class AalenAdditiveFitter(RegressionFitter):
+             aaf.print_summary()
+ 
+         """
+-        self._time_fit_was_called = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S") + " UTC"
++        self._time_fit_was_called = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+ 
+         df = df.copy()
+ 
+@@ -170,7 +170,7 @@ class AalenAdditiveFitter(RegressionFitter):
+         self.event_observed = E.copy()
+         self.weights = weights.copy()
+ 
+-        self._norm_std = X.std(0)
++        self._norm_std = X.std(axis=0)
+ 
+         # if we included an intercept, we need to fix not divide by zero.
+         if self.fit_intercept:
+diff --git a/lifelines/fitters/cox_time_varying_fitter.py b/lifelines/fitters/cox_time_varying_fitter.py
+index d58cb41..31e5d85 100644
+--- a/lifelines/fitters/cox_time_varying_fitter.py
++++ b/lifelines/fitters/cox_time_varying_fitter.py
+@@ -1,7 +1,7 @@
+ # -*- coding: utf-8 -*-
+ 
+ 
+-from datetime import datetime
++from datetime import datetime, timezone
+ import warnings
+ import time
+ from typing import Optional
+@@ -172,7 +172,7 @@ class CoxTimeVaryingFitter(SemiParametricRegressionFitter, ProportionalHazardMix
+         self.stop_col = stop_col
+         self.start_col = start_col
+         self.formula = formula
+-        self._time_fit_was_called = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S") + " UTC"
++        self._time_fit_was_called = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+ 
+         df = df.copy()
+ 
+@@ -210,8 +210,8 @@ class CoxTimeVaryingFitter(SemiParametricRegressionFitter, ProportionalHazardMix
+ 
+         self._check_values(X, events, start, stop)
+ 
+-        self._norm_mean = X.mean(0)
+-        self._norm_std = X.std(0)
++        self._norm_mean = X.mean(axis=0)
++        self._norm_std = X.std(axis=0)
+ 
+         beta_, self.log_likelihood_, self._hessian_ = self._newton_raphson_for_efron_model(
+             normalize(X, self._norm_mean, self._norm_std),
+diff --git a/lifelines/fitters/coxph_fitter.py b/lifelines/fitters/coxph_fitter.py
+index 0a627a8..86b9ff9 100644
+--- a/lifelines/fitters/coxph_fitter.py
++++ b/lifelines/fitters/coxph_fitter.py
+@@ -2,7 +2,7 @@
+ from __future__ import annotations
+ from typing import Callable, Iterator, List, Optional, Tuple, Union, Any, Iterable
+ from textwrap import dedent, fill
+-from datetime import datetime
++from datetime import datetime, timezone
+ import warnings
+ import time
+ 
+@@ -1214,7 +1214,7 @@ class SemiParametricPHFitter(ProportionalHazardMixin, SemiParametricRegressionFi
+             cph.predict_median(df)
+ 
+         """
+-        self._time_fit_was_called = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S") + " UTC"
++        self._time_fit_was_called = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+         self.duration_col = duration_col
+         self.event_col = event_col
+         self.robust = robust
+@@ -1241,8 +1241,8 @@ class SemiParametricPHFitter(ProportionalHazardMixin, SemiParametricRegressionFi
+         # TODO: doesn't handle weights, nor strata
+         self._central_values = self._compute_central_values_of_raw_training_data(df, self.strata)
+ 
+-        self._norm_mean = X.mean(0)
+-        self._norm_std = X.std(0)
++        self._norm_mean = X.mean(axis=0)
++        self._norm_std = X.std(axis=0)
+ 
+         # this is surprisingly faster to do...
+         X_norm = pd.DataFrame(
+diff --git a/lifelines/fitters/generalized_gamma_regression_fitter.py b/lifelines/fitters/generalized_gamma_regression_fitter.py
+index 23acbec..5547581 100644
+--- a/lifelines/fitters/generalized_gamma_regression_fitter.py
++++ b/lifelines/fitters/generalized_gamma_regression_fitter.py
+@@ -112,7 +112,7 @@ class GeneralizedGammaRegressionFitter(ParametricRegressionFitter):
+ 
+     def _create_initial_point(self, Ts, E, entries, weights, Xs):
+         # detect constant columns
+-        constant_col = (Xs.var(0) < 1e-8).idxmax()
++        constant_col = (Xs.var(axis=0) < 1e-8).idxmax()
+ 
+         uni_model = GeneralizedGammaFitter()
+ 
+diff --git a/lifelines/fitters/npmle.py b/lifelines/fitters/npmle.py
+index abc57dd..886ac01 100644
+--- a/lifelines/fitters/npmle.py
++++ b/lifelines/fitters/npmle.py
+@@ -187,7 +187,7 @@ def npmle(left, right, tol=1e-7, weights=None, verbose=False, max_iter=1e5, opti
+ def scipy_minimize_fit(turnbull_interval_lookup, turnbull_intervals, weights, tol, verbose):
+     import autograd.numpy as anp
+     from autograd import value_and_grad
+-    from scipy.optimize import minimize
++    from scipy.optimize import minimize, Bounds, LinearConstraint
+ 
+     def cumulative_sum(p):
+         return anp.concatenate((anp.zeros(1), p)).cumsum()
+@@ -197,24 +197,25 @@ def scipy_minimize_fit(turnbull_interval_lookup, turnbull_intervals, weights, to
+         ix = anp.array(list(turnbull_interval_lookup.values()))
+         return -(weights * anp.log(P[ix[:, 1] + 1] - P[ix[:, 0]])).sum()
+ 
+-    def con(p):
+-        return p.sum() - 1
+-
+     # initialize to equal weight
+     T = len(turnbull_intervals)
+     p = 1 / T * np.ones(T)
+ 
+-    cons = {"type": "eq", "fun": con}
++    # SLSQP (the default with constraints) fails on this problem with recent SciPy, so use trust-constr.
++    # The lower bound is slightly above 0 to keep the log finite.
+     results = minimize(
+         value_and_grad(negative_log_likelihood),
+         args=(turnbull_interval_lookup, weights),
+         x0=p,
+-        bounds=[(0, 1)] * T,
++        method="trust-constr",
++        bounds=Bounds(1e-12, 1, keep_feasible=True),
+         jac=True,
+-        constraints=cons,
++        constraints=LinearConstraint(np.ones((1, T)), 1, 1),
+         tol=tol,
+-        options={"disp": verbose},
++        options={"verbose": int(verbose), "maxiter": 10_000},
+     )
++    if not results.success:
++        warnings.warn("NPMLE optimization did not converge: %s" % results.message, ConvergenceWarning)
+     return results.x
+ 
+ 
+diff --git a/lifelines/plotting.py b/lifelines/plotting.py
+index 36e3520..240016e 100644
+--- a/lifelines/plotting.py
++++ b/lifelines/plotting.py
+@@ -310,7 +310,7 @@ def qq_plot(model, ax=None, scatter_color="k", **plot_kwargs):
+             entry=model.entry,
+         )
+         sf, cdf = (
+-            kmf.survival_function_.mean(1),
++            kmf.survival_function_.mean(axis=1),
+             kmf.cumulative_density_[COL_EMP + "_lower"],
+         )
+     q = np.unique(cdf.values)
+@@ -554,7 +554,7 @@ def add_at_risk_counts(
+                     )
+                     .fillna(0)
+                 )
+-                counts.extend([int(c) for c in event_table_slice.loc[rows_to_show]])
++                counts.extend([int(np.asarray(c).item()) for c in event_table_slice.loc[rows_to_show]])
+             else:
+                 counts.extend([0 for _ in range(n_rows)])
+         if n_rows > 1:
+diff --git a/lifelines/statistics.py b/lifelines/statistics.py
+index 2db02bb..ec9769b 100644
+--- a/lifelines/statistics.py
++++ b/lifelines/statistics.py
+@@ -788,9 +788,9 @@ def multivariate_logrank_test(
+     n_groups = unique_groups.shape[0]
+ 
+     # compute the factors needed
+-    n_ij = rm.sum(0).values - rm.cumsum(0).shift(1).fillna(0)
+-    d_i = obs.sum(1)
+-    n_i = rm.values.sum() - rm.sum(1).cumsum().shift(1).fillna(0)
++    n_ij = rm.sum(axis=0).values - rm.cumsum(axis=0).shift(1).fillna(0)
++    d_i = obs.sum(axis=1)
++    n_i = rm.values.sum() - rm.sum(axis=1).cumsum().shift(1).fillna(0)
+     ev_i = n_ij.mul(d_i / n_i, axis="index")
+ 
+     # compute weightings for log-rank alternatives
+@@ -804,7 +804,7 @@ def multivariate_logrank_test(
+         w_i = np.sqrt(n_i)
+     elif weightings == "peto":
+         kwargs["test_name"] = kwargs["test_name"].replace("logrank", "Peto")
+-        w_i = np.cumprod(1.0 - (ev_i.sum(1)) / (n_i + 1))  # Peto-Peto's modified survival estimates.
++        w_i = np.cumprod(1.0 - (ev_i.sum(axis=1)) / (n_i + 1))  # Peto-Peto's modified survival estimates.
+     elif weightings == "fleming-harrington":
+         if "p" in kwargs:
+             p = kwargs["p"]
+@@ -826,8 +826,8 @@ def multivariate_logrank_test(
+         raise ValueError("Invalid value for weightings.")
+ 
+     # apply weights to observed and expected
+-    N_j = obs.mul(w_i, axis=0).sum(0).values
+-    ev = ev_i.mul(w_i, axis=0).sum(0)
++    N_j = obs.mul(w_i, axis=0).sum(axis=0).values
++    ev = ev_i.mul(w_i, axis=0).sum(axis=0)
+ 
+     # vector of observed minus expected
+     Z_j = N_j - ev
+diff --git a/lifelines/tests/test_estimation.py b/lifelines/tests/test_estimation.py
+index 28087af..ff82eb7 100644
+--- a/lifelines/tests/test_estimation.py
++++ b/lifelines/tests/test_estimation.py
+@@ -1347,7 +1347,7 @@ class TestKaplanMeierFitter:
+         with pytest.warns(StatisticalWarning) as w:
+             kmf = KaplanMeierFitter().fit(durations=df["t"], event_observed=df["y"], weights=df["w"])
+             a = list(kmf.survival_function_.KM_estimate)
+-            assert a == [1.0, 0.6153846153846154, 0.6153846153846154, 0.32579185520362, 0.32579185520362]
++            assert a == pytest.approx([1.0, 0.6153846153846154, 0.6153846153846154, 0.32579185520362, 0.32579185520362])
+ 
+     def test_late_entry_with_almost_tied_entry_and_death_against_R(self):
+         entry = [1.9, 0, 0, 0, 0]
+@@ -5222,6 +5222,7 @@ class TestCoxTimeVaryingFitter:
+         with pytest.raises(ValueError):
+             ctv.fit(df, id_col="id", start_col="start", stop_col="stop", event_col="event")
+ 
++        df["stop"] = df["stop"].astype(float)
+         df.loc[(df["start"] == df["stop"]) & (df["start"] == 0) & df["event"], "stop"] = 0.5
+         ctv.fit(df, id_col="id", start_col="start", stop_col="stop", event_col="event")
+         assert True
+diff --git a/lifelines/tests/utils/test_utils.py b/lifelines/tests/utils/test_utils.py
+index 7437937..207bf2d 100644
+--- a/lifelines/tests/utils/test_utils.py
++++ b/lifelines/tests/utils/test_utils.py
+@@ -76,8 +76,8 @@ def test_lstsq_returns_correct_values():
+ 
+ def test_unnormalize():
+     df = load_larynx()
+-    m = df.mean(0)
+-    s = df.std(0)
++    m = df.mean(axis=0)
++    s = df.std(axis=0)
+ 
+     ndf = utils.normalize(df)
+ 
+@@ -87,8 +87,8 @@ def test_unnormalize():
+ def test_normalize():
+     df = load_larynx()
+     n, d = df.shape
+-    npt.assert_almost_equal(utils.normalize(df).mean(0).values, np.zeros(d))
+-    npt.assert_almost_equal(utils.normalize(df).std(0).values, np.ones(d))
++    npt.assert_almost_equal(utils.normalize(df).mean(axis=0).values, np.zeros(d))
++    npt.assert_almost_equal(utils.normalize(df).std(axis=0).values, np.ones(d))
+ 
+ 
+ def test_median():
+diff --git a/lifelines/utils/__init__.py b/lifelines/utils/__init__.py
+index 3723a93..8f3ace0 100644
+--- a/lifelines/utils/__init__.py
++++ b/lifelines/utils/__init__.py
+@@ -677,7 +677,8 @@ def datetimes_to_durations(
+     fill_date_ = pd.Series(fill_date).squeeze()
+     freq_string = "timedelta64[%s]" % freq
+     start_times = pd.Series(start_times).copy()
+-    end_times = pd.Series(end_times).copy()
++    # object dtype: fill_date (a datetime) is written into what may be a column of strings
++    end_times = pd.Series(end_times).astype(object)
+ 
+     C = ~(pd.isnull(end_times).values | end_times.astype(str).isin(na_values or [""]))
+     end_times[~C] = fill_date_
+@@ -792,8 +793,8 @@ def normalize(X, mean=None, std=None):
+     X to have mean 0 and std 1.
+     """
+     if mean is None or std is None:
+-        mean = X.mean(0)
+-        std = X.std(0)
++        mean = X.mean(axis=0)
++        std = X.std(axis=0)
+     return (X - mean) / std
+ 
+ 
+@@ -951,14 +952,20 @@ def pass_for_numeric_dtypes_or_raise_array(x):
+ 
+     Notes
+     ------
+-    This actually allows objects like timedeltas (converted to microseconds), and strings as numbers.
++    This actually allows objects like timedeltas (converted to nanoseconds), and strings as numbers.
+ 
+     """
+     try:
+         if isinstance(x, (pd.Series, pd.DataFrame)):
+-            v = pd.to_numeric(x.squeeze())
++            x = x.squeeze()
+         else:
+-            v = pd.to_numeric(np.asarray(x).squeeze())
++            x = np.asarray(x).squeeze()
++
++        # timedeltas can be stored in several resolutions: fix one so the numbers don't depend on it
++        if getattr(x, "dtype", None) is not None and x.dtype.kind == "m":
++            x = x.astype("timedelta64[ns]")
++
++        v = pd.to_numeric(x)
+ 
+         if v.size == 0:
+             raise ValueError("Empty array/Series passed in.")
+@@ -1084,7 +1091,7 @@ def check_positivity(array):
+ 
+ 
+ def _low_var(df):
+-    return df.var(0) < 1e-4
++    return df.var(axis=0) < 1e-4
+ 
+ 
+ def check_low_var(df, prescript="", postscript=""):
+@@ -1257,7 +1264,7 @@ def to_episodic_format(df, duration_col, event_col, id_col=None, time_gaps=1) ->
+         d_dftv = d
+ 
+     # what dtype can I make it?
+-    dtype_dftv = object if (df.dtypes == object).any() else float
++    dtype_dftv = float if all(pd.api.types.is_numeric_dtype(t) for t in df.dtypes) else object
+ 
+     # how many rows/cols do I need?
+     n_dftv = int(np.ceil(df[stop_col]).sum())
+@@ -1436,6 +1443,9 @@ def add_covariate_to_timeline(
+         elif overwrite:
+             expanded_df = cv.combine_first(df)
+ 
++        # keep a stable column order: not all pandas versions sort the union of columns
++        expanded_df = expanded_df[cv.columns.union(df.columns)]
++
+         n = expanded_df.shape[0]
+         expanded_df = expanded_df.reset_index()
+         expanded_df[stop_col] = expanded_df[start_col].shift(-1)

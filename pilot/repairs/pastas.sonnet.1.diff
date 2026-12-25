@@ -1,0 +1,425 @@
+diff --git a/doc/benchmarks/armamodel.ipynb b/doc/benchmarks/armamodel.ipynb
+index 11693d9..627dbae 100644
+--- a/doc/benchmarks/armamodel.ipynb
++++ b/doc/benchmarks/armamodel.ipynb
+@@ -100,7 +100,7 @@
+     "step = ps.Gamma().block([Atrue, ntrue, atrue])\n",
+     "h = dtrue * np.ones(len(rain) + step.size)\n",
+     "for i in range(len(rain)):\n",
+-    "    h[i : i + step.size] += rain[i] * step\n",
++    "    h[i : i + step.size] += rain.iloc[i] * step\n",
+     "head = pd.DataFrame(\n",
+     "    index=rain.index,\n",
+     "    data=h[: len(rain)],\n",
+diff --git a/doc/benchmarks/noisemodel.ipynb b/doc/benchmarks/noisemodel.ipynb
+index e64ee08..a5f4e53 100644
+--- a/doc/benchmarks/noisemodel.ipynb
++++ b/doc/benchmarks/noisemodel.ipynb
+@@ -94,7 +94,7 @@
+     "step = ps.Gamma().block([Atrue, ntrue, atrue], cutoff=0.9999)\n",
+     "h = dtrue * np.ones(len(rain) + step.size)\n",
+     "for i in range(len(rain)):\n",
+-    "    h[i : i + step.size] += rain[i] * step\n",
++    "    h[i : i + step.size] += rain.iloc[i] * step\n",
+     "head = pd.DataFrame(\n",
+     "    index=rain.index,\n",
+     "    data=h[: len(rain)],\n",
+diff --git a/doc/benchmarks/pastas_synthetic.ipynb b/doc/benchmarks/pastas_synthetic.ipynb
+index 42b570a..5047abb 100644
+--- a/doc/benchmarks/pastas_synthetic.ipynb
++++ b/doc/benchmarks/pastas_synthetic.ipynb
+@@ -152,7 +152,7 @@
+     "lenstep = len(step)\n",
+     "h = dtrue * np.ones(len(rain) + lenstep)\n",
+     "for i in range(len(rain)):\n",
+-    "    h[i : i + lenstep] += rain[i] * step\n",
++    "    h[i : i + lenstep] += rain.iloc[i] * step\n",
+     "head = pd.DataFrame(\n",
+     "    index=rain.index,\n",
+     "    data=h[: len(rain)],\n",
+diff --git a/doc/examples/modeling_timestep.ipynb b/doc/examples/modeling_timestep.ipynb
+index 738f7b0..83eb260 100644
+--- a/doc/examples/modeling_timestep.ipynb
++++ b/doc/examples/modeling_timestep.ipynb
+@@ -81,7 +81,7 @@
+     "    h = constant * np.ones(len(input) + step.size)\n",
+     "\n",
+     "    for i in range(len(input)):\n",
+-    "        h[i : i + step.size] += input[i] * step\n",
++    "        h[i : i + step.size] += input.iloc[i] * step\n",
+     "\n",
+     "    head = pd.Series(\n",
+     "        index=input.index,\n",
+@@ -446,7 +446,7 @@
+     "Atide = 1.5  # tidal amplitude\n",
+     "\n",
+     "# sine with period 12 hrs 25 minutes\n",
+-    "t_idx = pd.date_range(head.index[0], head.index[-1] + pd.Timedelta(hours=23), freq=\"H\")\n",
++    "t_idx = pd.date_range(head.index[0], head.index[-1] + pd.Timedelta(hours=23), freq=\"h\")\n",
+     "tides = pd.Series(\n",
+     "    index=t_idx,\n",
+     "    data=Atide * np.sin(2 * np.pi * np.arange(t_idx.size) / (0.517375)),\n",
+@@ -555,7 +555,7 @@
+     "ml_D.solve(report=False)\n",
+     "\n",
+     "# model with hourly timestep\n",
+-    "ml_H = ps.Model(htsel, name=\"hourly\", freq=\"H\")\n",
++    "ml_H = ps.Model(htsel, name=\"hourly\", freq=\"h\")\n",
+     "sm = ps.StressModel(\n",
+     "    tides.loc[\"1995\":\"2005\"],\n",
+     "    rfunc=ps.Exponential(),\n",
+@@ -694,7 +694,7 @@
+    "metadata": {},
+    "outputs": [],
+    "source": [
+-    "qw = pd.Series(index=pd.date_range(\"2022-09-30\", \"2022-11-30\", freq=\"10T\"), data=0)\n",
++    "qw = pd.Series(index=pd.date_range(\"2022-09-30\", \"2022-11-30\", freq=\"10min\"), data=0)\n",
+     "qw.loc[\"2022-10\"] = 100 * 24.0"
+    ]
+   },
+@@ -752,7 +752,7 @@
+     "    qw, rf_well, (A_well, a_well, b_well), dt=1 / (24.0 * 6)\n",
+     ")\n",
+     "\n",
+-    "# add time series to generate synthetic heads with freq=\"H\"\n",
++    "# add time series to generate synthetic heads with freq=\"h\"\n",
+     "head = h_rch + h_well.reindex(h_rch.index).fillna(0.0)"
+    ]
+   },
+@@ -797,7 +797,7 @@
+    "outputs": [],
+    "source": [
+     "ax = h_well.plot(figsize=(12, 3), label=\"10M\")\n",
+-    "h_well_h = ps.ts.pandas_equidistant_sample(h_well, \"H\")\n",
++    "h_well_h = ps.ts.pandas_equidistant_sample(h_well, \"h\")\n",
+     "h_well_d = ps.ts.pandas_equidistant_sample(h_well, \"D\")\n",
+     "h_well_h.plot(ax=ax, marker=\".\", ls=\"none\", color=\"C3\", label=\"H\")\n",
+     "h_well_d.plot(ax=ax, marker=\"x\", ls=\"none\", color=\"k\", label=\"D\")\n",
+@@ -812,7 +812,7 @@
+    "metadata": {},
+    "source": [
+     "We defined our pumping time series on a 10-minute interval, but for modeling\n",
+-    "with freq=\"H\" we want an hourly stress. We resample the original time series to\n",
++    "with freq=\"h\" we want an hourly stress. We resample the original time series to\n",
+     "hourly using `ps.ts.timestep_weighted_resample`."
+    ]
+   },
+@@ -830,7 +830,7 @@
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+-    "Next we build two Pastas models, one with `freq=\"H\"`and one with `freq=\"D\"`. We\n",
++    "Next we build two Pastas models, one with `freq=\"h\"`and one with `freq=\"D\"`. We\n",
+     "don't adjust the heads or any of the stresses for the daily model, and just let\n",
+     "Pastas take care of the resampling for us.\n",
+     "\n",
+@@ -857,7 +857,7 @@
+    "outputs": [],
+    "source": [
+     "# hourly model\n",
+-    "ml_h = ps.Model(head, name=\"H\", freq=\"H\")\n",
++    "ml_h = ps.Model(head, name=\"H\", freq=\"h\")\n",
+     "rm = ps.RechargeModel(prec, evap, rfunc=ps.Exponential(), name=\"recharge\")\n",
+     "wm = ps.StressModel(qw_h, rfunc=ps.Hantush(), name=\"well\", settings=\"well\", up=False)\n",
+     "ml_h.add_stressmodel([rm, wm])\n",
+diff --git a/doc/examples/non_linear_recharge.ipynb b/doc/examples/non_linear_recharge.ipynb
+index 25bdafb..df1a7eb 100644
+--- a/doc/examples/non_linear_recharge.ipynb
++++ b/doc/examples/non_linear_recharge.ipynb
+@@ -113,7 +113,7 @@
+    "metadata": {},
+    "outputs": [],
+    "source": [
+-    "recharge = ml.get_stress(\"rch\").resample(\"A\").sum()\n",
++    "recharge = ml.get_stress(\"rch\").resample(\"YE\").sum()\n",
+     "ax = recharge.plot.bar(figsize=(10, 3))\n",
+     "ax.set_xticklabels(recharge.index.year)\n",
+     "plt.ylabel(\"Recharge [mm/year]\");"
+diff --git a/doc/examples/recharge_estimation.ipynb b/doc/examples/recharge_estimation.ipynb
+index 08cc3a1..e409018 100644
+--- a/doc/examples/recharge_estimation.ipynb
++++ b/doc/examples/recharge_estimation.ipynb
+@@ -220,8 +220,8 @@
+     "    yerru.append(df.quantile(q=q, axis=1).transpose().iloc[:, 1])\n",
+     "\n",
+     "    # store recharge estimates at one year sums\n",
+-    "    df = df.resample(\"A\").sum()\n",
+-    "    rch = data_r[ml.name].resample(\"A\").sum()\n",
++    "    df = df.resample(\"YE\").sum()\n",
++    "    rch = data_r[ml.name].resample(\"YE\").sum()\n",
+     "    yerrl_A.append(\n",
+     "        df.quantile(q=q, axis=1).transpose().subtract(rch, axis=0).iloc[:, 0].dropna()\n",
+     "    )\n",
+@@ -318,7 +318,7 @@
+    "metadata": {},
+    "outputs": [],
+    "source": [
+-    "rch = data_r.loc[tmin:\"2019\"].resample(\"A\").sum()\n",
++    "rch = data_r.loc[tmin:\"2019\"].resample(\"YE\").sum()\n",
+     "yerr = [[-lower, upper] for lower, upper in zip(yerrl_A, yerru_A)]\n",
+     "ax = rch.plot.bar(figsize=(12, 2), width=0.91, yerr=yerr)\n",
+     "ax.set_xticklabels(labels=rch.index.year, rotation=0, ha=\"center\")\n",
+diff --git a/doc/examples/standardized_groundwater_index.ipynb b/doc/examples/standardized_groundwater_index.ipynb
+index d5f3f22..dcee58d 100644
+--- a/doc/examples/standardized_groundwater_index.ipynb
++++ b/doc/examples/standardized_groundwater_index.ipynb
+@@ -428,9 +428,9 @@
+    "source": [
+     "# Compute the SGI\n",
+     "sim = ml3.simulate(tmin=\"1940\")\n",
+-    "sgi = ps.stats.sgi(sim.resample(\"M\").mean())\n",
++    "sgi = ps.stats.sgi(sim.resample(\"ME\").mean())\n",
+     "recharge = ml3.get_contribution(\"rch\", tmin=\"1940\")\n",
+-    "sgi2 = ps.stats.sgi(recharge.resample(\"M\").mean())\n",
++    "sgi2 = ps.stats.sgi(recharge.resample(\"ME\").mean())\n",
+     "# ci = ml3.solver.prediction_interval()\n",
+     "\n",
+     "# Make the plot\n",
+diff --git a/doc/examples/timestep_analysis.ipynb b/doc/examples/timestep_analysis.ipynb
+index bd8c25c..057712a 100644
+--- a/doc/examples/timestep_analysis.ipynb
++++ b/doc/examples/timestep_analysis.ipynb
+@@ -378,7 +378,7 @@
+     "for ml in mls.values():\n",
+     "    name, i = ml.name.split(\"_\")\n",
+     "    rch[name].loc[:, i] = (\n",
+-    "        ml.get_stress(\"rch\", tmin=tmin, tmax=\"2019-12-31\").resample(\"A\").sum()\n",
++    "        ml.get_stress(\"rch\", tmin=tmin, tmax=\"2019-12-31\").resample(\"YE\").sum()\n",
+     "    )\n",
+     "\n",
+     "df1 = pd.concat(rch, axis=1)\n",
+@@ -400,8 +400,8 @@
+     "    ax.set_ylabel(\"GWL [m]\")\n",
+     "    ax.set_xlim(pd.Timestamp(\"2007\"), pd.Timestamp(\"2020\"))\n",
+     "\n",
+-    "df1.groupby(level=0, axis=1).mean().plot.bar(\n",
+-    "    yerr=1.96 * df1.groupby(level=0, axis=1).std(numeric_only=True), ax=ax3, width=0.7\n",
++    "df1.T.groupby(level=0).mean().T.plot.bar(\n",
++    "    yerr=1.96 * df1.T.groupby(level=0).std().T, ax=ax3, width=0.7\n",
+     ")\n",
+     "plt.legend(ncol=3, loc=2, bbox_to_anchor=(0, 3.7))\n",
+     "\n",
+diff --git a/doc/examples/uncertainty.ipynb b/doc/examples/uncertainty.ipynb
+index c29d380..559f60d 100644
+--- a/doc/examples/uncertainty.ipynb
++++ b/doc/examples/uncertainty.ipynb
+@@ -257,10 +257,10 @@
+     "for i, param in enumerate(params):\n",
+     "    data[i] = ml.stressmodels[\"rch\"].get_stress(p=param)\n",
+     "\n",
+-    "df = pd.DataFrame.from_dict(data, orient=\"columns\").loc[tmin:tmax].resample(\"A\").sum()\n",
++    "df = pd.DataFrame.from_dict(data, orient=\"columns\").loc[tmin:tmax].resample(\"YE\").sum()\n",
+     "ci = df.quantile([0.025, 0.975], axis=1).transpose()\n",
+     "\n",
+-    "r = ml.get_stress(\"rch\").resample(\"A\").sum()\n",
++    "r = ml.get_stress(\"rch\").resample(\"YE\").sum()\n",
+     "ax = r.plot.bar(figsize=(10, 2), width=0.5, yerr=[r - ci.iloc[:, 0], ci.iloc[:, 1] - r])\n",
+     "ax.set_xticklabels(labels=r.index.year, rotation=0, ha=\"center\")\n",
+     "ax.set_ylabel(\"Recharge [mm a$^{-1}$]\")\n",
+diff --git a/pastas/model.py b/pastas/model.py
+index 79a8364..520b5f5 100644
+--- a/pastas/model.py
++++ b/pastas/model.py
+@@ -536,7 +536,9 @@ class Model:
+         if self.interpolate_simulation:
+             # interpolate simulation to times of observations
+             sim_interpolated = np.interp(
+-                oseries_calib.index.asi8, sim.index.asi8, sim.values
++                oseries_calib.index.as_unit("ns").asi8,
++                sim.index.as_unit("ns").asi8,
++                sim.values,
+             )
+         else:
+             # All the observation indexes are in the simulation
+@@ -692,7 +694,10 @@ class Model:
+                 update_observations = True
+ 
+         if self.oseries_calib is None or update_observations:
+-            oseries_calib = self.oseries.series.loc[tmin:tmax]
++            # Use a mask: label slicing raises in pandas 3 for the Timestamp.max/min
++            # bounds that occur when the model has no stressmodels.
++            series = self.oseries.series
++            oseries_calib = series.loc[(series.index >= tmin) & (series.index <= tmax)]
+ 
+             # sample measurements, so that frequency is not higher than model keep
+             # the original timestamps, as they will be used during interpolation of
+diff --git a/pastas/plotting/modelplots.py b/pastas/plotting/modelplots.py
+index e982cd3..0756525 100644
+--- a/pastas/plotting/modelplots.py
++++ b/pastas/plotting/modelplots.py
+@@ -852,7 +852,7 @@ class Plotting:
+         sim = self.ml.simulate(tmin=tmin, tmax=tmax)
+ 
+         if self.ml.interpolate_simulation:
+-            sim_interpolated = np.interp(res.index.asi8, sim.index.asi8, sim.values)
++            sim_interpolated = np.interp(res.index.as_unit("ns").asi8, sim.index.as_unit("ns").asi8, sim.values)
+             sim = Series(index=res.index, data=sim_interpolated)
+ 
+         return diagnostics(
+diff --git a/pastas/plotting/plotly.py b/pastas/plotting/plotly.py
+index 40441b3..8092aed 100644
+--- a/pastas/plotting/plotly.py
++++ b/pastas/plotting/plotly.py
+@@ -520,7 +520,7 @@ class Plotly:
+         conf = df_acf["conf"].rolling(10, min_periods=1).mean().values
+ 
+         if self._model.interpolate_simulation:
+-            sim_interpolated = np.interp(series.index.asi8, sim.index.asi8, sim.values)
++            sim_interpolated = np.interp(series.index.as_unit("ns").asi8, sim.index.as_unit("ns").asi8, sim.values)
+             sim = pd.Series(index=series.index, data=sim_interpolated)
+ 
+         sim = sim.loc[series.index]
+diff --git a/pastas/stats/tests.py b/pastas/stats/tests.py
+index 332d067..19e1eef 100644
+--- a/pastas/stats/tests.py
++++ b/pastas/stats/tests.py
+@@ -236,7 +236,7 @@ def runs_test(series: Series, cutoff: str = "median") -> tuple[float, float]:
+     >>>     print("Reject the Null-hypothesis")
+     """
+     # Make dichotomous sequence
+-    r = series.copy().to_numpy()
++    r = series.to_numpy(copy=True)
+     if cutoff == "mean":
+         cutoff = r.mean()
+     elif cutoff == "median":
+diff --git a/pastas/stressmodels.py b/pastas/stressmodels.py
+index 574c6d1..df67b71 100644
+--- a/pastas/stressmodels.py
++++ b/pastas/stressmodels.py
+@@ -1570,6 +1570,7 @@ class RechargeModel(StressModelBase):
+             if istress == 0:
+                 p = p[:-1]
+             elif istress == 1:
++                p = p.copy()  # do not modify the input or a read-only view
+                 p[0] *= p[-1]
+                 p = p[:-1]
+         return p
+diff --git a/pastas/timeseries.py b/pastas/timeseries.py
+index dbc93ff..430a1ea 100644
+--- a/pastas/timeseries.py
++++ b/pastas/timeseries.py
+@@ -469,7 +469,7 @@ class TimeSeries:
+                 )
+             elif method == "bfill":
+                 first_value = series.at[series.first_valid_index()]
+-                series = series.fillna(method="bfill")  # Default option
++                series = series.bfill()  # Default option
+                 logger.info(
+                     "Time Series '%s' was extended in the past to %s with the first "
+                     "value (%.2g) of the time series.",
+@@ -539,7 +539,7 @@ class TimeSeries:
+                 )
+             elif method == "ffill":
+                 last_value = series.at[series.last_valid_index()]
+-                series = series.fillna(method="ffill")
++                series = series.ffill()
+                 logger.info(
+                     "Time Series '%s' was extended in the future to %s with the last "
+                     "value (%.2g) of the time series.",
+diff --git a/pastas/timeseries_utils.py b/pastas/timeseries_utils.py
+index 7e0bc60..42c7ba4 100644
+--- a/pastas/timeseries_utils.py
++++ b/pastas/timeseries_utils.py
+@@ -214,13 +214,13 @@ def get_sample(tindex: Index, ref_tindex: Index) -> Index:
+         return tindex
+     else:
+         f = interpolate.interp1d(
+-            tindex.asi8,
++            tindex.as_unit("ns").asi8,
+             np.arange(0, tindex.size),
+             kind="nearest",
+             bounds_error=False,
+             fill_value="extrapolate",
+         )
+-        ind = np.unique(f(ref_tindex.asi8).astype(int))
++        ind = np.unique(f(ref_tindex.as_unit("ns").asi8).astype(int))
+         return tindex[ind]
+ 
+ 
+@@ -286,10 +286,10 @@ def timestep_weighted_resample(s: Series, index: Index, fast: bool = False) -> S
+         # set values after the end of the original series to NaN
+         s_new[s_new.index > s.index[-1]] = np.nan
+     else:
+-        t_e = s.index.asi8
++        t_e = s.index.as_unit("ns").asi8
+         t_s = t_e - dt
+         v = s.values
+-        t_new = index.asi8
++        t_new = index.as_unit("ns").asi8
+         v_new = _ts_resample_slow(t_s, t_e, v, t_new)
+         s_new = Series(v_new, index)
+ 
+@@ -297,7 +297,7 @@ def timestep_weighted_resample(s: Series, index: Index, fast: bool = False) -> S
+ 
+ 
+ def _get_dt_array(index):
+-    dt = np.diff(index.asi8)
++    dt = np.diff(index.as_unit("ns").asi8)
+     # assume the first value has an equal timestep as the second value
+     dt = np.hstack((dt[0], dt))
+     return dt
+@@ -372,23 +372,23 @@ def get_equidistant_series_nearest(
+ 
+     # get linear interpolated index from original series
+     fl = interpolate.interp1d(
+-        series.index.asi8,
++        series.index.as_unit("ns").asi8,
+         np.arange(0, series.index.size),
+         kind="linear",
+         bounds_error=False,
+         fill_value="extrapolate",
+     )
+-    ind_linear = fl(idx.asi8)
++    ind_linear = fl(idx.as_unit("ns").asi8)
+ 
+     # get the nearest index from original series
+     f = interpolate.interp1d(
+-        series.index.asi8,
++        series.index.as_unit("ns").asi8,
+         np.arange(0, series.index.size),
+         kind="nearest",
+         bounds_error=False,
+         fill_value="extrapolate",
+     )
+-    ind = f(idx.asi8).astype(int)
++    ind = f(idx.as_unit("ns").asi8).astype(int)
+ 
+     # create a new equidistant series
+     s = Series(index=idx, data=np.nan)
+@@ -432,7 +432,7 @@ def get_equidistant_series_nearest(
+                     closest = np.argmin(np.abs(missing_ts - t))
+                     # check if value is not farther away that freq to avoid
+                     # weird behavior
+-                    if np.abs(missing_ts[closest] - t) <= Timedelta(freq):
++                    if np.abs(missing_ts[closest] - t) <= Timedelta(to_offset(freq)):
+                         # fill value
+                         s.loc[t] = series.loc[missing_ts[closest]]
+     return s
+diff --git a/tests/test_model.py b/tests/test_model.py
+index 3f54609..818782e 100644
+--- a/tests/test_model.py
++++ b/tests/test_model.py
+@@ -144,8 +144,8 @@ class TestModelComponents:
+                     np.dtypes.Float64DType(),
+                     np.dtypes.Float64DType(),
+                     np.dtypes.BoolDType(),
+-                    np.dtypes.ObjectDType(),
+-                    np.dtypes.ObjectDType(),
++                    pd.Series(["name"]).dtype,  # default string dtype of pandas
++                    pd.Series(["dist"]).dtype,
+                 ]
+             )
+         ).all()
+diff --git a/tests/test_stressmodels.py b/tests/test_stressmodels.py
+index 7e6d92a..aa9fa2e 100644
+--- a/tests/test_stressmodels.py
++++ b/tests/test_stressmodels.py
+@@ -172,7 +172,7 @@ class TestLinearTrend:
+         sm = LinearTrend(start="2001-01-01", end="2002-01-01", name="trend1")
+ 
+         # Set positive trend
+-        p = sm.parameters.initial.values
++        p = sm.parameters.initial.to_numpy(copy=True)
+         p[0] = 1.0  # Set slope to positive value
+ 
+         # Run simulation

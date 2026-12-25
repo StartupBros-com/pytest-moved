@@ -1,0 +1,168 @@
+diff --git a/scikit_posthocs/_plotting.py b/scikit_posthocs/_plotting.py
+index 20be9ca..7a91fa8 100644
+--- a/scikit_posthocs/_plotting.py
++++ b/scikit_posthocs/_plotting.py
+@@ -10,6 +10,13 @@ from pandas import DataFrame, Index, Series
+ from seaborn import heatmap
+ 
+ 
++def _fill_diagonal(df: DataFrame, value: int) -> DataFrame:
++    """Return a copy of `df` with its diagonal set to `value`."""
++    values = df.to_numpy(copy=True)
++    np.fill_diagonal(values, value)
++    return DataFrame(values, index=df.index, columns=df.columns)
++
++
+ def sign_array(p_values: Union[List, np.ndarray, DataFrame], alpha: float = 0.05) -> np.ndarray:
+     """Significance array.
+ 
+@@ -102,13 +109,15 @@ def sign_table(
+     pv[two] = "**"
+     pv[one] = "*"
+ 
+-    np.fill_diagonal(pv.values, "-")
++    # DataFrame.values may be read-only or a temporary copy, so edit an explicit copy
++    table = pv.to_numpy(dtype=object, copy=True)
++    np.fill_diagonal(table, "-")
+     if not lower:
+-        pv.values[np.tril_indices(pv.shape[0], -1)] = ""
++        table[np.tril_indices(table.shape[0], -1)] = ""
+     elif not upper:
+-        pv.values[np.triu_indices(pv.shape[0], 1)] = ""
++        table[np.triu_indices(table.shape[0], 1)] = ""
+ 
+-    return pv
++    return DataFrame(table, index=pv.index, columns=pv.columns)
+ 
+ 
+ def sign_plot(
+@@ -212,7 +221,7 @@ def sign_plot(
+         cmap = ["1", "#fbd7d4", "#005a32", "#238b45", "#a1d99b"]
+ 
+     if flat:
+-        np.fill_diagonal(df.values, -1)
++        df = _fill_diagonal(df, -1)
+         hax = heatmap(df, vmin=-1, vmax=1, cmap=ListedColormap(cmap), cbar=False, ax=ax, **kwargs)
+         if not labels:
+             hax.set_xlabel("")
+@@ -226,7 +235,7 @@ def sign_plot(
+         df[(xc < 0.05) & (xc >= 0.01)] = 3
+         df[(xc >= 0.05)] = 0
+ 
+-        np.fill_diagonal(df.values, -1)
++        df = _fill_diagonal(df, -1)
+ 
+         if len(cmap) != 5:
+             raise ValueError("Cmap list must contain 5 items")
+diff --git a/scikit_posthocs/_posthocs.py b/scikit_posthocs/_posthocs.py
+index 23dce20..983c9c5 100644
+--- a/scikit_posthocs/_posthocs.py
++++ b/scikit_posthocs/_posthocs.py
+@@ -3,7 +3,7 @@ from typing import Optional, Union, Literal
+ import numpy as np
+ from numpy.typing import ArrayLike
+ import scipy.stats as ss
+-from statsmodels.sandbox.stats.multicomp import multipletests
++from statsmodels.stats.multitest import multipletests
+ from pandas import DataFrame, Series, MultiIndex
+ 
+ 
+@@ -202,7 +202,7 @@ def posthoc_conover(
+         (categorical). Must be specified if `a` is a pandas DataFrame object.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See `statsmodels.sandbox.stats.multicomp`
++        Method for adjusting p values. See `statsmodels.stats.multitest.multipletests`
+         for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -320,7 +320,7 @@ def posthoc_dunn(
+         (categorical). Must be specified if `a` is a pandas DataFrame object.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See `statsmodels.sandbox.stats.multicomp`
++        Method for adjusting p values. See `statsmodels.stats.multitest.multipletests`
+         for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -687,7 +687,7 @@ def posthoc_conover_friedman(
+         If True, sort data by block and group columns.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See statsmodels.sandbox.stats.multicomp
++        Method for adjusting p values. See statsmodels.stats.multitest.multipletests
+         for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -951,7 +951,7 @@ def posthoc_siegel_friedman(
+         If True, sort data by block and group columns.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See statsmodels.sandbox.stats.multicomp for details. Available methods are:
++        Method for adjusting p values. See statsmodels.stats.multitest.multipletests for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+         'holm-sidak' : step-down method using Sidak adjustments
+@@ -1193,7 +1193,7 @@ def posthoc_durbin(
+         If True, sort data by block and group columns.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See statsmodels.sandbox.stats.multicomp
++        Method for adjusting p values. See statsmodels.stats.multitest.multipletests
+         for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -1308,7 +1308,7 @@ def posthoc_anderson(
+         If True, sort data by block and group columns.
+ 
+     p_adjust : str, optional
+-        Method for adjusting p values. See statsmodels.sandbox.stats.multicomp for details. Available methods are:
++        Method for adjusting p values. See statsmodels.stats.multitest.multipletests for details. Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+         'holm-sidak' : step-down method using Sidak adjustments
+@@ -1422,7 +1422,7 @@ def posthoc_quade(
+ 
+     p_adjust : str, optional
+         Method for adjusting p values.
+-        See statsmodels.sandbox.stats.multicomp for details.
++        See statsmodels.stats.multitest.multipletests for details.
+         Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -1556,7 +1556,7 @@ def posthoc_vanwaerden(
+ 
+     p_adjust : str, optional
+         Method for adjusting p values.
+-        See statsmodels.sandbox.stats.multicomp for details.
++        See statsmodels.stats.multitest.multipletests for details.
+         Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -1766,7 +1766,7 @@ def posthoc_ttest(
+ 
+     p_adjust : str, optional
+         Method for adjusting p values.
+-        See statsmodels.sandbox.stats.multicomp for details.
++        See statsmodels.stats.multitest.multipletests for details.
+         Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -1936,7 +1936,7 @@ def posthoc_mannwhitney(
+ 
+     p_adjust : str, optional
+         Method for adjusting p values.
+-        See statsmodels.sandbox.stats.multicomp for details.
++        See statsmodels.stats.multitest.multipletests for details.
+         Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction
+@@ -2044,7 +2044,7 @@ def posthoc_wilcoxon(
+ 
+     p_adjust : str, optional
+         Method for adjusting p values.
+-        See statsmodels.sandbox.stats.multicomp for details.
++        See statsmodels.stats.multitest.multipletests for details.
+         Available methods are:
+         'bonferroni' : one-step correction
+         'sidak' : one-step correction

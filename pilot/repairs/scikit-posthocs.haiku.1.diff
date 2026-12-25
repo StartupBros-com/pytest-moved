@@ -1,0 +1,67 @@
+diff --git a/scikit_posthocs/_plotting.py b/scikit_posthocs/_plotting.py
+index 20be9ca..75f2d57 100644
+--- a/scikit_posthocs/_plotting.py
++++ b/scikit_posthocs/_plotting.py
+@@ -102,13 +102,27 @@ def sign_table(
+     pv[two] = "**"
+     pv[one] = "*"
+ 
+-    np.fill_diagonal(pv.values, "-")
++    # Work on a writeable NumPy copy: under pandas Copy-on-Write, `.values`
++    # may be a read-only view, so in-place writes through it are not allowed.
++    arr = pv.to_numpy(copy=True)
++    np.fill_diagonal(arr, "-")
+     if not lower:
+-        pv.values[np.tril_indices(pv.shape[0], -1)] = ""
++        arr[np.tril_indices(arr.shape[0], -1)] = ""
+     elif not upper:
+-        pv.values[np.triu_indices(pv.shape[0], 1)] = ""
++        arr[np.triu_indices(arr.shape[0], 1)] = ""
+ 
+-    return pv
++    return DataFrame(arr, index=pv.index, columns=pv.columns)
++
++
++def _with_diagonal(df, value):
++    """Return a copy of ``df`` with its diagonal set to ``value``.
++
++    Writes go through a NumPy copy because ``df.values`` can be read-only
++    under pandas Copy-on-Write.
++    """
++    arr = df.to_numpy(copy=True)
++    np.fill_diagonal(arr, value)
++    return DataFrame(arr, index=df.index, columns=df.columns)
+ 
+ 
+ def sign_plot(
+@@ -212,7 +226,7 @@ def sign_plot(
+         cmap = ["1", "#fbd7d4", "#005a32", "#238b45", "#a1d99b"]
+ 
+     if flat:
+-        np.fill_diagonal(df.values, -1)
++        df = _with_diagonal(df, -1)
+         hax = heatmap(df, vmin=-1, vmax=1, cmap=ListedColormap(cmap), cbar=False, ax=ax, **kwargs)
+         if not labels:
+             hax.set_xlabel("")
+@@ -226,7 +240,7 @@ def sign_plot(
+         df[(xc < 0.05) & (xc >= 0.01)] = 3
+         df[(xc >= 0.05)] = 0
+ 
+-        np.fill_diagonal(df.values, -1)
++        df = _with_diagonal(df, -1)
+ 
+         if len(cmap) != 5:
+             raise ValueError("Cmap list must contain 5 items")
+diff --git a/scikit_posthocs/_posthocs.py b/scikit_posthocs/_posthocs.py
+index 23dce20..245ca1d 100644
+--- a/scikit_posthocs/_posthocs.py
++++ b/scikit_posthocs/_posthocs.py
+@@ -3,7 +3,7 @@ from typing import Optional, Union, Literal
+ import numpy as np
+ from numpy.typing import ArrayLike
+ import scipy.stats as ss
+-from statsmodels.sandbox.stats.multicomp import multipletests
++from statsmodels.stats.multitest import multipletests
+ from pandas import DataFrame, Series, MultiIndex
+ 
+ 

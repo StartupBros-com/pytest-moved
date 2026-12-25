@@ -1,0 +1,309 @@
+"""Compare two recordings made by pytest_moved: which numbers moved while the tests stayed green?
+
+    python moved.py before.npz after.npz [--again before2.npz] [--again-after after2.npz] [--json]
+                    [--rerun tests.txt] [--seeds-before b1.npz b2.npz ... --seeds-after a1.npz a2.npz ...]
+
+`--again` and `--again-after` are second recordings of the same setups. A number that differs between two runs of one setup is
+random, not moved, and is left out.
+
+Random answers get their own check. `--rerun tests.txt` writes down the tests that hold one, or that hold a number that moved.
+Run only those with `pytest @tests.txt --moved-seed 1`, `2`, `3`... on both setups and pass the recordings back. A number that
+other random draws change is judged by its spread: it moved only if all the draws before lie on one side of all the draws after.
+The numbers beside it that don't change with the draw are still compared as they are.
+
+Listed apart, never dropped in silence: the same numbers in another order (a loop over a
+set, swapped columns), numbers too close to zero for a relative size to mean anything, comparisons a passing test no longer
+makes, and plain asserts whose text holds a different count of numbers.
+"""
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+TINY = 1e-12  # below this, a relative change is most likely rounding
+TINY_ERROR = 1e-6  # the same for a number that is compared with zero or with a limit, so a leftover error
+BESIDE = 1e-6  # a change smaller than this share of the largest number in the comparison counts as rounding
+REPORT = 1e-3  # what `moved` calls moved: 0.1% of the number itself
+LIMITS = ("assert", "assert_array_less")  # comparisons of a number with a limit
+
+
+def load(path):
+    """How each test ended, {(test, line, kind, which time): {side: numbers}}, what the plugin could not keep, and where each line was."""
+    if not os.path.exists(path):
+        sys.exit(f"There is no {path}. Did pytest start, and was the plugin on?")
+    z = np.load(path)
+    if "about" not in z.files:
+        sys.exit(f"{path} is not a recording this version can read")
+    about, keys = (json.loads(z[k].tobytes()) for k in ("about", "keys"))
+    data, at, values = {}, 0, z["values"]
+    for (*key, side), size in zip(keys, z["lengths"]):
+        data.setdefault(tuple(key), {})[side] = values[at:at + size]
+        at += size
+    return about["outcome"], data, about["not_kept"], about.get("lines", {})
+
+
+def name(key):
+    return "|".join(map(str, key))
+
+
+def same(a, b):
+    return a.keys() == b.keys() and all(np.array_equal(a[s], b[s], equal_nan=True) for s in a)
+
+
+def _size(*sides):
+    return max((float(np.max(np.abs(v[np.isfinite(v)]), initial=0.0)) for v in sides), default=0.0)
+
+
+@np.errstate(all="ignore")
+def _entries(x, y, big, limit=False):
+    """How far each number moved, as a share of itself. Under a millionth of the largest number beside it, as a share of that."""
+    change, own = np.abs(x - y), np.maximum(np.abs(x), np.abs(y))
+    if limit:  # `assert error < 1e-3`: how small a tiny error is says little
+        change = np.where(own < TINY_ERROR, 0.0, change)
+    return np.nan_to_num(np.where(change > BESIDE * big, change / own, change / big))
+
+
+def shift(a, b, kind=""):
+    """The largest move among the numbers of a comparison. None if all that changed is too close to zero to say."""
+    if same(a, b):
+        return 0.0
+    if a.keys() != b.keys() or any(a[s].shape != b[s].shape for s in a) or any(a[s] != b[s] for s in a if s.endswith(" size")):
+        return float("inf")
+    a, b = ({s: v for s, v in one.items() if not s.endswith(" size")} for one in (a, b))
+    if any(np.any((a[s] != b[s]) & ~(np.isnan(a[s]) & np.isnan(b[s])) & ~(np.isfinite(a[s]) & np.isfinite(b[s]))) for s in a):
+        return float("inf")  # a number became infinite or missing, or came back
+    big = _size(*a.values(), *b.values())
+    leftover = len(a) == 2 and not np.any(a["right"]) and not np.any(b["right"])
+    if big < (TINY_ERROR if leftover else TINY):
+        return None
+    return max(float(np.max(_entries(a[s], b[s], big, kind in LIMITS), initial=0.0)) for s in a) or None
+
+
+@np.errstate(all="ignore")
+def _reordered(da, db):
+    """Lines of a test that hold the same numbers before and after, in another order."""
+    groups = {}
+    for which, data in enumerate((da, db)):
+        for k, sides in data.items():
+            groups.setdefault(k[:3], ([], []))[which].extend(sides.values())
+    found = set()
+    for g, (a, b) in groups.items():
+        if a and b:
+            x, y = np.sort(np.concatenate(a)), np.sort(np.concatenate(b))
+            if x.shape == y.shape and np.all((x == y) | (np.isnan(x) & np.isnan(y)) | (np.abs(x - y) <= 1e-9 * np.abs(x)) | (np.maximum(np.abs(x), np.abs(y)) < TINY)):
+                found.add(g)
+    return found
+
+
+def _apart(x, y):
+    """Do all of x lie on one side of all of y? By column."""
+    return (x.max(0) < y.min(0)) | (y.max(0) < x.min(0))
+
+
+@np.errstate(all="ignore")
+def spread(key, befores, afters, least=8):
+    """What other random draws say about one comparison: None if they give the same numbers each time, so it isn't random.
+
+    Otherwise (verdict, size). "moved": an entry that no draw changes is different now, an entry that the draws do change has all
+    its values from before on one side of all its values from after, or the same holds for the average or the typical size of
+    those entries. "small": it moved, by 0.1% or less. "inside": neither. "too few": fewer than `least` draws got to this line.
+
+    With 10 draws on each side, an answer that stayed the same is taken for moved less than once in 20,000. To keep that true
+    for a long array, one entry among many has to be further apart than either set of draws is wide.
+    """
+    random, few, size, apart = False, False, 0.0, False
+    sides = {s for r in (*befores, *afters) for s in r.get(key, ())}
+    runs = [[r[key] for r in one if key in r] for one in (befores, afters)]
+    if min(map(len, runs)) < least:
+        return ("too few", 0.0) if any(runs) else None
+    big = _size(*(v for one in runs for r in one for s, v in r.items() if not s.endswith(" size")))
+    for side in sorted(sides):
+        got = [[r[side] for r in one if side in r] for one in runs]
+        if min(map(len, got)) < least:
+            few = True
+            continue
+        lengths = [np.array([v.size for v in one], float) for one in got]
+        if np.ptp(np.concatenate(lengths)):
+            random |= any(np.ptp(x) > 0 for x in lengths)
+            if _apart(*lengths):
+                return "moved", float("inf")
+            v = [np.array([[np.mean(f), np.sqrt(np.mean(f * f))] if (f := x[np.isfinite(x)]).size else [0.0, 0.0] for x in one]) for one in got]
+        else:
+            x, y = (np.stack(one) for one in got)
+            finite = np.isfinite(x), np.isfinite(y)
+            if np.any(finite[0].all(0) & ~finite[1].any(0) | finite[1].all(0) & ~finite[0].any(0)):
+                return "moved", float("inf")
+            random |= any(np.any(f.any(0) & ~f.all(0)) for f in finite)
+            ok = finite[0].all(0) & finite[1].all(0)
+            x, y = x[:, ok], y[:, ok]
+            wide = np.maximum(np.ptp(x, 0), np.ptp(y, 0)) if x.size else np.zeros(0)
+            drawn = wide > 1e-9 * big
+            size = max(size, float(np.max(_entries(x[0], y[0], big, key[2] in LIMITS)[~drawn], initial=0.0)))
+            if not drawn.any():
+                continue
+            random = True
+            x, y, wide = x[:, drawn], y[:, drawn], wide[drawn]
+            gap = np.maximum(y.min(0) - x.max(0), x.min(0) - y.max(0))
+            clear = gap > (wide if drawn.sum() > 1 else 0)
+            if clear.any():
+                apart = True
+                size = max(size, float(np.max(_entries(x.mean(0), y.mean(0), big, key[2] in LIMITS)[clear])))
+            v = [np.stack([z.mean(1), np.sqrt((z * z).mean(1))], 1) for z in (x, y)]
+        clear = _apart(*v)
+        if clear.any():
+            apart = True
+            size = max(size, float(np.max(_entries(v[0].mean(0), v[1].mean(0), max(np.abs(v[0]).max(), np.abs(v[1]).max()))[clear])))
+    if not random:
+        return ("too few", 0.0) if few else None
+    return ("moved" if size > REPORT else "small" if apart else "inside"), size
+
+
+def _edited(da, db, green):
+    """Lines that were rewritten in between, such as an expected number typed over: {(test, new text, kind): the old one}.
+
+    In each test, the lines found on one side only are paired in the order they ran, when both sides have as many of them.
+    """
+    only = {}
+    for which, (mine, other) in enumerate(((da, db), (db, da))):
+        there = {k[:3] for k in other}
+        for line in dict.fromkeys(k[:3] for k in mine if k[0] in green):
+            if line not in there:
+                only.setdefault((line[0], line[2]), ([], []))[which].append(line)
+    return {new: old for a, b in only.values() if len(a) == len(b) for old, new in zip(a, b)}
+
+
+def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_after=()):
+    oa, da, cut_a, lines = load(before)
+    ob, db, cut_b, lines_b = load(after)
+    green = {t for t, r in oa.items() if r == "passed" and ob.get(t) == "passed"}
+    edited = _edited(da, db, green)
+
+    def as_before(data):
+        return {(*edited.get(k[:3], k[:3]), *k[3:]): v for k, v in data.items()} if edited else data
+    db, random = as_before(db), set()
+    for one, second in ((da, again), (db, again_after)):
+        if second:
+            oc, dc, *_ = load(second)
+            dc = as_before(dc) if one is db else dc
+            green &= {t for t, r in oc.items() if r == "passed"}
+            random |= {k for k in one if k not in dc or not same(one[k], dc[k])}
+    random = {k for k in random if k[0] in green}
+    reordered = _reordered(da, db)
+    rows, order, near_zero, unreadable, n = [], [], [], [], 0
+    gone = [k for k in da if k[0] in green and k not in random and k not in db]
+    for k, a in da.items():
+        if k[0] not in green or k in random or k not in db:
+            continue
+        b = db[k]
+        if k[2] == "assert" and a["left"].shape != b["left"].shape:
+            unreadable.append(k)
+            continue
+        n += 1
+        s = shift(a, b, k[2])
+        if s is None:
+            near_zero.append(k)
+        elif s > 1e-9 and k[:3] in reordered:
+            order.append((s, k, a, b))
+        elif s > 0:
+            rows.append((s, k, a, b))
+    rows.sort(key=lambda r: -r[0])
+    rerun = sorted({k[0] for k in random} | {k[0] for s, k, *_ in rows if s > REPORT})
+    drawn = {}
+    if seeds_before and seeds_after:
+        befores, afters = [load(f)[1] for f in seeds_before], [as_before(load(f)[1]) for f in seeds_after]
+        for k in [*random, *(k for s, k, *_ in rows if s > REPORT)]:
+            verdict = spread(k, befores, afters)
+            if verdict:
+                drawn[k] = verdict
+        rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] not in ("inside", "small")]
+    return {"rerun": rerun, "drawn": drawn, "edited": set(edited.values()), "lines": {**lines_b, **lines},
+            "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone,
+            "reordered": order, "newly_failing": sorted(t for t, r in oa.items() if r == "passed" and ob.get(t) != "passed"), "moved": rows}
+
+
+def _count(n, one, many=None):
+    return f"{n} {one if n == 1 else many or one + 's'}"
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="moved", description="Which numbers moved between two runs of the same tests?")
+    ap.add_argument("before")
+    ap.add_argument("after")
+    ap.add_argument("--again", metavar="NPZ", help="a second recording of the first setup, to find random numbers")
+    ap.add_argument("--again-after", metavar="NPZ", help="the same for the second setup")
+    ap.add_argument("--rerun", metavar="FILE", help="write the tests that need runs with other random seeds to this file")
+    ap.add_argument("--seeds-before", nargs="+", default=[], metavar="NPZ", help="recordings of those tests made with --moved-seed 1, 2, 3...")
+    ap.add_argument("--seeds-after", nargs="+", default=[], metavar="NPZ", help="the same for the other setup")
+    ap.add_argument("--fail-above", type=float, metavar="PERCENT", help="exit with an error when a number moved by more than this, or when nothing could be compared")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--top", type=int, default=8, help="how many to print of each kind")
+    a = ap.parse_args()
+    if bool(a.seeds_before) != bool(a.seeds_after):
+        ap.error("--seeds-before and --seeds-after go together")
+    r = compare(a.before, a.after, a.again, a.again_after, a.seeds_before, a.seeds_after)
+    if a.rerun:
+        with open(a.rerun, "w") as fh:
+            fh.writelines(t + "\n" for t in r["rerun"])
+    level = {t: sum(s > t for s, *_ in r["moved"]) for t in (0, 1e-9, 1e-6, 1e-3, 1e-2)}
+    judged = {v: sorted(((size, k) for k, (w, size) in r["drawn"].items() if w == v), key=lambda x: -x[0]) for v in ("inside", "small", "moved", "too few")}
+    if a.json:
+        lists = {k: r[k] for k in ("unreadable", "near_zero", "gone")} | {"reordered": [k for _, k, *_ in r["reordered"]]}
+        out = {k: v for k, v in r.items() if k not in ("moved", "drawn", "lines", "edited", *lists)} | {"edited": len(r["edited"])}
+        print(json.dumps({**out, "drawn": [[name(k), *v] for k, v in r["drawn"].items()], **{k: len(v) for k, v in lists.items()}, "level": {str(k): v for k, v in level.items()},
+                          "top": [{"shift": s, "where": name(k)} for s, k, *_ in r["moved"][:50]], **{f"{k}_where": [name(x) for x in v[:50]] for k, v in lists.items()}}))
+    else:
+        report(r, level, judged, a)
+    if a.fail_above is not None:
+        worst = max([s for s, *_ in r["moved"]] + [s for s, _ in judged["moved"]], default=0.0)
+        if worst * 100 > a.fail_above:
+            sys.exit(f"A number moved by more than {a.fail_above}%.")
+        if not r["comparisons"]:
+            sys.exit("Nothing could be compared, so this says nothing about the numbers.")
+
+
+def report(r, level, judged, a):
+    def at(k):
+        test, text, *_ = k
+        line = r["lines"].get(f"{test}|{text}")
+        file, _, code = text.partition(": ")
+        note = f"\n{'':14}(this line was edited, so it may compare something else now)" if k[:3] in r["edited"] else ""
+        return (f"{test}\n{'':14}{file}:{line}  {code}" if line else f"{test} ({text})") + note
+
+    if not (r["comparisons"] or r["newly_failing"] or r["gone"]):
+        sys.exit("Nothing to compare: no test passed in both recordings with a number in it. Was the plugin on, and are these two runs of the same tests?")
+    print(f"{_count(r['green_tests'], 'test')} passed before and after. {_count(r['comparisons'], 'comparison')}, {r['random_left_out']} random ones left out.")
+    print(f"Moved by more than 0.1%: {level[1e-3]}.  By less: {level[0] - level[1e-3]}.")
+    for s, k, x, y in r["moved"][:a.top]:
+        if s == float("inf"):
+            print(f"      changed  another count of numbers, or one became infinite or missing\n{'':12}{at(k)}")
+            continue
+        big = _size(*(v for one in (x, y) for q, v in one.items() if not q.endswith(" size")))
+        sizes = {q: _entries(x[q], y[q], big, k[2] in LIMITS) for q in x if not q.endswith(" size")}
+        side = max(sizes, key=lambda q: sizes[q].max())
+        i = int(sizes[side].argmax())
+        print(f"  {100 * s:9.4g}%  {x[side][i]:.8g} -> {y[side][i]:.8g}\n{'':12}{at(k)}")
+    if r["drawn"]:
+        same, small, moved, few = (len(judged[v]) for v in ("inside", "small", "moved", "too few"))
+        print(f"Random answers, judged by {len(a.seeds_before)} draws on each side: {same} the same within their spread, {small} moved by 0.1% or less, {moved} by more, {few} with too few draws to tell.")
+        for size, k in judged["moved"][:a.top]:
+            print(f"  {100 * size:9.4g}%  {at(k)}")
+    if r["reordered"]:
+        print(f"Same numbers, another order: {len(r['reordered'])}. Harmless in a loop, but a list matched by position can now mean something else:")
+        for k in list(dict.fromkeys(k[:3] for _, k, *_ in r["reordered"]))[:a.top]:
+            print(f"{'':12}{at(k)}")
+    for what, keys in (("Changed, but too close to zero to say by how much", r["near_zero"]), ("Compared before, not now, in tests that still pass", r["gone"]), ("Plain asserts that hold a different count of numbers now", r["unreadable"])):
+        if keys:
+            print(f"{what}: {len(keys)}. The first:\n{'':12}{at(keys[0])}")
+    sampled, looped, short = (max(r["not_kept"][k]) for k in ("sampled", "in_long_loops", "shortened_asserts"))
+    if sampled or looped or short:
+        print(f"Not fully kept: {_count(sampled, 'long array')} (a sample of each), {_count(looped, 'comparison')} in long loops, {_count(short, 'assert')} whose text pytest shortened.")
+    if r["newly_failing"]:
+        print(f"Passed before, not now: {_count(len(r['newly_failing']), 'test')}. The first: {r['newly_failing'][0]}")
+    if r["rerun"] and not r["drawn"]:
+        print(f"{_count(len(r['rerun']), 'test holds', 'tests hold')} a number that moved or that is random. Which is it? See \"When a result is random\" in the README.")
+
+
+if __name__ == "__main__":
+    main()

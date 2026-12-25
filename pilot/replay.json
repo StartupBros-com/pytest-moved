@@ -1,0 +1,370 @@
+[
+ {
+  "pull_request": 4100,
+  "merged": "2026-07-31T13:02:40-06:00",
+  "changed": [
+   "-pandas==3.0.3",
+   "+pandas==3.0.5"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4097,
+  "merged": "2026-07-20T14:37:38-06:00",
+  "changed": [
+   "-dask==2026.7.0",
+   "+dask==2026.7.1"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4091,
+  "merged": "2026-07-15T17:27:28-06:00",
+  "changed": [
+   "-dask==2026.6.0",
+   "+dask==2026.7.0"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4075,
+  "merged": "2026-06-23T11:51:14-06:00",
+  "changed": [
+   "-dask==2026.3.0",
+   "+dask==2026.6.0"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4060,
+  "merged": "2026-06-02T18:22:48-06:00",
+  "changed": [
+   "-numpy==2.4.5",
+   "+numpy==2.4.6"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4045,
+  "merged": "2026-05-19T16:42:27-06:00",
+  "changed": [
+   "-matplotlib==3.10.8",
+   "-numpy==2.4.3",
+   "-pandas==3.0.1",
+   "+matplotlib==3.10.9",
+   "+numpy==2.4.5",
+   "+pandas==3.0.3"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4018,
+  "merged": "2026-03-23T14:46:01Z",
+  "changed": [
+   "-dask==2026.1.2",
+   "+dask==2026.3.0"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4017,
+  "merged": "2026-03-23T14:45:12Z",
+  "changed": [
+   "-pint==0.25.2",
+   "+pint==0.25.3"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4012,
+  "merged": "2026-03-18T17:10:32Z",
+  "changed": [
+   "-numpy==2.4.2",
+   "+numpy==2.4.3"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4005,
+  "merged": "2026-03-07T01:15:56Z",
+  "changed": [
+   "-pandas==2.3.3",
+   "+pandas==3.0.1"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 4004,
+  "merged": "2026-02-24T20:56:37Z",
+  "changed": [
+   "-scipy==1.17.0",
+   "+scipy==1.17.1"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 3995,
+  "merged": "2026-02-02T23:15:30Z",
+  "changed": [
+   "-dask==2026.1.1",
+   "+dask==2026.1.2",
+   "-numpy==2.4.1",
+   "+numpy==2.4.2"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 3987,
+  "merged": "2026-01-19T16:36:30Z",
+  "changed": [
+   "-scipy==1.16.3",
+   "+scipy==1.17.0"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 3986,
+  "merged": "2026-01-19T16:28:01Z",
+  "changed": [
+   "-dask==2025.12.0",
+   "+dask==2026.1.1"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ },
+ {
+  "pull_request": 3984,
+  "merged": "2026-01-15T18:00:29Z",
+  "changed": [
+   "-netCDF4==1.7.3",
+   "+netCDF4==1.7.4",
+   "-numpy==2.4.0",
+   "+numpy==2.4.1"
+  ],
+  "status": "ran",
+  "green_tests": 693,
+  "comparisons": 825,
+  "random_left_out": 0,
+  "level": {
+   "0": 0,
+   "1e-09": 0,
+   "1e-06": 0,
+   "0.001": 0,
+   "0.01": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "newly_failing": [],
+  "top": []
+ }
+]

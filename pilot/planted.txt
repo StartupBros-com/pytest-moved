@@ -1,0 +1,7 @@
+lmfit            pool   589  changes  40  tests caught  24  only the numbers   1  nothing  15   control: nothing in 5 of 5   caught by hanging or crashing 0
+emcee            pool    93  changes  40  tests caught  22  only the numbers   6  nothing  12   control: nothing in 5 of 5   caught by hanging or crashing 0
+pingouin         pool  1044  changes  40  tests caught  32  only the numbers   0  nothing   8   control: nothing in 5 of 5   caught by hanging or crashing 0
+SALib            pool   373  changes  40  tests caught  20  only the numbers   3  nothing  17   control: nothing in 5 of 5   caught by hanging or crashing 0
+MetPy            pool   604  changes  40  tests caught  35  only the numbers   1  nothing   4   control: nothing in 5 of 5   caught by hanging or crashing 0
+photutils        pool  1692  changes  40  tests caught  26  only the numbers   4  nothing  10   control: nothing in 5 of 5   caught by hanging or crashing 0
+networkx         pool  3182  changes  40  tests caught  30  only the numbers   2  nothing   8   control: nothing in 5 of 5   caught by hanging or crashing 0

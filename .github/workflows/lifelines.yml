@@ -1,0 +1,22 @@
+# The case in the README, on GitHub's machine instead of mine. Open the latest run to read what it prints.
+name: real case
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifelines-and-pandas-3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Same tests, before and after pandas 3
+        run: |
+          set -o pipefail
+          ./demo/run.sh "$RUNNER_TEMP" | tee out.txt
+          { echo "### lifelines 0.30.0, before and after pandas 3"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The penalty has to show up
+        run: grep -q "test_penalizer_can_be_an_array_and_check_it_behaves_as_expected" out.txt && grep -q "0.66988619 -> 0.68431449" out.txt

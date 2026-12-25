@@ -1,0 +1,1938 @@
+[
+ {
+  "package": "emcee",
+  "field": "Bayesian sampling",
+  "version": "3.1.6",
+  "released": "2024-04-19",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ]
+  },
+  "old_passed": 126,
+  "old_failed": 0,
+  "no_longer_pass": 0,
+  "pass_both": 126,
+  "compared": 507,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    4,
+    4
+   ],
+   "in_long_loops": [
+    4324,
+    4324
+   ],
+   "shortened_asserts": [
+    232,
+    232
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "lmfit",
+  "field": "curve fitting",
+  "version": "1.3.4",
+  "released": "2025-07-19",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ]
+  },
+  "old_passed": 657,
+  "old_failed": 0,
+  "no_longer_pass": 0,
+  "pass_both": 657,
+  "compared": 1483,
+  "random": 3,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    2,
+    2
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    353,
+    353
+   ]
+  },
+  "moved_1e-6": 2,
+  "tests_1e-6": 2,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [
+   [
+    0.00015196141641344945,
+    "tests/test_least_squares.py::test_least_squares_cov_x[False]|test_least_squares.py:108|assert_allclose|2"
+   ],
+   [
+    7.67310063474458e-05,
+    "tests/test_least_squares.py::test_least_squares_cov_x[True]|test_least_squares.py:108|assert_allclose|2"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "SALib",
+  "field": "sensitivity analysis",
+  "version": "1.5.1",
+  "released": "2024-08-19",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 188,
+  "old_failed": 1,
+  "no_longer_pass": 29,
+  "pass_both": 159,
+  "compared": 125,
+  "random": 5,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    16184,
+    0
+   ],
+   "shortened_asserts": [
+    17,
+    15
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "pingouin",
+  "field": "statistics",
+  "version": "0.5.5",
+  "released": "2024-09-04",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "xarray": [
+    "2025.8.0",
+    "2026.12.0"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 84,
+  "old_failed": 4,
+  "no_longer_pass": 11,
+  "pass_both": 73,
+  "compared": 564,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    10,
+    9
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "lifelines",
+  "field": "survival analysis",
+  "version": "0.30.0",
+  "released": "2024-10-29",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 505,
+  "old_failed": 29,
+  "no_longer_pass": 10,
+  "pass_both": 495,
+  "compared": 913,
+  "random": 0,
+  "reordered": 7,
+  "tests_reordered": 6,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    2,
+    2
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    85,
+    64
+   ]
+  },
+  "moved_1e-6": 5,
+  "tests_1e-6": 4,
+  "moved_0.1%": 3,
+  "tests_0.1%": 2,
+  "moved_1%": 3,
+  "where": [
+   [
+    0.038461538461538464,
+    "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay|test_estimation.py:4957|assert_series_equal|1"
+   ],
+   [
+    0.038461538461538464,
+    "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay|test_estimation.py:4958|assert_series_equal|1"
+   ],
+   [
+    0.021084308386473967,
+    "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_penalizer_can_be_an_array_and_check_it_behaves_as_expected|line 5120|assert|1"
+   ],
+   [
+    0.000851200000000496,
+    "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_aalen_additive_median_predictions_split_data|line 4994|assert|1"
+   ],
+   [
+    7.100911046775376e-06,
+    "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_crossval_for_aalen_add_concordance_index|line 5017|assert|2"
+   ]
+  ],
+  "reordered_where": [
+   "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_penalizer_can_be_an_array|test_estimation.py:5108|assert_frame_equal|1",
+   "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_that_id_col_is_optional|test_estimation.py:5144|assert_frame_equal|1",
+   "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_ctv_fitter_will_handle_trivial_weight_col|test_estimation.py:5237|assert_almost_equal|1",
+   "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_doubling_the_weights_halves_the_variance|test_estimation.py:5249|assert_almost_equal|1",
+   "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_doubling_the_weights_halves_the_variance|test_estimation.py:5250|assert_almost_equal|1",
+   "lifelines/tests/utils/test_utils.py::TestLongDataFrameUtils::test_order_of_adding_covariates_doesnt_matter|test_utils.py:526|assert_frame_equal|1",
+   "lifelines/tests/utils/test_utils.py::TestLongDataFrameUtils::test_order_of_adding_covariates_doesnt_matter_in_cumulative_sum|test_utils.py:537|assert_frame_equal|1"
+  ],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "pvlib",
+  "field": "solar energy",
+  "version": "0.13.0",
+  "released": "2025-06-07",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 1412,
+  "old_failed": 30,
+  "no_longer_pass": 37,
+  "pass_both": 1375,
+  "compared": 2423,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    314,
+    314
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    301,
+    301
+   ]
+  },
+  "moved_1e-6": 1,
+  "tests_1e-6": 1,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [
+   [
+    8.950958108186036e-06,
+    "tests/test_pvarray.py::test_fit_pvefficiency_adr|test_pvarray.py:36|assert_allclose|1"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "scikit-posthocs",
+  "field": "statistics",
+  "version": "0.11.4",
+  "released": "2025-03-29",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 49,
+  "old_failed": 0,
+  "no_longer_pass": 49,
+  "pass_both": 0,
+  "compared": 0,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "networkx",
+  "field": "network science",
+  "version": "3.5",
+  "released": "2025-05-29",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ]
+  },
+  "old_passed": 6348,
+  "old_failed": 1,
+  "no_longer_pass": 0,
+  "pass_both": 6348,
+  "compared": 34718,
+  "random": 289,
+  "reordered": 35,
+  "tests_reordered": 4,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    48624,
+    48624
+   ],
+   "shortened_asserts": [
+    19222,
+    19241
+   ]
+  },
+  "moved_1e-6": 1,
+  "tests_1e-6": 1,
+  "moved_0.1%": 1,
+  "tests_0.1%": 1,
+  "moved_1%": 1,
+  "where": [
+   [
+    0.3333333333333333,
+    "linalg/tests/test_algebraic_connectivity.py::TestSpectralOrdering::test_three_nodes[lobpcg]|line 336|assert|1"
+   ]
+  ],
+  "reordered_where": [
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|19",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|19",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|20",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|20",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|21",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|21",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|22",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|22",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|23",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|23",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|25",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|25",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|26",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|26",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|27",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|27",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|28",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|28",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 47|assert|29",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph2|line 48|assert|29",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|31",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|31",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|32",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|32",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|33",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|33",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|41",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|41",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|42",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|42",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 47|assert|43",
+   "algorithms/flow/tests/test_maxflow.py::TestMaxflowMinCutCommon::test_digraph3|line 48|assert|43",
+   "linalg/tests/test_algebraic_connectivity.py::TestSpectralOrdering::test_disconnected[lanczos]|line 381|assert|1",
+   "linalg/tests/test_algebraic_connectivity.py::TestSpectralOrdering::test_disconnected[lanczos]|line 382|assert|1",
+   "linalg/tests/test_algebraic_connectivity.py::TestSpectralOrdering::test_disconnected[lobpcg]|line 381|assert|1"
+  ],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "MetPy",
+  "field": "meteorology",
+  "version": "1.7.1",
+  "released": "2025-08-29",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "xarray": [
+    "2025.8.0",
+    "2026.12.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 646,
+  "old_failed": 0,
+  "no_longer_pass": 1,
+  "pass_both": 645,
+  "compared": 884,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 1,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    32,
+    32
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    13,
+    14
+   ]
+  },
+  "moved_1e-6": 1,
+  "tests_1e-6": 1,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [
+   [
+    2.2054412352879784e-06,
+    "tests/calc/test_kinematics.py::test_vorticity_grid_pole|test_kinematics.py:151|assert_array_almost_equal|1"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": [
+   "tests/calc/test_thermo.py::test_sat_vapor_pressure_phase_handling|line 387|assert|1"
+  ]
+ },
+ {
+  "package": "photutils",
+  "field": "astronomy",
+  "version": "2.2.0",
+  "released": "2025-02-18",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "astropy": [
+    "7.1.0",
+    "8.0.3"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 1569,
+  "old_failed": 0,
+  "no_longer_pass": 1,
+  "pass_both": 1568,
+  "compared": 4023,
+  "random": 11,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 1,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    155,
+    155
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    204,
+    207
+   ]
+  },
+  "moved_1e-6": 62,
+  "tests_1e-6": 15,
+  "moved_0.1%": 8,
+  "tests_0.1%": 4,
+  "moved_1%": 2,
+  "where": [
+   [
+    0.9988932389837842,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_all|test_photometry.py:1020|assert_allclose|3"
+   ],
+   [
+    0.9988932389837842,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_all|test_photometry.py:1028|assert_allclose|3"
+   ],
+   [
+    0.0025855447506977027,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:919|assert_allclose|3"
+   ],
+   [
+    0.0025855447506977027,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:937|assert_allclose|3"
+   ],
+   [
+    0.0025855447506977027,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:946|assert_allclose|3"
+   ],
+   [
+    0.001383399601688663,
+    "psf/tests/test_photometry.py::test_psf_photometry|line 186|assert|1"
+   ],
+   [
+    0.001137723719998183,
+    "psf/tests/test_model_helpers.py::test_make_psf_model[kwargs3-tols3]|line 122|assert|1"
+   ],
+   [
+    0.0010726441250119483,
+    "psf/tests/test_photometry.py::test_psf_photometry|line 187|assert|1"
+   ],
+   [
+    0.0009515147923411635,
+    "psf/tests/test_model_helpers.py::test_make_psf_model[kwargs0-tols0]|line 122|assert|1"
+   ],
+   [
+    0.0009196245426845861,
+    "psf/tests/test_photometry.py::test_psf_photometry_compound_psfmodel[False]|test_photometry.py:365|assert_equal|1"
+   ],
+   [
+    0.0009196245426845861,
+    "psf/tests/test_photometry.py::test_psf_photometry_compound_psfmodel[False]|test_photometry.py:366|assert_equal|1"
+   ],
+   [
+    0.0005382991664565262,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:922|assert_equal|1"
+   ],
+   [
+    0.0003480808252857879,
+    "psf/tests/test_photometry.py::test_psf_photometry|line 185|assert|1"
+   ],
+   [
+    0.00032297105486306046,
+    "psf/tests/test_model_helpers.py::test_make_psf_model[kwargs0-tols0]|line 121|assert|1"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|1"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|2"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|3"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|4"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|5"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|6"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|7"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|8"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|9"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|10"
+   ],
+   [
+    0.000296637646205015,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:705|assert_allclose|11"
+   ],
+   [
+    0.00019194841809375978,
+    "psf/tests/test_photometry.py::test_psf_photometry_nddata|test_photometry.py:266|assert_allclose|1"
+   ],
+   [
+    0.0001547755978017658,
+    "background/tests/test_background_2d.py::TestBackground2D::test_masks|test_background_2d.py:492|assert_allclose|1"
+   ],
+   [
+    0.00012573381033650883,
+    "psf/tests/test_model_helpers.py::test_make_psf_model[kwargs3-tols3]|line 121|assert|1"
+   ],
+   [
+    3.401499231618568e-05,
+    "background/tests/test_interpolators.py::test_zoom_interp_clip|line 58|assert|1"
+   ],
+   [
+    2.9478522245256753e-05,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:919|assert_allclose|2"
+   ],
+   [
+    2.9478522245256753e-05,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:937|assert_allclose|2"
+   ],
+   [
+    2.9478522245256753e-05,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new|test_photometry.py:946|assert_allclose|2"
+   ],
+   [
+    8.98326161509895e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_compound_psfmodel[True]|test_photometry.py:365|assert_equal|1"
+   ],
+   [
+    8.98326161509895e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_compound_psfmodel[True]|test_photometry.py:366|assert_equal|1"
+   ],
+   [
+    6.192420218144645e-06,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_compound[new]|test_photometry.py:447|assert_equal|1"
+   ],
+   [
+    6.192420218144645e-06,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_compound[new]|test_photometry.py:448|assert_equal|1"
+   ],
+   [
+    6.183487253913883e-06,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_compound[all]|test_photometry.py:447|assert_equal|1"
+   ],
+   [
+    6.183487253913883e-06,
+    "psf/tests/test_photometry.py::test_iterative_psf_photometry_compound[all]|test_photometry.py:448|assert_equal|1"
+   ],
+   [
+    5.547174130139037e-06,
+    "psf/tests/test_epsf.py::TestEPSFBuild::test_epsf_build|test_epsf.py:141|assert_almost_equal|1"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|1"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|2"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|3"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|4"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|5"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|6"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|7"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|8"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|9"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|10"
+   ],
+   [
+    4.596362089940935e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:703|assert_allclose|11"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|1"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|2"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|3"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|4"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|5"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|6"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|7"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|8"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|9"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|10"
+   ],
+   [
+    3.45112087773857e-06,
+    "psf/tests/test_photometry.py::test_psf_photometry_init_params_columns|test_photometry.py:704|assert_allclose|11"
+   ],
+   [
+    1.5141096436677434e-06,
+    "psf/tests/test_epsf.py::test_epsf_build_oversampling[3]|test_epsf.py:246|assert_allclose|1"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [
+   "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_all|test_photometry.py:992|assert_allclose|1"
+  ],
+  "gone_where": []
+ },
+ {
+  "package": "librosa",
+  "field": "audio analysis",
+  "version": "0.11.0",
+  "released": "2025-03-11",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 10048,
+  "old_failed": 3553,
+  "no_longer_pass": 0,
+  "pass_both": 10048,
+  "compared": 33193,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    3806,
+    3806
+   ],
+   "in_long_loops": [
+    9144,
+    9144
+   ],
+   "shortened_asserts": [
+    71,
+    71
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "umap-learn",
+  "field": "dimension reduction",
+  "version": "0.5.9.post2",
+  "released": "2025-07-03",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ]
+  },
+  "old_passed": 138,
+  "old_failed": 8,
+  "no_longer_pass": 5,
+  "pass_both": 133,
+  "compared": 130,
+  "random": 5,
+  "reordered": 2,
+  "tests_reordered": 1,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    43,
+    43
+   ]
+  },
+  "moved_1e-6": 44,
+  "tests_1e-6": 30,
+  "moved_0.1%": 39,
+  "tests_0.1%": 25,
+  "moved_1%": 19,
+  "where": [
+   [
+    0.801213900111769,
+    "umap/tests/test_umap_on_iris.py::test_precomputed_knn_on_iris|test_umap_on_iris.py:267|assert_array_equal|1"
+   ],
+   [
+    0.801213900111769,
+    "umap/tests/test_umap_on_iris.py::test_precomputed_knn_on_iris|test_umap_on_iris.py:284|assert_array_equal|1"
+   ],
+   [
+    0.5807845034286494,
+    "umap/tests/test_umap_ops.py::test_umap_transform_embedding_stability|test_umap_ops.py:202|assert_array_equal|1"
+   ],
+   [
+    0.305560134812,
+    "umap/tests/test_umap_on_iris.py::test_precomputed_knn_on_iris|line 259|assert|1"
+   ],
+   [
+    0.05799123156636116,
+    "umap/tests/test_umap_on_iris.py::test_umap_transform_on_iris_w_pynndescent|line 111|assert|1"
+   ],
+   [
+    0.04825737265415554,
+    "umap/tests/test_aligned_umap.py::test_neighbor_local_neighbor_accuracy|line 27|assert|3"
+   ],
+   [
+    0.03940886699507393,
+    "umap/tests/test_aligned_umap.py::test_neighbor_local_neighbor_accuracy|line 27|assert|2"
+   ],
+   [
+    0.03672548215018469,
+    "umap/tests/test_umap_on_iris.py::test_precomputed_transform_on_iris|line 169|assert|1"
+   ],
+   [
+    0.035040431266846396,
+    "umap/tests/test_aligned_umap.py::test_aligned_update|line 54|assert|1"
+   ],
+   [
+    0.035040431266846396,
+    "umap/tests/test_aligned_umap.py::test_aligned_update_params|line 70|assert|1"
+   ],
+   [
+    0.032679738562091505,
+    "umap/tests/test_umap_on_iris.py::test_umap_sparse_transform_on_iris|line 145|assert|1"
+   ],
+   [
+    0.024193548387096794,
+    "umap/tests/test_aligned_umap.py::test_aligned_update|line 54|assert|3"
+   ],
+   [
+    0.024193548387096794,
+    "umap/tests/test_aligned_umap.py::test_aligned_update_params|line 70|assert|3"
+   ],
+   [
+    0.01861702127659576,
+    "umap/tests/test_aligned_umap.py::test_neighbor_local_neighbor_accuracy|line 27|assert|5"
+   ],
+   [
+    0.01770259638080256,
+    "umap/tests/test_umap_on_iris.py::test_precomputed_sparse_transform_on_iris|line 193|assert|1"
+   ],
+   [
+    0.015503875968992262,
+    "umap/tests/test_aligned_umap.py::test_neighbor_local_neighbor_accuracy|line 27|assert|4"
+   ],
+   [
+    0.013279485248819263,
+    "umap/tests/test_composite_models.py::test_composite_trustworthiness|line 32|assert|1"
+   ],
+   [
+    0.010075566750629731,
+    "umap/tests/test_aligned_umap.py::test_aligned_update|line 54|assert|4"
+   ],
+   [
+    0.010075566750629731,
+    "umap/tests/test_aligned_umap.py::test_aligned_update_params|line 70|assert|4"
+   ],
+   [
+    0.009715333922141517,
+    "umap/tests/test_densmap.py::test_densmap_trustworthiness|line 26|assert|1"
+   ],
+   [
+    0.009300153812348893,
+    "umap/tests/test_umap_on_iris.py::test_umap_trustworthiness_on_sphere_iris|line 76|assert|1"
+   ],
+   [
+    0.008241758241758249,
+    "umap/tests/test_aligned_umap.py::test_neighbor_local_neighbor_accuracy|line 27|assert|1"
+   ],
+   [
+    0.007537688442211062,
+    "umap/tests/test_aligned_umap.py::test_aligned_update|line 54|assert|2"
+   ],
+   [
+    0.007537688442211062,
+    "umap/tests/test_aligned_umap.py::test_aligned_update_params|line 70|assert|2"
+   ],
+   [
+    0.0055566580670767494,
+    "umap/tests/test_umap_on_iris.py::test_umap_transform_on_iris|line 92|assert|1"
+   ],
+   [
+    0.004172461752433985,
+    "umap/tests/test_umap_on_iris.py::test_umap_transform_on_iris_modified_dtype|line 124|assert|1"
+   ],
+   [
+    0.0036825249290267327,
+    "umap/tests/test_densmap.py::test_densmap_trustworthiness_on_iris_supervised|line 78|assert|1"
+   ],
+   [
+    0.003478568480632053,
+    "umap/tests/test_umap_trustworthiness.py::test_string_metric_supervised_umap_trustworthiness|line 107|assert|1"
+   ],
+   [
+    0.0033518804049070907,
+    "umap/tests/test_composite_models.py::test_composite_trustworthiness|line 27|assert|1"
+   ],
+   [
+    0.0023011195085031037,
+    "umap/tests/test_composite_models.py::test_composite_trustworthiness_on_iris|line 90|assert|1"
+   ],
+   [
+    0.002223394633705055,
+    "umap/tests/test_composite_models.py::test_contrastive_trustworthiness_on_iris|line 115|assert|1"
+   ],
+   [
+    0.0021774413048518044,
+    "umap/tests/test_densmap.py::test_densmap_trustworthiness_on_iris|line 57|assert|1"
+   ],
+   [
+    0.00196533857423615,
+    "umap/tests/test_umap_trustworthiness.py::test_metric_supervised_umap_trustworthiness|line 90|assert|1"
+   ],
+   [
+    0.00185848646151698,
+    "umap/tests/test_composite_models.py::test_composite_trustworthiness_on_iris|line 95|assert|1"
+   ],
+   [
+    0.0014722336729285964,
+    "umap/tests/test_umap_trustworthiness.py::test_semisupervised_umap_trustworthiness|line 74|assert|1"
+   ],
+   [
+    0.0013566920309089473,
+    "umap/tests/test_umap_trustworthiness.py::test_supervised_umap_trustworthiness|line 62|assert|1"
+   ],
+   [
+    0.0013566920309089473,
+    "umap/tests/test_umap_trustworthiness.py::test_discrete_metric_supervised_umap_trustworthiness|line 123|assert|1"
+   ],
+   [
+    0.0013566920309089473,
+    "umap/tests/test_umap_trustworthiness.py::test_count_metric_supervised_umap_trustworthiness|line 140|assert|1"
+   ],
+   [
+    0.0011911701345768298,
+    "umap/tests/test_umap_on_iris.py::test_initialized_umap_trustworthiness_on_iris|line 47|assert|1"
+   ],
+   [
+    0.0006425889758042966,
+    "umap/tests/test_umap_on_iris.py::test_umap_trustworthiness_on_iris|line 32|assert|1"
+   ],
+   [
+    0.00020333468889790923,
+    "umap/tests/test_umap_trustworthiness.py::test_umap_trustworthiness_fast_approx|line 40|assert|1"
+   ],
+   [
+    0.00011814744801518855,
+    "umap/tests/test_umap_trustworthiness.py::test_sparse_precomputed_metric_umap_trustworthiness|line 156|assert|1"
+   ],
+   [
+    4.523507510070596e-06,
+    "umap/tests/test_umap_nn.py::test_smooth_knn_dist_l1norms_w_connectivity|test_umap_nn.py:162|assert_array_almost_equal|1"
+   ],
+   [
+    4.082190154595851e-06,
+    "umap/tests/test_umap_nn.py::test_smooth_knn_dist_l1norms|test_umap_nn.py:152|assert_array_almost_equal|1"
+   ]
+  ],
+  "reordered_where": [
+   "umap/tests/test_umap_on_iris.py::test_umap_inverse_transform_on_iris|line 220|assert|4",
+   "umap/tests/test_umap_on_iris.py::test_umap_inverse_transform_on_iris|line 220|assert|5"
+  ],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "pyhf",
+  "field": "particle physics",
+  "version": "0.7.6",
+  "status": "tests did not finish"
+ },
+ {
+  "package": "pastas",
+  "field": "hydrology",
+  "version": "1.10.1",
+  "released": "2025-08-19",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 416,
+  "old_failed": 36,
+  "no_longer_pass": 17,
+  "pass_both": 399,
+  "compared": 449,
+  "random": 0,
+  "reordered": 1,
+  "tests_reordered": 1,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    27,
+    27
+   ]
+  },
+  "moved_1e-6": 5,
+  "tests_1e-6": 5,
+  "moved_0.1%": 2,
+  "tests_0.1%": 2,
+  "moved_1%": 0,
+  "where": [
+   [
+    0.004003510839969531,
+    "tests/test_model.py::TestModelExportImport::test_to_file_and_load|test_model.py:629|assert_frame_equal|1"
+   ],
+   [
+    0.004003510839969531,
+    "tests/test_model.py::TestModelExportImport::test_copy|test_model.py:637|assert_frame_equal|1"
+   ],
+   [
+    3.0319996560506076e-06,
+    "tests/test_model.py::TestModelContributions::test_get_response_tmax|line 588|assert|1"
+   ],
+   [
+    2.4557184848585795e-06,
+    "tests/test_model.py::TestModelSimulation::test_residuals|line 344|assert|1"
+   ],
+   [
+    1.1260181208096324e-06,
+    "tests/test_modelstats.py::TestStatistics::test_rmsn|line 37|assert|1"
+   ]
+  ],
+  "reordered_where": [
+   "tests/test_model.py::TestModelSimulation::test_residuals_with_normalize|line 352|assert|1"
+  ],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "dynesty",
+  "field": "Bayesian sampling",
+  "version": "2.1.5",
+  "released": "2024-12-17",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 190,
+  "old_failed": 29,
+  "no_longer_pass": 0,
+  "pass_both": 190,
+  "compared": 855,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    122,
+    122
+   ],
+   "in_long_loops": [
+    19600,
+    19600
+   ],
+   "shortened_asserts": [
+    2,
+    2
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "pygam",
+  "field": "statistics",
+  "version": "0.10.1",
+  "released": "2025-07-26",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.16.3"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 140,
+  "old_failed": 0,
+  "no_longer_pass": 0,
+  "pass_both": 140,
+  "compared": 194,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    2,
+    2
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    1,
+    1
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "scikit-bio",
+  "field": "bioinformatics",
+  "version": "0.7.0",
+  "released": "2025-07-16",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 2920,
+  "old_failed": 0,
+  "no_longer_pass": 138,
+  "pass_both": 2782,
+  "compared": 2025,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    8,
+    8
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "statsmodels",
+  "field": "statistics",
+  "version": "0.14.5",
+  "released": "2025-07-07",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ]
+  },
+  "old_passed": 17121,
+  "old_failed": 3,
+  "no_longer_pass": 6863,
+  "pass_both": 10258,
+  "compared": 150529,
+  "random": 14,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 8907,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    309,
+    129
+   ],
+   "in_long_loops": [
+    20057,
+    10629
+   ],
+   "shortened_asserts": [
+    1542,
+    643
+   ]
+  },
+  "moved_1e-6": 3,
+  "tests_1e-6": 3,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [
+   [
+    4.20883862976817e-06,
+    "genmod/tests/test_bayes_mixed_glm.py::test_logit_map_crossed_formula|test_bayes_mixed_glm.py:220|assert_allclose|1"
+   ],
+   [
+    1.680103751601227e-06,
+    "miscmodels/tests/test_ordinal_model.py::TestLogitModel::test_formula|test_ordinal_model.py:64|assert_allclose|1"
+   ],
+   [
+    1.2211370660291647e-06,
+    "tsa/statespace/tests/test_pickle.py::test_unobserved_components_pickle|test_pickle.py:83|assert_allclose|2"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [
+   "genmod/tests/test_constrained.py::TestGLMBinomialCountConstrained::test_wald|test_constrained.py:248|assert_allclose|1",
+   "genmod/tests/test_constrained.py::TestGLMBinomialCountConstrainedHC::test_wald|test_constrained.py:248|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobust2::test_tests|test_robustcov.py:92|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobustHacSmall::test_tests|test_robustcov.py:92|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobust2SmallNew::test_fvalue|test_robustcov.py:200|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobust2SmallNew::test_tests|test_robustcov.py:92|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobustHACSmallNew::test_fvalue|test_robustcov.py:200|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestOLSRobustHACSmallNew::test_tests|test_robustcov.py:92|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestWLSOLSRobustSmall::test_all|test_robustcov.py:910|assert_allclose|1",
+   "regression/tests/test_robustcov.py::TestWLSOLSRobustSmall::test_all|test_robustcov.py:910|assert_allclose|2",
+   "regression/tests/test_robustcov.py::TestWLSOLSRobustSmall::test_all|test_robustcov.py:910|assert_allclose|3",
+   "regression/tests/test_robustcov.py::TestWLSOLSRobustSmall::test_all|test_robustcov.py:910|assert_allclose|4",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|1",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|2",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|3",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|4",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|5",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|6",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|7",
+   "regression/tests/test_rolling.py::test_against_wls_inference[250-3-True-True-0-None-nonrobust]|test_rolling.py:155|assert_allclose|8"
+  ],
+  "gone_where": []
+ },
+ {
+  "package": "tslearn",
+  "field": "time series",
+  "version": "0.6.4",
+  "released": "2025-07-02",
+  "changed": {
+   "scipy": [
+    "1.16.1",
+    "1.16.3"
+   ]
+  },
+  "old_passed": 43,
+  "old_failed": 0,
+  "no_longer_pass": 0,
+  "pass_both": 43,
+  "compared": 240,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    4,
+    4
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "ruptures",
+  "field": "change points",
+  "version": "1.1.9",
+  "status": "old environment does not install"
+ },
+ {
+  "package": "hyperspy",
+  "field": "electron microscopy",
+  "version": "2.3.0",
+  "released": "2025-03-02",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 4095,
+  "old_failed": 3,
+  "no_longer_pass": 3254,
+  "pass_both": 841,
+  "compared": 1313,
+  "random": 28,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    118,
+    0
+   ],
+   "in_long_loops": [
+    12960,
+    0
+   ],
+   "shortened_asserts": [
+    348,
+    148
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "specutils",
+  "field": "spectroscopy",
+  "version": "2.1.0",
+  "released": "2025-07-30",
+  "changed": {
+   "numpy": [
+    "2.3.2",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "astropy": [
+    "7.1.0",
+    "8.0.3"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 553,
+  "old_failed": 1,
+  "no_longer_pass": 1,
+  "pass_both": 552,
+  "compared": 1003,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    77,
+    77
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "arviz",
+  "field": "Bayesian statistics",
+  "version": "0.22.0",
+  "released": "2025-07-09",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "xarray": [
+    "2025.8.0",
+    "2026.12.0"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ],
+   "statsmodels": [
+    "0.14.5",
+    "0.15.0"
+   ],
+   "matplotlib": [
+    "3.10.6",
+    "3.11.2"
+   ]
+  },
+  "old_passed": 3506,
+  "old_failed": 5,
+  "no_longer_pass": 1418,
+  "pass_both": 2088,
+  "compared": 1400,
+  "random": 67,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    6,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    2624,
+    333
+   ]
+  },
+  "moved_1e-6": 8,
+  "tests_1e-6": 8,
+  "moved_0.1%": 7,
+  "tests_0.1%": 7,
+  "moved_1%": 2,
+  "where": [
+   [
+    0.01459770770371215,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_discrete_save_animation[kde]|line 876|assert|1"
+   ],
+   [
+    0.01188292527314778,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_save_animation[kde]|line 847|assert|1"
+   ],
+   [
+    0.009765340329398046,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_discrete_save_animation[scatter]|line 876|assert|1"
+   ],
+   [
+    0.00680327868852459,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_save_animation[scatter]|line 847|assert|1"
+   ],
+   [
+    0.004371940435270738,
+    "arviz/tests/base_tests/test_stats_ecdf_utils.py::test_ecdf_confidence_band[False-simulated-10000-discrete-0.8]|line 166|assert|1"
+   ],
+   [
+    0.0034080914687774845,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_discrete_save_animation[cumulative]|line 876|assert|1"
+   ],
+   [
+    0.003298391470061022,
+    "arviz/tests/base_tests/test_stats_ecdf_utils.py::test_ecdf_confidence_band[False-simulated-10000-continuous-0.8]|line 166|assert|1"
+   ],
+   [
+    0.0005404107121412273,
+    "arviz/tests/base_tests/test_plots_matplotlib.py::test_plot_ppc_save_animation[cumulative]|line 847|assert|1"
+   ]
+  ],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ },
+ {
+  "package": "xclim",
+  "field": "climate indicators",
+  "version": "0.58.1",
+  "released": "2025-08-28",
+  "changed": {
+   "numpy": [
+    "2.2.6",
+    "2.5.5"
+   ],
+   "scipy": [
+    "1.16.1",
+    "1.18.1"
+   ],
+   "pandas": [
+    "2.3.2",
+    "3.1.2"
+   ],
+   "scikit-learn": [
+    "1.7.1",
+    "1.10.0"
+   ],
+   "xarray": [
+    "2025.8.0",
+    "2026.12.0"
+   ],
+   "numba": [
+    "0.61.2",
+    "0.68.1"
+   ]
+  },
+  "old_passed": 1620,
+  "old_failed": 1,
+  "no_longer_pass": 1620,
+  "pass_both": 0,
+  "compared": 0,
+  "random": 0,
+  "reordered": 0,
+  "tests_reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    136,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    640,
+    0
+   ]
+  },
+  "moved_1e-6": 0,
+  "tests_1e-6": 0,
+  "moved_0.1%": 0,
+  "tests_0.1%": 0,
+  "moved_1%": 0,
+  "where": [],
+  "reordered_where": [],
+  "near_zero_where": [],
+  "gone_where": []
+ }
+]

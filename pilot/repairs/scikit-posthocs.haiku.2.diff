@@ -1,0 +1,102 @@
+diff --git a/scikit_posthocs/_plotting.py b/scikit_posthocs/_plotting.py
+index 20be9ca..178a14f 100644
+--- a/scikit_posthocs/_plotting.py
++++ b/scikit_posthocs/_plotting.py
+@@ -51,6 +51,17 @@ def sign_array(p_values: Union[List, np.ndarray, DataFrame], alpha: float = 0.05
+     return sig_array
+ 
+ 
++def _fill_diagonal(df: DataFrame, val) -> DataFrame:
++    """Return a copy of ``df`` with its diagonal set to ``val``.
++
++    Done on a NumPy copy because ``np.fill_diagonal(df.values, ...)`` does not
++    reliably write back under pandas copy-on-write (pandas >= 3).
++    """
++    arr = df.to_numpy(copy=True)
++    np.fill_diagonal(arr, val)
++    return DataFrame(arr, index=df.index, columns=df.columns)
++
++
+ def sign_table(
+     p_values: Union[List, np.ndarray, DataFrame], lower: bool = True, upper: bool = True
+ ) -> Union[DataFrame, np.ndarray]:
+@@ -102,13 +113,16 @@ def sign_table(
+     pv[two] = "**"
+     pv[one] = "*"
+ 
+-    np.fill_diagonal(pv.values, "-")
++    # Operate on a NumPy copy: writing through ``.values`` is not reliable under
++    # pandas copy-on-write (pandas >= 3), where ``.values`` may be read-only.
++    arr = pv.to_numpy(copy=True)
++    np.fill_diagonal(arr, "-")
+     if not lower:
+-        pv.values[np.tril_indices(pv.shape[0], -1)] = ""
++        arr[np.tril_indices(arr.shape[0], -1)] = ""
+     elif not upper:
+-        pv.values[np.triu_indices(pv.shape[0], 1)] = ""
++        arr[np.triu_indices(arr.shape[0], 1)] = ""
+ 
+-    return pv
++    return DataFrame(arr, index=pv.index, columns=pv.columns)
+ 
+ 
+ def sign_plot(
+@@ -212,7 +226,7 @@ def sign_plot(
+         cmap = ["1", "#fbd7d4", "#005a32", "#238b45", "#a1d99b"]
+ 
+     if flat:
+-        np.fill_diagonal(df.values, -1)
++        df = _fill_diagonal(df, -1)
+         hax = heatmap(df, vmin=-1, vmax=1, cmap=ListedColormap(cmap), cbar=False, ax=ax, **kwargs)
+         if not labels:
+             hax.set_xlabel("")
+@@ -226,7 +240,7 @@ def sign_plot(
+         df[(xc < 0.05) & (xc >= 0.01)] = 3
+         df[(xc >= 0.05)] = 0
+ 
+-        np.fill_diagonal(df.values, -1)
++        df = _fill_diagonal(df, -1)
+ 
+         if len(cmap) != 5:
+             raise ValueError("Cmap list must contain 5 items")
+diff --git a/scikit_posthocs/_posthocs.py b/scikit_posthocs/_posthocs.py
+index 23dce20..245ca1d 100644
+--- a/scikit_posthocs/_posthocs.py
++++ b/scikit_posthocs/_posthocs.py
+@@ -3,7 +3,7 @@ from typing import Optional, Union, Literal
+ import numpy as np
+ from numpy.typing import ArrayLike
+ import scipy.stats as ss
+-from statsmodels.sandbox.stats.multicomp import multipletests
++from statsmodels.stats.multitest import multipletests
+ from pandas import DataFrame, Series, MultiIndex
+ 
+ 
+diff --git a/tests/test_posthocs.py b/tests/test_posthocs.py
+index ef0965c..29ac8c1 100644
+--- a/tests/test_posthocs.py
++++ b/tests/test_posthocs.py
+@@ -383,8 +383,21 @@ class TestPosthocs(unittest.TestCase):
+         )
+ 
+     # Statistical tests
+-    df = sb.load_dataset("exercise")
+-    df[df.columns[df.dtypes == "category"]] = df[df.columns[df.dtypes == "category"]].astype(object)
++    @property
++    def df(self):
++        # The "exercise" dataset is fetched from the network by seaborn. Load it lazily so that
++        # module import does not require network access; tests needing it skip if unavailable.
++        if not hasattr(TestPosthocs, "_exercise_df"):
++            try:
++                data = sb.load_dataset("exercise")
++            except Exception as exc:  # network errors, missing cache, etc.
++                self.skipTest(f"seaborn 'exercise' dataset unavailable: {exc}")
++            data[data.columns[data.dtypes == "category"]] = data[
++                data.columns[data.dtypes == "category"]
++            ].astype(object)
++            TestPosthocs._exercise_df = data
++        return TestPosthocs._exercise_df
++
+     df_bn = np.array([[4, 3, 4, 4, 5, 6, 3], [1, 2, 3, 5, 6, 7, 7], [1, 2, 6, 4, 1, 5, 1]])
+ 
+     # DataFrame conversion tests

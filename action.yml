@@ -1,0 +1,74 @@
+name: Did the numbers move?
+description: On a pull request, runs your tests before and after the change and shows which numbers moved, even when every test passes.
+author: Will Mitchell
+inputs:
+  install:
+    description: How to install your package and what its tests need, from the root of the repository. `pip` here belongs to the right setup.
+    default: pip install ".[test]"
+  tests:
+    description: What to pass to pytest, written as you would in a shell.
+    default: ""
+  python-version:
+    description: Python version for both setups.
+    default: "3.12"
+  fail-above:
+    description: Fail the check when a number moves by more than this many percent. Empty means never fail, only report.
+    default: ""
+outputs:
+  moved:
+    description: How many comparisons moved by more than 0.1%.
+    value: ${{ steps.compare.outputs.moved }}
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+    - name: Get the code from before the change
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      run: |
+        if ! git rev-parse --quiet --verify "$BASE^{commit}" >/dev/null 2>&1; then
+          [ -n "$BASE" ] && [ -n "${BASE//0/}" ] || { echo "::error::There is no earlier commit to compare with. Run this on pull requests, or on a push to a branch that already exists."; exit 1; }
+          # Only as shallow as the checkout already is, so that a full one keeps its history and tags.
+          git fetch --quiet $([ "$(git rev-parse --is-shallow-repository)" = true ] && echo "--depth 1") origin "$BASE"
+        fi
+        git worktree add --quiet --detach "$RUNNER_TEMP/moved-before" "$BASE"
+    - name: Run the tests on both sides
+      shell: bash
+      env:
+        INSTALL: ${{ inputs.install }}
+        TESTS: ${{ inputs.tests }}
+        PYTHON: ${{ inputs.python-version }}
+        PLUGIN: ${{ github.action_path }}
+      run: |
+        record() {  # name, folder. Twice, so that random numbers can be told apart
+          uv venv --quiet --seed --python "$PYTHON" "$RUNNER_TEMP/env-$1"
+          ( cd "$2"
+            source "$RUNNER_TEMP/env-$1/bin/activate"
+            bash -euo pipefail -c "$INSTALL"
+            pip install --quiet "$PLUGIN"
+            for n in 1 2; do
+              code=0
+              bash -c "python -m pytest -o enable_assertion_pass_hook=true --moved-out '$RUNNER_TEMP/$1-$n.npz' $TESTS" || code=$?
+              case $code in  # 1: some tests fail, 2: some files can't be imported
+                0) ;;
+                1|2) echo "::warning::Some tests fail on the '$1' side. They are left out of the comparison." ;;
+                *) echo "::error::pytest did not run on the '$1' side (exit code $code)."; exit 1 ;;
+              esac
+            done )
+        }
+        record before "$RUNNER_TEMP/moved-before"
+        record after "$GITHUB_WORKSPACE"
+    - name: Compare
+      id: compare
+      shell: bash
+      env:
+        LIMIT: ${{ inputs.fail-above }}
+      run: |
+        cd "$RUNNER_TEMP"
+        files="before-1.npz after-1.npz --again before-2.npz --again-after after-2.npz"
+        env-after/bin/moved $files --json > moved.json
+        echo "moved=$(env-after/bin/python -c 'import json; print(json.load(open("moved.json"))["level"]["0.001"])')" >> "$GITHUB_OUTPUT"
+        env-after/bin/moved $files > moved.txt 2>&1 || true  # "nothing to compare" is a report too
+        { echo "### Did the numbers move?"; echo '```'; cat moved.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+        [ -z "$LIMIT" ] || env-after/bin/moved $files --fail-above "$LIMIT" > /dev/null
