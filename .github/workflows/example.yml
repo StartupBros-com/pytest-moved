@@ -1,0 +1,16 @@
+# The check from action.yml, on the small package in example/.
+name: did the numbers move?
+on:
+  pull_request:
+    paths: ["example/**", "action.yml", "moved.py", "pytest_moved.py", ".github/workflows/example.yml"]
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./
+        with:
+          install: pip install --quiet numpy pytest
+          tests: example

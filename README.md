@@ -58,7 +58,7 @@ jobs:
           install: pip install ".[test]"
 ```
 
-It runs your tests on the code from before and after the change and writes what moved on the run's page. It only reports. To make the check fail as well, set `fail-above: 1` (percent). Then it also fails when there was nothing to compare, so a broken test run can't pass for a quiet one.
+It runs your tests on the code from before and after the change and writes what moved on the run's page. [Here's one](https://github.com/StartupBros-com/pytest-moved/pull/1): a change that looks like a tidy-up, passes every test and makes an error bar 11% too small. It only reports. To make the check fail as well, set `fail-above: 1` (percent). Then it also fails when there was nothing to compare, so a broken test run can't pass for a quiet one.
 
 ### When a result is random
 
