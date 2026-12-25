@@ -15,9 +15,11 @@ The file holds four arrays: `keys` (JSON as bytes: test, the text of the line th
 `values` (all sides end to end) and `about` (JSON as bytes: how each test ended, where each line was, and what was not kept).
 Lines go by their text and not their number, so a line added above a test doesn't change what is compared with what.
 """
+import ast
 import contextlib
 import copyreg
 import functools
+import hashlib
 import importlib
 import inspect
 import json
@@ -35,7 +37,7 @@ import pytest
 
 LONGEST = 4096  # numbers kept from one array; a longer one is sampled evenly
 LOOP = 200  # comparisons kept from one line of one test
-_state = {"node": None, "files": (), "count": {}, "data": {}, "outcome": {}, "lines": {}, "busy": False, "seed": 0, "not_kept": {"sampled": 0, "in_long_loops": 0, "shortened_asserts": 0}}
+_state = {"node": None, "files": (), "count": {}, "data": {}, "outcome": {}, "lines": {}, "busy": False, "seed": 0, "kept": 0, "not_kept": {"sampled": 0, "in_long_loops": 0, "shortened_asserts": 0}}
 _QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
 _WRAPPED = re.compile(r"\b(approx|isclose|allclose)\s*\(")  # these keep their own numbers
 _NUMBER = re.compile(r"(?<![\w.])[-+]?(?:(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?|inf|nan)(?![\w.])")
@@ -127,11 +129,40 @@ def _caller(depth=2):
     return (near, _line(near, line)) if near else (None, None)
 
 
+@functools.lru_cache(maxsize=None)
+def _statements(name):
+    """{line: (first, last)} for a file: the lines of the innermost statement each one belongs to."""
+    where = {}
+
+    def walk(node):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, ast.stmt):
+                inside = getattr(child, "body", None)  # of a `with` or an `if`, only its own first lines
+                last = max(child.lineno, inside[0].lineno - 1) if inside else child.end_lineno
+                for n in range(child.lineno, child.end_lineno + 1):
+                    where[n] = (child.lineno, last) if n <= last else (n, n)
+            walk(child)
+    try:
+        walk(ast.parse("".join(linecache.getlines(name))))
+    except (SyntaxError, ValueError, RecursionError):
+        pass
+    return where
+
+
+@functools.lru_cache(maxsize=None)
+def _source(name, number):
+    """The statement on a line of a file, however many lines it takes up."""
+    first, last = _statements(name).get(number, (number, number))
+    return "".join(linecache.getline(name, n) for n in range(first, last + 1))
+
+
 def _line(name, number, text=None):
-    """The text of a line of code, and a note of where it stands."""
+    """The text of a statement, and a note of where it stands."""
     short = name.rsplit("/", 1)[-1]
-    text = " ".join((text or linecache.getline(name, number)).split()) or f"line {number}"
-    text = f"{short}: {text[:300]}"
+    text = " ".join((text or _source(name, number)).split()) or f"line {number}"
+    if len(text) > 300:
+        text = f"{text[:280]} ... {hashlib.sha256(text.encode()).hexdigest()[:10]}"
+    text = f"{short}: {text}"
     _state["lines"].setdefault(f"{_state['node']}|{text}", number)
     return text
 
@@ -269,6 +300,9 @@ def _seeded_class(real, lists):
             if cls is Seeded:
                 return real(*args and (_shifted(args[0], lists), *args[1:]), **{k: _shifted(v, lists) if k in ("seed", "entropy", "x") else v for k, v in kwargs.items()})
             return super().__new__(cls, *args, **kwargs)
+
+        def __init__(self, *args, **kwargs):  # only a class built on this one gets here
+            super().__init__(*args and (_shifted(args[0], lists), *args[1:]), **{k: _shifted(v, lists) if k in ("seed", "entropy", "x") else v for k, v in kwargs.items()})
     copyreg.pickle(real, _reduce)
     Seeded.__name__, Seeded.__qualname__, Seeded.__module__, Seeded.__doc__ = real.__name__, real.__qualname__, real.__module__, real.__doc__
     return Seeded
@@ -321,6 +355,9 @@ def pytest_configure(config):
     if _state["seed"] != config.getoption("--moved-seed"):  # the plugin was named too late, in a conftest.py
         _shift_seeds(config.getoption("--moved-seed"))
     _seed(config)
+    if not hasattr(config, "workerinput") and os.path.isdir(os.path.dirname(os.path.abspath(config.getoption("--moved-out")))):
+        for path in _parts(config.getoption("--moved-out")):  # left behind by a run that was cut off
+            os.remove(path)
     import numpy.testing as nt
     for name in ("assert_allclose", "assert_almost_equal", "assert_array_almost_equal", "assert_approx_equal",
                  "assert_equal", "assert_array_equal", "assert_array_less", "assert_array_almost_equal_nulp"):
@@ -390,11 +427,16 @@ def _text(x):
     return np.frombuffer(json.dumps(x).encode(), dtype=np.uint8)
 
 
+def _parts(out):
+    """The files that the processes of pytest-xdist write beside this one."""
+    folder, name = os.path.split(os.path.abspath(out))
+    return sorted(os.path.join(folder, f) for f in os.listdir(folder) if re.fullmatch(re.escape(name) + r"\.gw\d+", f))
+
+
 def _collect_from_workers(out):
     """With pytest-xdist each process writes a file of its own. Put them together."""
-    folder, name = os.path.split(os.path.abspath(out))
-    for part in sorted(f for f in os.listdir(folder) if re.fullmatch(re.escape(name) + r"\.gw\d+", f)):
-        path, at = os.path.join(folder, part), 0
+    for path in _parts(out):
+        at = 0
         with np.load(path) as z:
             keys, about = json.loads(z["keys"].tobytes()), json.loads(z["about"].tobytes())
             lengths, values = z["lengths"], z["values"]
@@ -417,7 +459,7 @@ def pytest_sessionfinish(session):
     worker = getattr(config, "workerinput", None)
     if worker:
         out = f"{out}.{worker['workerid']}"
-    elif getattr(config.option, "numprocesses", None):
+    elif config.pluginmanager.hasplugin("dsession"):  # pytest-xdist is on
         _collect_from_workers(out)
     data = _state["data"]
     _state["kept"] = len({k[:-1] for k in data})
