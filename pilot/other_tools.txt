@@ -1,0 +1,16 @@
+lifelines set A, old libraries, writing: 6 passed, 394 deselected in 2.52s | files stored: 0
+lifelines set A, new libraries, comparing: 6 passed, 394 deselected in 2.53s
+lifelines set B, old libraries, writing: 6 passed, 394 deselected in 4.12s | files stored: 0
+lifelines set B, new libraries, comparing: 6 passed, 394 deselected in 3.70s
+pastas set A, old libraries, writing: 2 passed, 48 deselected in 0.80s | files stored: 0
+pastas set A, new libraries, comparing: 2 passed, 48 deselected in 0.84s
+pastas set B, old libraries, writing: 2 passed, 48 deselected in 0.92s | files stored: 0
+pastas set B, new libraries, comparing: 2 passed, 48 deselected in 0.73s
+== scikit-posthocs, branch before the fix against branch after it, tests as they stood before the fix
+== the tests as they are
+============================= 96 passed in 10.61s ==============================
+pytest-drift compared nothing: no test returns a value
+== control: a test written to return the p-values, on both branches
+    Max absolute difference among violations: 0.20226771
+0 stable, 1 drifted (1 total drift comparisons)
+============================== 1 passed in 5.34s ===============================

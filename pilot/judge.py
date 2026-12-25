@@ -65,7 +65,7 @@ def main():
     with ThreadPoolExecutor(a.jobs) as ex:
         out = list(ex.map(lambda r: one(r, a.work, a.repairs, a.its_tests), rows))
     for r in out:
-        print(f"{r['package']:16} {r['model']:7} {r['rep'] + 1}  green {r['green_tests']:5} compared {r['comparisons']:5}  >1e-6 {r['level']['1e-06']:3}  >0.1% {r['level']['0.001']:3}  other order {r['reordered']}  near zero {r['near_zero']}  original tests that no longer pass {len(r['still_failing'])}")
+        print(f"{r['package']:16} {r['model']:7} {r['rep'] + 1}  green {r['green_tests']:5} compared {r['comparisons']:5}  >1e-6 {r['level']['1e-06']:3}  >0.1% {r['level']['0.001']:3}  other order {r['reordered']}  near zero {r['near_zero']}  {'tests' if a.its_tests else 'original tests'} that no longer pass {len(r['still_failing'])}")
     (a.work / ("judged-its-tests.json" if a.its_tests else "judged.json")).write_text(json.dumps(out, indent=1))
 
 
