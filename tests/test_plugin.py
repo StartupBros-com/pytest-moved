@@ -202,7 +202,9 @@ def test_a_run_split_over_processes_gives_the_same_recording(pytester):
     pytest.importorskip("xdist")
     pytester.makepyfile(test_it="import numpy as np, pytest\n@pytest.mark.parametrize('i', range(12))\ndef test_a(i):\n    x = np.random.rand(3)\n    np.testing.assert_allclose(x + i, x + i)\n    assert i + 0.5 < 90\n")
     pytester.runpytest_subprocess(*RUN, "--moved-out", "a.npz").assert_outcomes(passed=12)
-    pytester.runpytest_subprocess(*RUN, "-n", "3", "--moved-out", "b.npz").assert_outcomes(passed=12)
+    for split in (("--dist", "load", "--tx", "2*popen"), ("-n", "3")):
+        (pytester.path / "b.npz.gw7").write_bytes(b"left behind by a run that was cut off")
+        pytester.runpytest_subprocess(*RUN, *split, "--moved-out", "b.npz").assert_outcomes(passed=12)
     out = subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", "--json"], capture_output=True, text=True, cwd=pytester.path, check=True).stdout
     r = json.loads(out)
     assert (r["green_tests"], r["comparisons"], r["gone"], r["level"]["0"]) == (12, 24, 0, 0)
@@ -239,6 +241,79 @@ def test_a_tiny_error_below_a_limit_is_counted_as_near_zero(pytester):
     t = "def test_a():\n    error = {}\n    assert error < 1e-3\n"
     r = twice(pytester, t.format(1e-9), t.format(3e-9))
     assert r["near_zero"] == 1 and r["level"]["0"] == 0
+
+
+LONG = "    np.testing.assert_allclose(\n        {0},\n        {0},\n    )\n"
+
+
+def test_statements_over_several_lines_are_told_apart(pytester):
+    t = "import numpy as np\ndef test_a():\n    a, b, c = 1.0, {}, 700.0\n"
+    r = twice(pytester, t.format(2.0) + LONG.format("b"), t.format(2.0) + LONG.format("c") + LONG.format("b"))
+    assert (r["comparisons"], r["gone"], r["level"]["0"]) == (1, 0, 0)  # one more above it
+    r = twice(pytester, t.format(2.0) + LONG.format("a") + LONG.format("b"), t.format(2.0) + LONG.format("b"))
+    assert (r["comparisons"], r["gone"], r["level"]["0"]) == (1, 1, 0)  # one less above it
+    r = twice(pytester, t.format(2.0) + LONG.format("a") + LONG.format("b"), t.format(3.0) + LONG.format("b"))
+    assert (r["comparisons"], r["level"]["0.01"]) == (1, 1)  # and a real move is still seen
+
+
+def test_a_call_in_a_with_block_is_filed_under_its_own_text(pytester):
+    t = "import numpy as np\ndef test_a():\n    with np.errstate(\n        all='ignore',\n    ):\n{}        assert np.allclose(\n            {}, 1.0, atol=5)\n"
+    assert twice(pytester, t.format("", 1.0), t.format("        x = 1\n", 1.0))["level"]["0"] == 0
+    r = twice(pytester, t.format("", "np.add(1.0, 0.0)"), t.format("        x = 1\n", "np.add(1.0, 0.5)"))
+    assert r["edited"] == 1 and r["level"]["0.01"] == 1
+
+
+def test_a_limit_that_was_typed_over_is_paired_with_the_old_one(pytester):
+    t = "def test_a():\n    r = {}\n    assert r > {}\n"
+    r = twice(pytester, t.format("600.0", "1"), t.format("900.0", "500"))
+    assert (r["comparisons"], r["gone"], r["edited"], r["level"]["0.01"]) == (1, 0, 1, 1)
+
+
+def test_a_loop_that_runs_once_more_is_listed_not_moved(pytester):
+    t = "def test_a():\n    for x in {}:\n        assert x > 0.5\n    y = {}\n    assert y > 1\n"
+    r = twice(pytester, t.format([1.0, 2.0], 3.0), t.format([9.0, 1.0, 2.0], 4.0))
+    assert (r["recount"], r["gone"], r["level"]["0"]) == (1, 0, 1)  # y did move, and is still seen
+
+
+@pytest.mark.parametrize(("before", "after", "fails"), [
+    ([1.0, 2.0, 3.0], [1.0], True), ([1.0], [1.0, 999.0], True), ([1.0, 2.0, 3.0], [500.0, 600.0], True), ([1.0, 2.0], [1.0, 2.0, 2.0], False), ([1.0, 2.0], [1.0, 2.0, 2.0000001], False)])
+@pytest.mark.parametrize("other", ["", "    y = 7.0\n    assert y == 7.0\n"])
+def test_a_line_that_ran_more_or_fewer_times_is_always_listed(pytester, before, after, fails, other):
+    t = "def test_a():\n    for x in {}:\n        assert x > 0.5\n" + other
+    r = twice(pytester, t.format(before), t.format(after))
+    assert (r["recount"], r["gone"], r["level"]["0"]) == (1, 0, 0)
+    out = subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", "--fail-above", "1"], capture_output=True, text=True)
+    assert "ran a different number of times, so their numbers can't be matched: 1" in out.stdout and "assert x > 0.5" in out.stdout
+    assert (out.returncode != 0) == fails and ("holds numbers the other side doesn't have" in out.stderr) == fails
+
+
+def test_one_of_two_identical_lines_that_is_removed_is_listed(pytester):
+    t = "def test_a():\n    r = 1.0\n    assert r > 0\n    r = 2.0\n{}"
+    assert twice(pytester, t.format("    assert r > 0\n"), t.format(""))["recount"] == 1
+
+
+def test_a_line_replaced_by_another_one_is_gone_not_moved(pytester):
+    t = "def test_a():\n    n_rows, p = 12, 0.01\n    assert {}\n"
+    r = twice(pytester, t.format("n_rows > 0"), t.format("p < 0.05"))
+    assert (r["comparisons"], r["gone"], r["edited"], r["level"]["0"]) == (0, 1, 0, 0)
+
+
+def test_numbers_that_are_always_infinite_do_not_make_an_answer_random(pytester):
+    t = "import numpy as np\ndef test_a():\n    y = [np.inf, np.nan, {}]\n    np.testing.assert_allclose(y, y)\n"
+    first, r = drawn(pytester, t.format("50.0"), t.format("48.0"))
+    assert first["level"]["0.001"] == r["level"]["0.001"] == 1 and r["drawn"] == []
+
+
+def test_infinity_that_turns_into_another_kind_is_a_move(pytester):
+    t = "import numpy as np\ndef test_a():\n    x = [{}, 2.0]\n    np.testing.assert_allclose(x, x)\n    assert np.random.default_rng(1).random() < 2\n"
+    _, r = drawn(pytester, t.format("np.inf"), t.format("-np.inf"))
+    assert [v for _, v, _ in r["drawn"]].count("moved") == 1 and r["level"]["0.01"] == 1
+
+
+def test_a_missing_number_that_changes_place_is_a_move(pytester):
+    t = "import numpy as np\ndef test_a():\n    y = np.random.default_rng(1).normal(1, 0.1, 9); y[{}] = np.nan\n    np.testing.assert_allclose(y, y)\n"
+    _, r = drawn(pytester, t.format(3), t.format(5))
+    assert [v for _, v, _ in r["drawn"]] == ["moved"]
 
 
 def test_a_name_that_only_looks_like_a_helper_is_read(pytester):
@@ -321,8 +396,18 @@ def drawn(pytester, before, after, draws=8):
         return json.loads(subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", *args, "--json"], capture_output=True, text=True, cwd=pytester.path, check=True).stdout)
     record(before, "a.npz"), record(after, "b.npz")
     first = moved("--rerun", "tests.txt")
-    a, b = ([record(s, f"{n}{i}.npz", "@tests.txt", "--moved-seed", str(i)) for i in range(1, draws + 1)] for n, s in (("a", before), ("b", after)))
+    a, b = ([record(s, f"{n}{i}.npz", "--moved-only", "tests.txt", "--moved-seed", str(i)) for i in range(1, draws + 1)] for n, s in (("a", before), ("b", after)))
     return first, moved("--seeds-before", *a, "--seeds-after", *b)
+
+
+def test_a_test_with_a_random_name_does_not_stop_the_others(pytester):
+    t = "import numpy as np, pytest\nr = np.random.default_rng(1)\n@pytest.mark.parametrize('x', [r.integers(10**9)])\ndef test_a(x):\n    assert np.random.default_rng(2).random() < 2\ndef test_b():\n    x = np.random.default_rng(1).normal({}, 0.1)\n    assert x < 99\ndef test_c():\n    assert 1.5 > 1\n"
+    first, r = drawn(pytester, t.format("1.0"), t.format("3.0"))
+    (pytester.path / "tests.txt").write_text("\n".join([first["rerun"][0], "test_it.py::test_a[12345]"]))
+    out = pytester.runpytest_subprocess(*RUN, "--moved-only", "tests.txt", "--moved-seed", "1", "--moved-out", "x.npz")
+    out.assert_outcomes(passed=1, deselected=2)
+    out.stdout.fnmatch_lines("moved: 1 of the tests in tests.txt are not here*")
+    assert [v for _, v, _ in r["drawn"]] == ["moved"]
 
 
 DRAW = {
@@ -361,6 +446,9 @@ HIDDEN = {  # a real change beside a random number, which a check of the whole c
     "a fixed answer beside a random one": ("0.1", "0.3", "np.testing.assert_allclose([{}, np.random.default_rng(1).normal(9, 3)], [0, 9], atol=99)"),
     "one of a hundred": ("51.0", "56.0", "y = np.arange(100.0); y[51] = {}; y[7] += np.random.default_rng(1).normal(0, 0.1); np.testing.assert_allclose(y, y)"),
     "half the draws gone": ("1000", "500", "y = np.random.default_rng(1).normal(1, 0.1, {}); np.testing.assert_allclose(y, y)"),
+    "a few of the draws now missing": ("9.0", "1.15", "y = np.random.default_rng(1).normal(1, 0.1, 200); y[y > {}] = np.nan; np.testing.assert_allclose(y, y)"),
+    "a small move beside a very noisy number": ("1.0", "1.03", "g = np.random.default_rng(1); y = [g.normal({}, 0.003), g.normal(0, 50)]; np.testing.assert_allclose(y, y)"),
+    "a little more of a long array": ("100_000", "100_050", "y = np.random.default_rng(1).normal(1, 0.1, {}); np.testing.assert_allclose(y, y)"),
     "all draws missing": ("1.0", "np.nan", "y = {} * np.random.default_rng(1).normal(1, 0.1, 50); np.testing.assert_allclose(y, y)"),
 }
 
@@ -414,7 +502,12 @@ def test_a_shifted_seed_changes_nothing_else(pytester):
                 super().__init__(seed)
                 self.extra = extra
 
+        class Yours(random.Random):
+            pass
+
         def test_a_class_of_your_own():
+            assert Yours(42).random() == random.Random(42).random()  # both shifted, or neither
+            assert Mine(42, 1).rand() == RandomState(42).rand()
             assert Mine(1, 2).extra == 2 and 0 <= Mine(1, 2).rand() < 1
     """)
     pytester.runpytest_subprocess(*RUN, "--moved-out", "a.npz").assert_outcomes(passed=3)
