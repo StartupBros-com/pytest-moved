@@ -200,6 +200,19 @@ def _edited(da, db, green):
     return {new: old for a, b in only.values() if len(a) == len(b) for old, new in zip(a, b) if alike(old, new)}
 
 
+def _farthest(ones, others, kind):
+    """How far the loneliest record on either side is from the nearest one on the other side."""
+    def content(r):
+        return tuple((s, r[s].shape, r[s].tobytes()) for s in sorted(r))
+    far = 0.0
+    for here, there in ((ones, others), (others, ones)):
+        known = {content(r) for r in there}
+        for r in here if there else ():
+            if content(r) not in known:
+                far = max(far, min(shift(r, o, kind) or 0.0 for o in there))
+    return far
+
+
 def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_after=()):
     oa, da, cut_a, lines = load(before)
     ob, db, cut_b, lines_b = load(after)
@@ -217,16 +230,21 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
             random |= {k for k in one if k not in dc or not same(one[k], dc[k])}
     random = {k for k in random if k[0] in green}
     reordered = _reordered(da, db)
-    rows, order, near_zero, unreadable, recount, n = [], [], [], [], {}, 0
+    rows, order, near_zero, unreadable, n = [], [], [], [], 0
     times = [collections.Counter(k[:3] for k in one if k[0] in green) for one in (da, db)]
     uneven = {line for line in times[0].keys() & times[1].keys() if times[0][line] != times[1][line]}
+    held = {line: ([], []) for line in uneven}  # what each side has on those lines, without the random answers
+    for which, one in enumerate((da, db)):
+        for k in one:
+            if k[:3] in uneven and k not in random:
+                held[k[:3]][which].append(one[k])
+    recount = sorted(((_farthest(*sides, line[2]), line) for line, sides in held.items()), key=lambda x: (-x[0], x[1]))
     gone = [k for k in da if k[0] in green and k not in random and k not in db and k[:3] not in uneven]
     for k, a in da.items():
         if k[0] not in green or k in random or k not in db:
             continue
         b = db[k]
         if k[:3] in uneven and not same(a, b):
-            recount.setdefault(k[:3], k)
             continue
         if k[2] == "assert" and a["left"].shape != b["left"].shape:
             unreadable.append(k)
@@ -251,7 +269,7 @@ def compare(before, after, again=None, again_after=None, seeds_before=(), seeds_
                 drawn[k] = verdict
         rows = [r for r in rows if drawn.get(r[1], ("moved",))[0] not in ("inside", "small")]
     return {"rerun": rerun, "drawn": drawn, "edited": set(edited.values()), "lines": {**lines_b, **lines},
-            "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone, "recount": list(recount.values()),
+            "green_tests": len(green), "comparisons": n, "random_left_out": len(random), "not_kept": {k: [cut_a[k], cut_b[k]] for k in cut_a}, "unreadable": unreadable, "near_zero": near_zero, "gone": gone, "recount": [line for _, line in recount], "unmatched": max((far for far, _ in recount), default=0.0),
             "reordered": order, "newly_failing": sorted(t for t, r in oa.items() if r == "passed" and ob.get(t) != "passed"), "moved": rows}
 
 
@@ -268,7 +286,7 @@ def main():
     ap.add_argument("--rerun", metavar="FILE", help="write the tests that need runs with other random seeds to this file")
     ap.add_argument("--seeds-before", nargs="+", default=[], metavar="NPZ", help="recordings of those tests made with --moved-seed 1, 2, 3...")
     ap.add_argument("--seeds-after", nargs="+", default=[], metavar="NPZ", help="the same for the other setup")
-    ap.add_argument("--fail-above", type=float, metavar="PERCENT", help="exit with an error when a number moved by more than this, or when nothing could be compared")
+    ap.add_argument("--fail-above", type=float, metavar="PERCENT", help="exit with an error when a number moved by more than this, when a line that ran a different number of times holds one that isn't on the other side, or when nothing could be compared")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--top", type=int, default=8, help="how many to print of each kind")
     a = ap.parse_args()
@@ -291,6 +309,8 @@ def main():
         worst = max([s for s, *_ in r["moved"]] + [s for s, _ in judged["moved"]], default=0.0)
         if worst * 100 > a.fail_above:
             sys.exit(f"A number moved by more than {a.fail_above}%.")
+        if r["unmatched"] * 100 > a.fail_above:
+            sys.exit("A line ran a different number of times and holds numbers the other side doesn't have, so nothing can be said about them.")
         if not r["comparisons"]:
             sys.exit("Nothing could be compared, so this says nothing about the numbers.")
 
@@ -303,7 +323,7 @@ def report(r, level, judged, a):
         note = f"\n{'':14}(this line was edited, so it may compare something else now)" if k[:3] in r["edited"] else ""
         return (f"{test}\n{'':14}{file}:{line}  {code}" if line else f"{test} ({text})") + note
 
-    if not (r["comparisons"] or r["newly_failing"] or r["gone"]):
+    if not (r["comparisons"] or r["newly_failing"] or r["gone"] or r["recount"]):
         sys.exit("Nothing to compare: no test passed in both recordings with a number in it. Was the plugin on, and are these two runs of the same tests?")
     print(f"{_count(r['green_tests'], 'test')} passed before and after. {_count(r['comparisons'], 'comparison')}, {r['random_left_out']} random ones left out.")
     print(f"Moved by more than 0.1%: {level[1e-3]}.  By less: {level[0] - level[1e-3]}.")
