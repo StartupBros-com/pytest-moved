@@ -24,13 +24,13 @@ Same numbers, another order: 1. Harmless in a loop, but a list matched by positi
 1 test holds a number that moved or that is random. Which is it? See "When a result is random" in the README.
 ```
 
-You don't have to take my word for it. GitHub reruns this case on its own machine: open the latest run of [real case](https://github.com/StartupBros-com/pytest-moved/actions/workflows/lifelines.yml). Or run it yourself in about a minute, with `uv` and `git`:
+You don't have to take my word for it. GitHub reruns this case on its own machine: open the latest run of [real case](https://github.com/StartupBros-com/pytest-moved/actions/workflows/lifelines.yml). Or run it yourself in about 3 minutes, with `uv` and `git`:
 
 ```
 git clone https://github.com/StartupBros-com/pytest-moved && ./pytest-moved/demo/run.sh
 ```
 
-**Reported so far:** [the lifelines penalty](https://github.com/CamDavidsonPilon/lifelines/pull/1684#issuecomment-8058734226), and [an error bar in pastas that can come out 10,000 times too small](https://github.com/pastas/pastas/issues/1420).
+**Reported so far:** [the lifelines penalty](https://github.com/CamDavidsonPilon/lifelines/pull/1684#issuecomment-8058734226), [an error bar in pastas that can come out 10,000 times too small](https://github.com/pastas/pastas/issues/1420), and [wrong median survival times in lifelines](https://github.com/CamDavidsonPilon/lifelines/issues/1766).
 
 ## Use it
 
@@ -98,7 +98,16 @@ Tolerances play no part, so loosening one can't hide a change. (If someone chang
 
 ## How it was tested
 
-The [first trial](pilot/) covers 24 research packages, 38,920 tests and 236,971 comparisons. It was made with an earlier version of this tool, which measured each move against the largest number in the comparison. The scripts, the results and what didn't work are all there. A run over 100 packages with this version is under way.
+The [first trial](pilot/) covers 24 research packages, 38,920 tests and 236,971 comparisons. It was made with an earlier version of this tool, which measured each move against the largest number in the comparison. The scripts, the results and what didn't work are all there.
+
+This version then ran on 100 research packages. Each stayed at its last release before September 2025, and only the libraries under it moved on to December 2026:
+
+- 202,761 tests pass before and after, and hold 901,475 comparisons.
+- 68 of those tests hold a number that moved by more than 0.1%, in 17 packages.
+- In 4 of them the answer is wrong (3 causes, the ones reported above). In 40 a real answer moved. 22 aren't results: file sizes, thread counts, rounding. 2 aren't settled.
+- 34,248 random numbers changed and stayed inside their usual spread, so they raised no alarm. 746 couldn't be judged.
+
+Those labels are one pass, by AI agents and me.
 
 AI agents wrote most of this code, under my direction. The tests, the trial and the case above are there so you can check it without trusting them or me.
 
