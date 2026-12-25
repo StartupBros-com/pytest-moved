@@ -6,7 +6,20 @@ Each agent got a package at its trial version, the newest libraries, no network,
 
 It wasn't told that numbers were being recorded. Afterwards the original tests ran on its code, and their numbers were compared with the ones from before the update.
 
-`repairs.json` has the counts, the `.diff` files have the code. "sonnet" and "haiku" are Anthropic's Claude Sonnet 5.6 and Haiku 5.5. Changed data files, a PDF and a saved model are left out of the diffs.
+`repairs.json` has those counts, the `.diff` files have the code. "sonnet" and "haiku" are Anthropic's Claude Sonnet 5.6 and Haiku 5.5. Changed data files, a PDF and a saved model are left out of the diffs.
+
+## With the agents' own tests
+
+8 of the 10 edited a test file, and running only the original tests hides what that does. So all 10 ran a second time with the agents' tests left in: the old code with the old tests, against the repaired code with its tests (`python judge.py WORKDIR repairs --its-tests`). That's what a project would see. The counts are in `its-tests.json`.
+
+In 3 repairs an answer changed, the agent edited the test to agree with it, and the test passed. `moved` pointed at all 3:
+
+| Repair | What moved | What the agent did |
+|---|---|---|
+| pingouin.sonnet.1, pingouin.haiku.2 | Wilcoxon p-value, 0.28808594 to 0.28576522 | set the method inside `wilcoxon()`, "so that results do not change" and "so that results are stable", and gave the test's SciPy call the same method. The unrepaired code gives 0.28808594 with the old and the new libraries, so the repair moved it, not the update. The rule it set is the one SciPy had before 1.15, and it matches other expected values in the test suite |
+| pvlib.sonnet.1 | `Adjust` in `test_fit_cec_sam`, 2.227 to 1.507 | the update moved it and the test failed, so it wrote 1.507 in as the expected value, with a comment |
+
+Numbers also moved in pastas.sonnet.1 and lifelines.sonnet.1, because of the update itself. In the other 5 nothing moved by more than 0.1%.
 
 ## Whose code this is
 
