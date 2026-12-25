@@ -62,12 +62,12 @@ It runs your tests on the code from before and after the change and writes what 
 
 ### When a result is random
 
-Some answers depend on random draws, and a library update can change the draw without making the method any worse. Two steps tell those apart from a real move (from the root of your tests, with pytest 8.2 or newer):
+Some answers depend on random draws, and a library update can change the draw without making the method any worse. Two steps tell those apart from a real move:
 
 ```
 moved before.npz after.npz --rerun tests.txt     # writes down the tests that hold a moved or a random number
 # in each setup, for N = 1 to 10. $SIDE is before or after
-pytest @tests.txt -o enable_assertion_pass_hook=true --moved-seed $N --moved-out $SIDE$N.npz
+pytest --moved-only tests.txt -o enable_assertion_pass_hook=true --moved-seed $N --moved-out $SIDE$N.npz
 moved before.npz after.npz --seeds-before before?*.npz --seeds-after after?*.npz
 ```
 

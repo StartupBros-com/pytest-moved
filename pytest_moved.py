@@ -255,8 +255,21 @@ def _wrap_approx():
 
 def pytest_addoption(parser):
     parser.addoption("--moved-out", default=None, help="write the numbers the tests compare to this .npz file")
+    parser.addoption("--moved-only", default=None, metavar="FILE", help="run only the tests named in this file, one per line, as `moved --rerun FILE` writes them")
     parser.addoption("--moved-no-seed", action="store_true", help="do not reseed the global random generators before each test")
     parser.addoption("--moved-seed", type=int, default=0, metavar="N", help="shift every fixed random seed by N, to see how far random answers spread (default 0: change none)")
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_collection_modifyitems(config, items):
+    only = config.getoption("--moved-only")
+    if not only:
+        return
+    with open(only) as fh:
+        want = set(fh.read().split("\n")) - {""}
+    config.hook.pytest_deselected(items=[i for i in items if i.nodeid not in want])
+    items[:] = [i for i in items if i.nodeid in want]
+    _state["not_found"] = len(want) - len({i.nodeid for i in items})
 
 
 def _shifted(seed, lists=False):
@@ -413,6 +426,8 @@ def pytest_terminal_summary(terminalreporter, config):
     out = config.getoption("--moved-out")
     if out:
         terminalreporter.write_line(f"moved: {_state['kept']} comparisons kept in {out}")
+        if _state.get("not_found"):
+            terminalreporter.write_line(f"moved: {_state['not_found']} of the tests in {config.getoption('--moved-only')} are not here. A test with random numbers in its name gets another name with other seeds.")
         if not _state.get("asserts_seen") and "passed" in _state["outcome"].values():
             terminalreporter.write_line("moved: pytest passed on no plain `assert` lines. If your tests have any, add -o enable_assertion_pass_hook=true and delete the __pycache__ folders in your tests.")
 

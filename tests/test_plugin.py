@@ -373,8 +373,18 @@ def drawn(pytester, before, after, draws=8):
         return json.loads(subprocess.run([sys.executable, "-m", "moved", "a.npz", "b.npz", *args, "--json"], capture_output=True, text=True, cwd=pytester.path, check=True).stdout)
     record(before, "a.npz"), record(after, "b.npz")
     first = moved("--rerun", "tests.txt")
-    a, b = ([record(s, f"{n}{i}.npz", "@tests.txt", "--moved-seed", str(i)) for i in range(1, draws + 1)] for n, s in (("a", before), ("b", after)))
+    a, b = ([record(s, f"{n}{i}.npz", "--moved-only", "tests.txt", "--moved-seed", str(i)) for i in range(1, draws + 1)] for n, s in (("a", before), ("b", after)))
     return first, moved("--seeds-before", *a, "--seeds-after", *b)
+
+
+def test_a_test_with_a_random_name_does_not_stop_the_others(pytester):
+    t = "import numpy as np, pytest\nr = np.random.default_rng(1)\n@pytest.mark.parametrize('x', [r.integers(10**9)])\ndef test_a(x):\n    assert np.random.default_rng(2).random() < 2\ndef test_b():\n    x = np.random.default_rng(1).normal({}, 0.1)\n    assert x < 99\ndef test_c():\n    assert 1.5 > 1\n"
+    first, r = drawn(pytester, t.format("1.0"), t.format("3.0"))
+    (pytester.path / "tests.txt").write_text("\n".join([first["rerun"][0], "test_it.py::test_a[12345]"]))
+    out = pytester.runpytest_subprocess(*RUN, "--moved-only", "tests.txt", "--moved-seed", "1", "--moved-out", "x.npz")
+    out.assert_outcomes(passed=1, deselected=2)
+    out.stdout.fnmatch_lines("moved: 1 of the tests in tests.txt are not here*")
+    assert [v for _, v, _ in r["drawn"]] == ["moved"]
 
 
 DRAW = {
