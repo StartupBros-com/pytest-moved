@@ -1,0 +1,868 @@
+[
+ {
+  "package": "pingouin",
+  "pr": 536,
+  "merged": "2026-09-26",
+  "parent": "80bc6f17e8b3c6991b9b97d3e6e4abf8171a21a3",
+  "sha": "87fbe65d7a6371ac18d8aa217a25cbd26f357a0b",
+  "status": "ran",
+  "green": 106,
+  "compared": 1100,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 5.1
+ },
+ {
+  "package": "pingouin",
+  "pr": 537,
+  "merged": "2026-09-26",
+  "parent": "87fbe65d7a6371ac18d8aa217a25cbd26f357a0b",
+  "sha": "e42a8b1a9c192abeb0c1731e2c47649a2c8f150b",
+  "status": "ran",
+  "green": 104,
+  "compared": 1097,
+  "newly_failing": 2,
+  "failing_now": [
+   "tests/test_circular.py::TestCircular::test_helper_angles",
+   "tests/test_contingency.py::TestContingency::test_dichotomous_crosstab"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 8.5
+ },
+ {
+  "package": "pingouin",
+  "pr": 529,
+  "merged": "2026-09-26",
+  "parent": "951213941bba4d0dd99f951f9054180f7758f5d7",
+  "sha": "d2255eb22449020c67fbee52c3a5a9ff133c22a2",
+  "status": "ran",
+  "green": 105,
+  "compared": 1068,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 5.1
+ },
+ {
+  "package": "pingouin",
+  "pr": 510,
+  "merged": "2026-03-28",
+  "parent": "14994d6e77545823bb5e0c435649ec3574d5f585",
+  "sha": "530e7239391c899f4bcb10a3810e58666ca5e0b8",
+  "status": "ran",
+  "green": 87,
+  "compared": 923,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 3.3
+ },
+ {
+  "package": "pingouin",
+  "pr": 503,
+  "merged": "2026-03-14",
+  "parent": "2b93bf2943dfdd674f8e1f511e67f234fa5d53cd",
+  "sha": "dbd48ac8d314dd03a7a100dcb328194c5c1afc10",
+  "status": "ran",
+  "green": 88,
+  "compared": 903,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 3.3
+ },
+ {
+  "package": "pvlib",
+  "pr": 1969,
+  "merged": "2024-03-11",
+  "parent": "c4a2b4bdb99216dbf1bf1dd58c7156f25c0e7458",
+  "sha": "3c7b5dae782a00012b0855fef5519c52faefe400",
+  "status": "ran",
+  "green": 1249,
+  "compared": 2327,
+  "newly_failing": 1,
+  "failing_now": [
+   "tests/iotools/test_solcast.py::test_solcast2pvlib[in_df0-out_df0]"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 5.4
+ },
+ {
+  "package": "pvlib",
+  "pr": 2712,
+  "merged": "2026-03-17",
+  "parent": "e4653131f61000b78c3d9962c3201b22d478f9b2",
+  "sha": "3ad5a9e526967dddb94cc3f240fa141e363d7d78",
+  "status": "ran",
+  "green": 1421,
+  "compared": 2724,
+  "newly_failing": 3,
+  "failing_now": [
+   "tests/test_scaling.py::test_latlon_to_xy_array",
+   "tests/test_scaling.py::test_latlon_to_xy_list",
+   "tests/test_scaling.py::test_latlon_to_xy_single"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 5.1
+ },
+ {
+  "package": "pvlib",
+  "pr": 2930,
+  "merged": "2026-11-03",
+  "parent": "0f6631ac73da3833e9020df54776c467759cfb39",
+  "sha": "c5de586d73bbb8875a4e87468894e7b34871a575",
+  "status": "ran",
+  "green": 1529,
+  "compared": 3275,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 3.5
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 138,
+  "merged": "2026-12-19",
+  "parent": "b417f9a54f4885d7e50f48d7244ff3e2053e8217",
+  "sha": "e8c8fdbb8366a23435882ba9bb8d4bd2f8188e35",
+  "status": "ran",
+  "green": 3772,
+  "compared": 13775,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 3.5
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 101,
+  "merged": "2026-09-19",
+  "parent": "9ae5c77d77c86d85dd70b2ff8c543dc9c0cc1744",
+  "sha": "58f0ddfaddf8973c6dcc0471670667c290b1ef74",
+  "status": "ran",
+  "green": 181,
+  "compared": 271,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 13.6
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 99,
+  "merged": "2026-09-09",
+  "parent": "f59c84509515a4562f37a9048e0eeaf35f7af9c9",
+  "sha": "58bd852128f2dfac6e95e4695d0e1b7974b248f2",
+  "status": "ran",
+  "green": 96,
+  "compared": 114,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [
+   "tests/test_posthocs.py::TestPosthocs::test_rank_posthocs_preserve_unsorted_group_alignment"
+  ],
+  "moved": [
+   [
+    0.5547491165738936,
+    "tests/test_posthocs.py::TestPosthocs::test_rank_posthocs_preserve_unsorted_group_alignment|test_posthocs.py: np.testing.assert_allclose(unsorted, sorted_result, equal_nan=True)|assert_allclose|1"
+   ],
+   [
+    0.14365384735191367,
+    "tests/test_posthocs.py::TestPosthocs::test_rank_posthocs_preserve_unsorted_group_alignment|test_posthocs.py: np.testing.assert_allclose(unsorted, sorted_result, equal_nan=True)|assert_allclose|2"
+   ],
+   [
+    0.11937039641625737,
+    "tests/test_posthocs.py::TestPosthocs::test_rank_posthocs_preserve_unsorted_group_alignment|test_posthocs.py: np.testing.assert_allclose(unsorted, sorted_result, equal_nan=True)|assert_allclose|4"
+   ],
+   [
+    0.11187002511565666,
+    "tests/test_posthocs.py::TestPosthocs::test_rank_posthocs_preserve_unsorted_group_alignment|test_posthocs.py: np.testing.assert_allclose(unsorted, sorted_result, equal_nan=True)|assert_allclose|3"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 13.5
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 98,
+  "merged": "2026-09-09",
+  "parent": "58bd852128f2dfac6e95e4695d0e1b7974b248f2",
+  "sha": "30365ad96834feefbd17d11e1410bd27328cc778",
+  "status": "ran",
+  "green": 136,
+  "compared": 154,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 11.9
+ },
+ {
+  "package": "networkx",
+  "pr": 8879,
+  "merged": "2026-08-29",
+  "parent": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+  "sha": "73cb92bbaed12828848f2609340442119e7e0fe8",
+  "status": "ran",
+  "green": 9216,
+  "compared": 223293,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 13.1
+ },
+ {
+  "package": "networkx",
+  "pr": 8880,
+  "merged": "2026-08-30",
+  "parent": "73cb92bbaed12828848f2609340442119e7e0fe8",
+  "sha": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+  "status": "ran",
+  "green": 9218,
+  "compared": 223280,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [
+   "classes/tests/test_multidigraph.py::TestMultiDiGraph::test_memory_leak",
+   "classes/tests/test_special.py::TestSpecialGraph::test_memory_leak"
+  ],
+  "moved": [
+   [
+    0.8256880733944955,
+    "classes/tests/test_multidigraph.py::TestMultiDiGraph::test_memory_leak|test_multidigraph.py: assert before == after|assert|1"
+   ],
+   [
+    0.8154681139755766,
+    "classes/tests/test_special.py::TestSpecialGraph::test_memory_leak|test_special.py: assert before == after|assert|1"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 10.5
+ },
+ {
+  "package": "photutils",
+  "pr": 2543,
+  "merged": "2026-11-16",
+  "parent": "c05d860b3751c81d381b4223093739853dd145d9",
+  "sha": "a2677891cf60e654d00efe0f307e0966fe8c1803",
+  "status": "ran",
+  "green": 7971,
+  "compared": 52054,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [
+   "isophote/tests/test_harmonics.py::test_upper_harmonics_sign"
+  ],
+  "moved": [
+   [
+    0.5550590149130523,
+    "isophote/tests/test_harmonics.py::test_upper_harmonics_sign|test_harmonics.py: assert isolist.a3[idx] < 0|assert|1"
+   ],
+   [
+    0.3435574312852063,
+    "isophote/tests/test_harmonics.py::test_upper_harmonics_sign|test_harmonics.py: assert isolist.b3[idx] > 0|assert|1"
+   ],
+   [
+    0.08723569313953455,
+    "isophote/tests/test_harmonics.py::test_upper_harmonics_sign|test_harmonics.py: assert isolist.a4[idx] < 0|assert|1"
+   ],
+   [
+    0.02402970182575966,
+    "isophote/tests/test_harmonics.py::test_upper_harmonics_sign|test_harmonics.py: assert isolist.b4[idx] > 0|assert|1"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 9.8
+ },
+ {
+  "package": "photutils",
+  "pr": 2497,
+  "merged": "2026-10-12",
+  "parent": "7cf50c9fb08a3e9ebc66709b7a88a4e3d76de49f",
+  "sha": "c808fb590528042dbaa97768ab1351efd20108c0",
+  "status": "ran",
+  "green": 7568,
+  "compared": 45237,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 12.5
+ },
+ {
+  "package": "photutils",
+  "pr": 2317,
+  "merged": "2026-07-13",
+  "parent": "82bcfcd70e8656e80b27456027e13095893cacb2",
+  "sha": "f473b80cba7e7c3af355e9e0ae9e0924d74d99de",
+  "status": "ran",
+  "green": 4150,
+  "compared": 14264,
+  "newly_failing": 1,
+  "failing_now": [
+   "psf/tests/test_gridded_models.py::TestGriddedPSFModel::test_gridded_psf_model_eval"
+  ],
+  "moved_tests": [
+   "detection/tests/test_starfinder.py::TestStarFinder::test_find",
+   "detection/tests/test_starfinder.py::TestStarFinder::test_repeated_calls",
+   "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[False]",
+   "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[True]"
+  ],
+  "moved": [
+   [
+    1.3333333333333333,
+    "detection/tests/test_starfinder.py::TestStarFinder::test_find|test_starfinder.py: assert_equal(tbl3[col], tbl1[col])|assert_equal|6"
+   ],
+   [
+    1.3333333333333333,
+    "detection/tests/test_starfinder.py::TestStarFinder::test_repeated_calls|test_starfinder.py: assert_equal(tbl1[col], tbl2[col])|assert_equal|6"
+   ],
+   [
+    1.0000000000004534,
+    "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[True]|test_catalog.py: assert_equal(getattr(cat1, prop)[idx], getattr(obj, prop))|assert_equal|59"
+   ],
+   [
+    1.0000000000004534,
+    "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[True]|test_catalog.py: assert_equal(getattr(obj, prop), getattr(cat1, prop)[idx])|assert_equal|59"
+   ],
+   [
+    1.0000000000004534,
+    "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[False]|test_catalog.py: assert_equal(getattr(cat1, prop)[idx], getattr(obj, prop))|assert_equal|59"
+   ],
+   [
+    1.0000000000004534,
+    "segmentation/tests/test_catalog.py::TestSourceCatalog::test_catalog[False]|test_catalog.py: assert_equal(getattr(obj, prop), getattr(cat1, prop)[idx])|assert_equal|59"
+   ]
+  ],
+  "shifted": [
+   [
+    1.0340681362725526,
+    "detection/tests/test_starfinder.py::TestStarFinder::test_repeated_calls|test_starfinder.py: assert_equal(tbl1[col], tbl2[col])|assert_equal|6"
+   ]
+  ],
+  "minutes": 12.2
+ },
+ {
+  "package": "photutils",
+  "pr": 2371,
+  "merged": "2026-08-17",
+  "parent": "3812cd9f2f325ee0ab03b91fee39c90ff0d5d52e",
+  "sha": "4a182610e56b436359aea9711c8f145803831d72",
+  "status": "ran",
+  "green": 4978,
+  "compared": 19530,
+  "newly_failing": 8,
+  "failing_now": [
+   "profiles/tests/test_curve_of_growth.py::TestCurveOfGrowth::test_interp_nonmonotonic_start",
+   "profiles/tests/test_curve_of_growth.py::TestCurveOfGrowth::test_normalize",
+   "profiles/tests/test_curve_of_growth.py::TestEllipticalCurveOfGrowth::test_interp_nonmonotonic_start",
+   "profiles/tests/test_curve_of_growth.py::TestEllipticalCurveOfGrowth::test_normalize",
+   "profiles/tests/test_curve_of_growth.py::TestEnsquaredCurveOfGrowth::test_inputs",
+   "profiles/tests/test_curve_of_growth.py::TestEnsquaredCurveOfGrowth::test_interp_nonmonotonic_start",
+   "profiles/tests/test_curve_of_growth.py::TestEnsquaredCurveOfGrowth::test_normalize",
+   "profiles/tests/test_radial_profile.py::TestRadialProfile::test_moffat_cached_property"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 11.3
+ },
+ {
+  "package": "photutils",
+  "pr": 2384,
+  "merged": "2026-08-18",
+  "parent": "40ca53c54168a84e35ab51614050a3984638c45f",
+  "sha": "533dc94eda1a8fd2df6c555cd05ecabab954e805",
+  "status": "ran",
+  "green": 5184,
+  "compared": 24029,
+  "newly_failing": 1,
+  "failing_now": [
+   "psf/tests/test_components.py::TestPSFDataProcessor::test_normalize_init_units_data_has_units_init_does_not"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 10.4
+ },
+ {
+  "package": "photutils",
+  "pr": 2388,
+  "merged": "2026-08-19",
+  "parent": "6671c6a1d4b36fb6f6fb1cb70b543d553598393c",
+  "sha": "4f4d3cb865438214d5ce8cd65ee9562d537b2d5b",
+  "status": "ran",
+  "green": 5212,
+  "compared": 24153,
+  "newly_failing": 1,
+  "failing_now": [
+   "psf/tests/test_gridded_models.py::TestGriddedPSFModel::test_gridded_psf_model_invalid_inputs"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 10.3
+ },
+ {
+  "package": "photutils",
+  "pr": 2347,
+  "merged": "2026-08-07",
+  "parent": "5d2e5d172f861c0aef6808594fc469897a725bb5",
+  "sha": "1c45ce5715d7b88720aaed96bacb770b7fe2605e",
+  "status": "ran",
+  "green": 4414,
+  "compared": 17020,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 10.2
+ },
+ {
+  "package": "photutils",
+  "pr": 2508,
+  "merged": "2026-10-12",
+  "parent": "100bda79cd83e6e214eb36e6f4070401576b949c",
+  "sha": "1a73a913a6bfab1776b0b4ba67a1af5c0676a781",
+  "status": "ran",
+  "green": 7775,
+  "compared": 50779,
+  "newly_failing": 17,
+  "failing_now": [
+   "psf/tests/test_components.py::TestPSFResultsAssembler::test_init",
+   "psf/tests/test_epsf_builder.py::TestEPSFBuilder::test_fit_stars_with_excluded_linked_star",
+   "psf/tests/test_epsf_builder.py::TestEPSFBuilder::test_fit_stars_with_excluded_linked_stars",
+   "psf/tests/test_epsf_builder.py::TestEPSFBuilder::test_fit_stars_with_linked_stars",
+   "psf/tests/test_epsf_builder.py::TestEPSFFitter::test_linked_star_with_excluded_star",
+   "psf/tests/test_epsf_builder.py::TestEPSFFitter::test_with_linked_star_mock_wcs",
+   "psf/tests/test_epsf_builder.py::test_build_epsf_linked_stars",
+   "psf/tests/test_epsf_builder.py::test_build_epsf_linked_stars_constrain_fluxes[False]",
+   "psf/tests/test_epsf_builder.py::test_build_epsf_linked_stars_constrain_fluxes[True]",
+   "psf/tests/test_gridded_models.py::test_stdpsfgrid_repr_str",
+   "psf/tests/test_model_io.py::TestGetMetadata::test_filename_fields[/a/b/STDPSF_WFC3IR_F160W.fits-WFC3IR-F160W]",
+   "psf/tests/test_model_io.py::TestGetMetadata::test_filename_fields[STDPSF_ACSWFC_F814W.fits-ACSWFC-F814W]",
+   "psf/tests/test_model_io.py::TestGetMetadata::test_filename_fields[STDPSF_MIRI_F560W.fits.gz-MIRI-F560W]",
+   "psf/tests/test_model_io.py::TestGetMetadata::test_filename_fields[STDPSF_NRCA1_F150W_mock.fits-NRCA1-F150W]",
+   "psf/tests/test_model_io.py::TestGetMetadata::test_fileobj",
+   "psf/tests/test_model_io.py::TestSTDPSFReader::test_stdpsf_reader_hdulist",
+   "psf/tests/test_photometry.py::test_fixed_params"
+  ],
+  "moved_tests": [
+   "psf/tests/test_iterative.py::test_iterative_psf_photometry_mode_new"
+  ],
+  "moved": [
+   [
+    0.028127092513127533,
+    "psf/tests/test_iterative.py::test_iterative_psf_photometry_mode_new|test_iterative.py: assert_allclose(phot0[col], phot[col])|assert_allclose|1"
+   ],
+   [
+    0.028127092513127533,
+    "psf/tests/test_iterative.py::test_iterative_psf_photometry_mode_new|test_iterative.py: assert_allclose(phot2[col].value, phot[col])|assert_allclose|1"
+   ],
+   [
+    0.028127092513127533,
+    "psf/tests/test_iterative.py::test_iterative_psf_photometry_mode_new|test_iterative.py: assert_allclose(phot3[col].value, phot2[col].value)|assert_allclose|1"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 10.6
+ },
+ {
+  "package": "photutils",
+  "pr": 2198,
+  "merged": "2026-03-02",
+  "parent": "7f8d273829cdf40faa5daa0de4eff30470b3679e",
+  "sha": "2769ec31a6fb2f336758779cf63f2b751861cb6b",
+  "status": "ran",
+  "green": 2509,
+  "compared": 5976,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 12.7
+ },
+ {
+  "package": "pygam",
+  "pr": 404,
+  "merged": "2025-11-27",
+  "parent": "d9789ceb769cdf654ee607e4cb13d595689fd943",
+  "sha": "adfe850d7dfc9c57fb0d707569e5fa0127bc1480",
+  "status": "ran",
+  "green": 43,
+  "compared": 51,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 8.1
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2618,
+  "merged": "2026-10-06",
+  "parent": "76d0c5f71fe12fab7768c96473aa4635c8e00359",
+  "sha": "9a036cdf707c36246235ca051efb4cc52b405edd",
+  "status": "ran",
+  "green": 3700,
+  "compared": 4150,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 11.0
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2572,
+  "merged": "2026-09-07",
+  "parent": "33600ee57ee3918789d1b27c869212226f95d142",
+  "sha": "86678a684fb455f038cfba38dd42b79d38fb8d6c",
+  "status": "ran",
+  "green": 3489,
+  "compared": 2935,
+  "newly_failing": 12,
+  "failing_now": [
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_ancombc_global",
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_calc_statistics",
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_estimate_bias_em",
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_estimate_params",
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_global_test",
+   "stats/composition/tests/test_ancombc.py::AncombcTests::test_sample_bias",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_build_dmatrix",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_check_grouping",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_check_metadata",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_check_p_adjust",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_check_sig_test",
+   "stats/composition/tests/test_utils.py::UtilsTests::test_check_trt_ref_groups"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 7.0
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2509,
+  "merged": "2026-07-26",
+  "parent": "3fdd67933d08ff46083a5ff2fb9a7a954c7433d0",
+  "sha": "47773071ad9a9c3ebea558b803b27cd80cd7cda6",
+  "status": "ran",
+  "green": 3438,
+  "compared": 2828,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 12.1
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9862,
+  "merged": "2026-06-26",
+  "parent": "46f2e6ddd2d2aed4599c85bdd51459b050185213",
+  "sha": "303b0033ab295c2264b1168bd1c6d2b4abaad7af",
+  "status": "ran",
+  "green": 19539,
+  "compared": 207336,
+  "newly_failing": 1,
+  "failing_now": [
+   "datasets/tests/test_utils.py::test_get_rdataset_write_read_cache"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 21.7
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9907,
+  "merged": "2026-08-11",
+  "parent": "193dd640a9244fcb2a2391f7ca060b93a85cc3d5",
+  "sha": "3d94a596f5ae2f9e0f13f96d18534d9bbdb08822",
+  "status": "ran",
+  "green": 20253,
+  "compared": 228832,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 23.0
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10171,
+  "merged": "2026-08-23",
+  "parent": "ef4c11b82f67a16f10568f756462857830f72b51",
+  "sha": "24e2337391451a6c264a9355fbde1c2514ac27d4",
+  "status": "ran",
+  "green": 20717,
+  "compared": 230786,
+  "newly_failing": 2,
+  "failing_now": [
+   "datasets/tests/test_utils.py::test_get_rdataset_write_read_cache",
+   "tsa/tests/test_stattools.py::TestBreakvarHeteroskedasticityTest::test_2d_input_with_missing_values"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 21.6
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9979,
+  "merged": "2026-08-24",
+  "parent": "51e6bab53568f3aad791b71c4cd47f8435e95206",
+  "sha": "a149402577e87dd23be27737b53123ab7d02d6d8",
+  "status": "ran",
+  "green": 20739,
+  "compared": 230889,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [
+   "tsa/statespace/tests/test_chandrasekhar.py::test_chandrasekhar_univariate",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-None-False]",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-init-False]",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-mixed-False]",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-None-False]",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-init-False]",
+   "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-mixed-False]"
+  ],
+  "moved": [
+   [
+    1.6757120986141971,
+    "tsa/statespace/tests/test_chandrasekhar.py::test_chandrasekhar_univariate|test_chandrasekhar.py: assert_allclose(actual, desired, atol=1e-12)|assert_allclose|113"
+   ],
+   [
+    1.1988831186504332,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-mixed-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ],
+   [
+    1.1988831186504332,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-mixed-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ],
+   [
+    0.5499167096036475,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-init-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ],
+   [
+    0.5499167096036475,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-init-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ],
+   [
+    0.46523040365305995,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-0-diffuse-None-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ],
+   [
+    0.46523040365305995,
+    "tsa/statespace/tests/test_multivariate_switch_univariate.py::test_smoother_output[None-periods1-diffuse-None-False]|test_multivariate_switch_univariate.py: assert_allclose(actual, desired)|assert_allclose|2"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 23.4
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10196,
+  "merged": "2026-08-25",
+  "parent": "4f1137374b07bfd8d66d0fd02bc9af86e705ae54",
+  "sha": "b9df412a088a775413cfcae5a4d50d13bb224161",
+  "status": "ran",
+  "green": 20812,
+  "compared": 231524,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [
+   "regression/tests/test_processreg.py::test_arrays[False]",
+   "regression/tests/test_processreg.py::test_arrays[True]",
+   "regression/tests/test_processreg.py::test_covariance_group_matches_direct_call"
+  ],
+  "moved": [
+   [
+    1.0648171963209112,
+    "regression/tests/test_processreg.py::test_covariance_group_matches_direct_call|test_processreg.py: assert_allclose(cov, cov.T)|assert_allclose|1"
+   ],
+   [
+    1.0648171963209112,
+    "regression/tests/test_processreg.py::test_covariance_group_matches_direct_call|test_processreg.py: assert_allclose(cov, expected)|assert_allclose|1"
+   ],
+   [
+    1.0588279112687016,
+    "regression/tests/test_processreg.py::test_arrays[False]|test_processreg.py: assert_allclose(cv, cv.T) # Check symmetry|assert_allclose|1"
+   ],
+   [
+    1.0544917859589333,
+    "regression/tests/test_processreg.py::test_arrays[True]|test_processreg.py: assert_allclose(cv, cv.T) # Check symmetry|assert_allclose|1"
+   ]
+  ],
+  "shifted": [
+   [
+    Infinity,
+    "regression/tests/test_processreg.py::test_covariance_group_matches_direct_call|test_processreg.py: assert_allclose(cov, cov.T)|assert_allclose|1"
+   ],
+   [
+    0.9864788157555544,
+    "regression/tests/test_processreg.py::test_covariance_group_matches_direct_call|test_processreg.py: assert_allclose(cov, expected)|assert_allclose|1"
+   ],
+   [
+    1.0589453137684282,
+    "regression/tests/test_processreg.py::test_arrays[False]|test_processreg.py: assert_allclose(cv, cv.T) # Check symmetry|assert_allclose|1"
+   ],
+   [
+    Infinity,
+    "regression/tests/test_processreg.py::test_arrays[True]|test_processreg.py: assert_allclose(cv, cv.T) # Check symmetry|assert_allclose|1"
+   ]
+  ],
+  "minutes": 22.5
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10177,
+  "merged": "2026-08-24",
+  "parent": "02e6dc5ab45bd25011f4f52ca1675fb312977944",
+  "sha": "de5d2ccf61c780e8b28aa8cab4dfec0ef7d22b66",
+  "status": "ran",
+  "green": 20732,
+  "compared": 230853,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 15.3
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10201,
+  "merged": "2026-08-25",
+  "parent": "4287f1eda5a170f98dc462d9c2710d64cf0d40f5",
+  "sha": "af1dff6b163e7eb5d58fff616ee42d307ea780cc",
+  "status": "ran",
+  "green": 20857,
+  "compared": 231740,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 14.1
+ },
+ {
+  "package": "xclim",
+  "pr": 2498,
+  "merged": "2026-12-18",
+  "parent": "f14417a189379df1afc24dc782b10c51b7976535",
+  "sha": "61b5b8b5a6769aee40ff6eec35ce0c9c6372f3a6",
+  "status": "ran",
+  "green": 1930,
+  "compared": 1829,
+  "newly_failing": 0,
+  "failing_now": [],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 16.7
+ },
+ {
+  "package": "xclim",
+  "pr": 2273,
+  "merged": "2025-11-14",
+  "parent": "ae59b5cb3724e05d928c00c070de326e781a9474",
+  "sha": "ca49462e3baac5ce7189c8a489c44c786a3e9e5b",
+  "status": "ran",
+  "green": 1638,
+  "compared": 1885,
+  "newly_failing": 1,
+  "failing_now": [
+   "tests/test_indices.py::TestCoolingDegreeDays::test_simple_approximation"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "shifted": [],
+  "minutes": 21.8
+ },
+ {
+  "package": "xclim",
+  "pr": 2067,
+  "merged": "2025-02-06",
+  "parent": "f615ef77715026d2671de693c1a875f6b91ca7b3",
+  "sha": "9845b7fbd40754c819e6038da5b201048e9418cc",
+  "status": "ran",
+  "green": 1639,
+  "compared": 2108,
+  "newly_failing": 1,
+  "failing_now": [
+   "tests/test_indices.py::TestPotentialEvapotranspiration::test_allen"
+  ],
+  "moved_tests": [
+   "tests/test_atmos.py::TestPotentialEvapotranspiration::test_convert_units",
+   "tests/test_atmos.py::TestWaterBudget::test_convert_units"
+  ],
+  "moved": [
+   [
+    1.194681761728545,
+    "tests/test_atmos.py::TestWaterBudget::test_convert_units|test_atmos.py: np.testing.assert_allclose(p_pet_fao_pm98, p_pet_fao_pm98R, atol=1)|assert_allclose|1"
+   ],
+   [
+    0.7064653706832884,
+    "tests/test_atmos.py::TestPotentialEvapotranspiration::test_convert_units|test_atmos.py: np.testing.assert_allclose(pet_fao_pm98, pet_fao_pm98C, atol=1)|assert_allclose|1"
+   ]
+  ],
+  "shifted": [],
+  "minutes": 27.9
+ },
+ {
+  "package": "xclim",
+  "pr": 1838,
+  "merged": "2024-07-26",
+  "parent": "c3bfa570a02c3115b856ba9479ac5d1337ab4d7f",
+  "sha": "b053b266294882d8a55529868b13c2009ce49900",
+  "status": "ran",
+  "green": 1553,
+  "newly_failing": 8,
+  "failing_now": [
+   "tests/test_indices.py::test_dry_spell[pr0-3-3-7-outs0]",
+   "tests/test_indices.py::test_wet_spell[pr0-3-3-7-outs0]",
+   "tests/test_indices.py::test_wet_spell[pr1-3-3-7-outs1]",
+   "tests/test_indices.py::test_wet_spell[pr2-1-14-14-outs2]",
+   "tests/test_indices.py::test_wet_spell_frequency_op",
+   "tests/test_indices.py::test_wet_spell_max_length_indexer",
+   "tests/test_indices.py::test_wet_spell_total_length_indexer",
+   "tests/test_precip.py::test_dry_spell_frequency_op"
+  ],
+  "moved_tests": [],
+  "moved": [],
+  "note": "Judged from 3 of the 4 runs: the second run before the fix hung and hit the time limit."
+ }
+]

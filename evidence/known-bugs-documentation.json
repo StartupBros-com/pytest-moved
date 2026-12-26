@@ -1,0 +1,850 @@
+[
+ {
+  "package": "pingouin",
+  "pr": 536,
+  "merged": "2026-09-26",
+  "status": "ran",
+  "minutes": 10.3,
+  "documents": 87,
+  "numbers": 725,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pingouin",
+  "pr": 537,
+  "merged": "2026-09-26",
+  "status": "ran",
+  "minutes": 10.3,
+  "documents": 87,
+  "numbers": 725,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pingouin",
+  "pr": 529,
+  "merged": "2026-09-26",
+  "status": "ran",
+  "minutes": 13.9,
+  "documents": 87,
+  "numbers": 726,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pingouin",
+  "pr": 510,
+  "merged": "2026-03-28",
+  "status": "ran",
+  "minutes": 10.5,
+  "documents": 87,
+  "numbers": 717,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pingouin",
+  "pr": 503,
+  "merged": "2026-03-14",
+  "status": "ran",
+  "minutes": 7.0,
+  "documents": 88,
+  "numbers": 724,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pvlib",
+  "pr": 1969,
+  "merged": "2024-03-11",
+  "status": "ran",
+  "minutes": 2.3,
+  "documents": 68,
+  "numbers": 1181,
+  "noisy": 2,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pvlib",
+  "pr": 2712,
+  "merged": "2026-03-17",
+  "status": "ran",
+  "minutes": 6.6,
+  "documents": 92,
+  "numbers": 1441,
+  "noisy": 8,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "pvlib",
+  "pr": 2930,
+  "merged": "2026-11-03",
+  "status": "ran",
+  "minutes": 12.0,
+  "documents": 93,
+  "numbers": 1485,
+  "noisy": 8,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 138,
+  "merged": "2026-12-19",
+  "status": "ran",
+  "minutes": 9.9,
+  "documents": 48,
+  "numbers": 202,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 101,
+  "merged": "2026-09-19",
+  "status": "ran",
+  "minutes": 11.7,
+  "documents": 48,
+  "numbers": 189,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 99,
+  "merged": "2026-09-09",
+  "status": "ran",
+  "minutes": 9.0,
+  "documents": 48,
+  "numbers": 189,
+  "noisy": 0,
+  "moved_documents": [
+   "scikit_posthocs/_posthocs.py::posthoc_conover",
+   "scikit_posthocs/_posthocs.py::posthoc_dunn",
+   "scikit_posthocs/_posthocs.py::posthoc_nemenyi"
+  ],
+  "moved": [
+   [
+    0.8488799096412181,
+    "scikit_posthocs/_posthocs.py::posthoc_conover",
+    "1 shown",
+    [
+     1.0,
+     0.0001806146871351663,
+     0.0005246929251865576,
+     0.0001806146871351663,
+     1.0,
+     0.11533871866638101
+    ],
+    [
+     1.0,
+     0.0011951732341236667,
+     0.0027832885153575328,
+     0.0011951732341236667,
+     1.0,
+     0.18672227399281952
+    ]
+   ],
+   [
+    0.4352998964089218,
+    "scikit_posthocs/_posthocs.py::posthoc_dunn",
+    "1 shown",
+    [
+     1.0,
+     0.030534738085896893,
+     0.061677357596274754,
+     0.030534738085896893,
+     1.0,
+     0.48402907624140856
+    ],
+    [
+     1.0,
+     0.017242969760232416,
+     0.04061924697521358,
+     0.017242969760232416,
+     1.0,
+     0.45195436926737886
+    ]
+   ],
+   [
+    0.40080356699319636,
+    "scikit_posthocs/_posthocs.py::posthoc_nemenyi",
+    "1 shown",
+    [
+     1.0,
+     0.03681995167121655,
+     0.09720236224289017,
+     0.03681995167121655,
+     1.0,
+     0.7827938142699681
+    ],
+    [
+     1.0,
+     0.022062383704875857,
+     0.06770864330970977,
+     0.022062383704875857,
+     1.0,
+     0.7536155450768741
+    ]
+   ]
+  ]
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 98,
+  "merged": "2026-09-09",
+  "status": "ran",
+  "minutes": 7.8,
+  "documents": 48,
+  "numbers": 189,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "networkx",
+  "pr": 8879,
+  "merged": "2026-08-29",
+  "status": "ran",
+  "minutes": 9.1,
+  "documents": 880,
+  "numbers": 3609,
+  "noisy": 7,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "networkx",
+  "pr": 8880,
+  "merged": "2026-08-30",
+  "status": "ran",
+  "minutes": 5.8,
+  "documents": 880,
+  "numbers": 3609,
+  "noisy": 7,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2543,
+  "merged": "2026-11-16",
+  "status": "ran",
+  "minutes": 6.4,
+  "documents": 130,
+  "numbers": 892,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2497,
+  "merged": "2026-10-12",
+  "status": "ran",
+  "minutes": 6.8,
+  "documents": 130,
+  "numbers": 892,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2317,
+  "merged": "2026-07-13",
+  "status": "ran",
+  "minutes": 3.8,
+  "documents": 62,
+  "numbers": 315,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2371,
+  "merged": "2026-08-17",
+  "status": "ran",
+  "minutes": 4.2,
+  "documents": 118,
+  "numbers": 809,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2384,
+  "merged": "2026-08-18",
+  "status": "ran",
+  "minutes": 3.9,
+  "documents": 119,
+  "numbers": 813,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2388,
+  "merged": "2026-08-19",
+  "status": "ran",
+  "minutes": 5.0,
+  "documents": 119,
+  "numbers": 813,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2347,
+  "merged": "2026-08-07",
+  "status": "ran",
+  "minutes": 4.3,
+  "documents": 117,
+  "numbers": 804,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2508,
+  "merged": "2026-10-12",
+  "status": "ran",
+  "minutes": 7.3,
+  "documents": 130,
+  "numbers": 892,
+  "noisy": 0,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "photutils",
+  "pr": 2198,
+  "merged": "2026-03-02",
+  "status": "ran",
+  "minutes": 4.2,
+  "documents": 56,
+  "numbers": 279,
+  "noisy": 0,
+  "moved_documents": [
+   "docs/user_guide/segmentation.rst"
+  ],
+  "moved": [
+   [
+    0.027849508455846623,
+    "docs/user_guide/segmentation.rst",
+    "74 printed",
+    [
+     1.0,
+     5.238329624,
+     5.1952756242,
+     244.1779543392,
+     5.0,
+     5.2926300845
+    ],
+    [
+     1.0,
+     5.1950688712,
+     5.1952756242,
+     244.1779543392,
+     5.0,
+     5.2065576425
+    ]
+   ]
+  ]
+ },
+ {
+  "package": "pygam",
+  "pr": 404,
+  "merged": "2025-11-27",
+  "status": "ran",
+  "minutes": 3.6,
+  "documents": 12,
+  "numbers": 73,
+  "noisy": 0,
+  "moved_documents": [
+   "doc/source/notebooks/tour_of_pygam.ipynb"
+  ],
+  "moved": [
+   [
+    1.0191027616343529,
+    "doc/source/notebooks/tour_of_pygam.ipynb",
+    "6 printed",
+    [
+     20.8478,
+     -2312015.7936,
+     50000.0,
+     4624075.2827,
+     4624075.3027,
+     0.01
+    ],
+    [
+     20.8478,
+     44165.8866,
+     50000.0,
+     -88288.0776,
+     -88288.0577,
+     0.01
+    ]
+   ],
+   [
+    1.0191027616343529,
+    "doc/source/notebooks/tour_of_pygam.ipynb",
+    "11 printed",
+    [
+     20.8478,
+     -2312015.7936,
+     50000.0,
+     4624075.2827,
+     4624075.3027,
+     0.01
+    ],
+    [
+     20.8478,
+     44165.8866,
+     50000.0,
+     -88288.0776,
+     -88288.0577,
+     0.01
+    ]
+   ],
+   [
+    1.0191027616343529,
+    "doc/source/notebooks/tour_of_pygam.ipynb",
+    "4 printed",
+    [
+     20.8478,
+     -2312015.7936,
+     50000.0,
+     4624075.2827,
+     4624075.3027,
+     0.01
+    ],
+    [
+     20.8478,
+     44165.8866,
+     50000.0,
+     -88288.0776,
+     -88288.0577,
+     0.01
+    ]
+   ],
+   [
+    1.0191027616343529,
+    "doc/source/notebooks/tour_of_pygam.ipynb",
+    "16 printed",
+    [
+     20.8478,
+     -2312015.7936,
+     50000.0,
+     4624075.2827,
+     4624075.3027,
+     0.01
+    ],
+    [
+     20.8478,
+     44165.8866,
+     50000.0,
+     -88288.0776,
+     -88288.0577,
+     0.01
+    ]
+   ]
+  ]
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2618,
+  "merged": "2026-10-06",
+  "status": "ran",
+  "minutes": 8.6,
+  "documents": 294,
+  "numbers": 740,
+  "noisy": 16,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2572,
+  "merged": "2026-09-07",
+  "status": "ran",
+  "minutes": 8.3,
+  "documents": 288,
+  "numbers": 727,
+  "noisy": 16,
+  "moved_documents": [
+   "skbio/stats/composition/_ancombc.py::ancombc"
+  ],
+  "moved": [
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "27 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "8 error",
+    [],
+    "Attrib"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "7 result",
+    [
+     -0.04510464802061587,
+     0.21799927929443103,
+     -0.20690273915858814,
+     0.8360858172668884,
+     1.0,
+     0.1259662000785581
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "31 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "25 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "20 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "28 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "30 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "20 shown",
+    [
+     1.855,
+     0.791,
+     1.0,
+     80.771,
+     0.0,
+     0.0
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "9 error",
+    [],
+    "Attrib"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "17 res_main",
+    [
+     -0.005635419941111497,
+     0.3457663220232116,
+     -0.016298348283709324,
+     0.986996375245873,
+     1.0,
+     -0.33742221061972777
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "18 shown",
+    [
+     -0.006,
+     0.346,
+     -0.016,
+     0.987,
+     1.0,
+     -0.337
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "17 res_global",
+    [
+     1.8551713937496705,
+     0.791014866905289,
+     1.0,
+     80.77098053509556,
+     5.778756880095377e-18,
+     4.045129816066764e-17
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "26 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "18 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "19 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "24 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "19 shown",
+    [
+     1.906,
+     0.259,
+     7.371,
+     0.0,
+     0.0,
+     2.935
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "29 error",
+    [],
+    "NameEr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "8 shown",
+    [
+     -0.045,
+     0.218,
+     -0.207,
+     0.836,
+     1.0,
+     0.126
+    ],
+    []
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "17 error",
+    [],
+    "KeyErr"
+   ],
+   [
+    "changed shape or kind",
+    "skbio/stats/composition/_ancombc.py::ancombc",
+    "9 shown",
+    [
+     -1.723,
+     0.392,
+     -4.399,
+     0.0,
+     0.0,
+     1.48
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2509,
+  "merged": "2026-07-26",
+  "status": "ran",
+  "minutes": 8.5,
+  "documents": 287,
+  "numbers": 710,
+  "noisy": 16,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9862,
+  "merged": "2026-06-26",
+  "status": "ran",
+  "minutes": 11.4,
+  "documents": 381,
+  "numbers": 4982,
+  "noisy": 258,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9907,
+  "merged": "2026-08-11",
+  "status": "ran",
+  "minutes": 11.7,
+  "documents": 406,
+  "numbers": 5543,
+  "noisy": 318,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10171,
+  "merged": "2026-08-23",
+  "status": "ran",
+  "minutes": 12.4,
+  "documents": 473,
+  "numbers": 6701,
+  "noisy": 366,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9979,
+  "merged": "2026-08-24",
+  "status": "ran",
+  "minutes": 12.9,
+  "documents": 473,
+  "numbers": 6701,
+  "noisy": 366,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10196,
+  "merged": "2026-08-25",
+  "status": "ran",
+  "minutes": 13.7,
+  "documents": 474,
+  "numbers": 6702,
+  "noisy": 366,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10177,
+  "merged": "2026-08-24",
+  "status": "ran",
+  "minutes": 14.2,
+  "documents": 473,
+  "numbers": 6701,
+  "noisy": 366,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10201,
+  "merged": "2026-08-25",
+  "status": "ran",
+  "minutes": 11.6,
+  "documents": 474,
+  "numbers": 6702,
+  "noisy": 366,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "xclim",
+  "pr": 2498,
+  "merged": "2026-12-18",
+  "status": "ran",
+  "minutes": 11.3,
+  "documents": 101,
+  "numbers": 395,
+  "noisy": 19,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "xclim",
+  "pr": 2273,
+  "merged": "2025-11-14",
+  "status": "ran",
+  "minutes": 9.7,
+  "documents": 99,
+  "numbers": 418,
+  "noisy": 10,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "xclim",
+  "pr": 2067,
+  "merged": "2025-02-06",
+  "status": "ran",
+  "minutes": 17.0,
+  "documents": 100,
+  "numbers": 549,
+  "noisy": 17,
+  "moved_documents": [],
+  "moved": []
+ },
+ {
+  "package": "xclim",
+  "pr": 1838,
+  "merged": "2024-07-26",
+  "status": "ran",
+  "minutes": 7.3,
+  "documents": 96,
+  "numbers": 504,
+  "noisy": 9,
+  "moved_documents": [],
+  "moved": []
+ }
+]
