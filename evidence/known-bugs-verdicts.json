@@ -1,0 +1,161 @@
+{
+ "note": "'tests' means a test from before the fix failed because a wrong number changed. 'tool' means no test did and pytest-moved pointed at the number. A second wrong result admitted by the same pull request counts too. An AI agent judged them once on December 25, 2026, and no person has checked. Then a fresh AI agent judged the 18 cases that had a failed test or a moved number, from the raw results and the fixes, without seeing these labels. It agreed on 15. Of the other 3, 2 labels were changed (photutils#2317, photutils#2508) and 1 stayed (statsmodels#10196: the release notes admit it, which that agent couldn't see). The last 2 (xclim#1838, xclim#2498) finished after that check, so they were judged only once.",
+ "verdicts": {
+  "pingouin#536": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "pingouin#537": {
+   "noticed_by": "neither",
+   "why": "The failing tests are not about the listed numbers."
+  },
+  "pingouin#529": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "pingouin#510": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "pingouin#503": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "pvlib#1969": {
+   "noticed_by": "tests",
+   "why": "A Solcast unit-conversion test fails after the fix."
+  },
+  "pvlib#2712": {
+   "noticed_by": "tests",
+   "why": "The latitude/longitude scaling tests fail after the fix."
+  },
+  "pvlib#2930": {
+   "noticed_by": "left out",
+   "why": "The pull request changed only documentation in the code file, so there was no wrong number to see."
+  },
+  "scikit-posthocs#138": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "scikit-posthocs#101": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "scikit-posthocs#99": {
+   "noticed_by": "tool",
+   "why": "Conover p-value with a missing value in the data goes from 0.203 to 0.456. The test compares sorted with unsorted input, and both were wrong together.",
+   "documentation": "The docstring examples of posthoc_conover, posthoc_dunn and posthoc_nemenyi print p-values that change (0.00018 to 0.0012, 0.031 to 0.017, 0.037 to 0.022)."
+  },
+  "scikit-posthocs#98": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "networkx#8879": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "networkx#8880": {
+   "noticed_by": "neither",
+   "why": "The flag was a memory count in test_memory_leak, not the bug."
+  },
+  "photutils#2543": {
+   "noticed_by": "tool",
+   "why": "Isophote harmonics move by up to 55%. All tests pass."
+  },
+  "photutils#2497": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "photutils#2317": {
+   "noticed_by": "tests",
+   "why": "test_gridded_psf_model_eval fails because SourceCatalog.orientation goes from 280 to -80, which the same pull request's changelog also calls wrong. 4 passing tests moved too."
+  },
+  "photutils#2371": {
+   "noticed_by": "neither",
+   "why": "8 tests fail for other reasons (changed names and messages)."
+  },
+  "photutils#2384": {
+   "noticed_by": "neither",
+   "why": "The failing test fails for another reason."
+  },
+  "photutils#2388": {
+   "noticed_by": "neither",
+   "why": "The failing test fails for another reason."
+  },
+  "photutils#2347": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "photutils#2508": {
+   "noticed_by": "tool",
+   "why": "flux_init moves by 2.8% in test_iterative_psf_photometry_mode_new, which passes. The same pull request's changelog admits that initial flux was wrong. The 17 failing tests fail over names, messages and a mock, not a number. Nothing saw the listed star-centre fault."
+  },
+  "photutils#2198": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved.",
+   "documentation": "The segmentation page prints background_centroid: 5.2383 becomes 5.1951 for one source. Its x and y were swapped."
+  },
+  "pygam#404": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved.",
+   "documentation": "The tour page prints a log-likelihood of -2,312,016 before the fix and 44,166 after. By hand, 50,000 samples with variance 0.01 give about 44,182."
+  },
+  "scikit-bio#2618": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "scikit-bio#2572": {
+   "noticed_by": "neither",
+   "why": "12 tests fail because the interface changed.",
+   "documentation": "Not counted: the example stops working because the interface changed, so there is no new number to compare."
+  },
+  "scikit-bio#2509": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "statsmodels#9862": {
+   "noticed_by": "neither",
+   "why": "The failing test fails for another reason."
+  },
+  "statsmodels#9907": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved. The listed fault needs a design with missing combinations, which no test had."
+  },
+  "statsmodels#10171": {
+   "noticed_by": "tests",
+   "why": "Two heteroskedasticity tests fail after the fix."
+  },
+  "statsmodels#9979": {
+   "noticed_by": "tool",
+   "why": "Smoothed disturbances move by 46% to 168% in 7 tests that pass."
+  },
+  "statsmodels#10196": {
+   "noticed_by": "tool",
+   "why": "The covariance of ProcessMLE moves by more than 100% in 3 passing tests. The release notes admit it under the same pull request, next to the listed fault, which nothing saw."
+  },
+  "statsmodels#10177": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "statsmodels#10201": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved."
+  },
+  "xclim#2498": {
+   "noticed_by": "neither",
+   "why": "No test failed and no number moved. The listed fault needs two temperatures in different units, which no test had."
+  },
+  "xclim#2273": {
+   "noticed_by": "tests",
+   "why": "The cooling-degree-days test fails after the fix."
+  },
+  "xclim#2067": {
+   "noticed_by": "tests",
+   "why": "test_allen had the old behaviour written in (0.8 given as a percentage), so it fails after the fix. The plugin also saw 2 passing tests move."
+  },
+  "xclim#1838": {
+   "noticed_by": "tests",
+   "why": "8 tests of wet and dry spells had the old counts written in as the expected answers, so they fail after the fix. Judged from 3 of the 4 runs: one run before the fix hung."
+  }
+ }
+}

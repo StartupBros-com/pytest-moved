@@ -1,0 +1,106 @@
+{
+ "packages": 100,
+ "files_read": 30215,
+ "use_one_for_numbers": [],
+ "use_one_for_plots": [
+  "MetPy",
+  "hist",
+  "hyperspy",
+  "librosa",
+  "networkx"
+ ],
+ "not_it": {
+  "scikit-survival: pytest-regressions": "its own function, called data_regression"
+ },
+ "looked_for": [
+  "pytest-regressions",
+  "pytest-arraydiff",
+  "syrupy",
+  "inline-snapshot",
+  "pytest-regtest",
+  "pytest-snapshot",
+  "snapshottest",
+  "approvaltests",
+  "pytest-golden",
+  "pytest-drift",
+  "pytest-mpl"
+ ],
+ "found": {
+  "networkx": {
+   "pytest-mpl": [
+    ".circleci/config.yml",
+    "networkx/drawing/tests/test_image_comparison_pylab_mpl.py",
+    "pyproject.toml",
+    "requirements/test-extras.txt"
+   ]
+  },
+  "MetPy": {
+   "pytest-mpl": [
+    "ci-dev/test_requirements.txt",
+    "pyproject.toml",
+    "tests/plots/test_cartopy_utils.py",
+    "tests/plots/test_declarative.py",
+    "tests/plots/test_patheffects.py",
+    "tests/plots/test_plot_areas.py",
+    "tests/plots/test_plot_text.py",
+    "tests/plots/test_skewt.py",
+    "tests/plots/test_station_plot.py",
+    "tests/plots/test_util.py",
+    "tests/units/test_units.py"
+   ]
+  },
+  "librosa": {
+   "pytest-mpl": [
+    "librosa/version.py",
+    "pyproject.toml",
+    "tests/test_display.py"
+   ]
+  },
+  "hyperspy": {
+   "pytest-mpl": [
+    "conda_environment_dev.yml",
+    "hyperspy/conftest.py",
+    "hyperspy/tests/drawing/test_markers.py",
+    "hyperspy/tests/drawing/test_mpl_testing_setup.py",
+    "hyperspy/tests/drawing/test_plot_model.py",
+    "hyperspy/tests/drawing/test_plot_model1d.py",
+    "hyperspy/tests/drawing/test_plot_mva.py",
+    "hyperspy/tests/drawing/test_plot_roi_map.py",
+    "hyperspy/tests/drawing/test_plot_roi_widgets.py",
+    "hyperspy/tests/drawing/test_plot_signal.py",
+    "hyperspy/tests/drawing/test_plot_signal1d.py",
+    "hyperspy/tests/drawing/test_plot_signal2d.py",
+    "hyperspy/tests/drawing/test_plot_signal_tools.py",
+    "hyperspy/tests/drawing/test_plot_widgets.py",
+    "hyperspy/tests/drawing/test_texts.py",
+    "pyproject.toml"
+   ]
+  },
+  "hist": {
+   "pytest-mpl": [
+    "pyproject.toml",
+    "tests/test_plot.py"
+   ]
+  },
+  "scikit-survival": {
+   "pytest-regressions": [
+    "tests/test_survival_svm.py"
+   ]
+  }
+ },
+ "known_users_found": {
+  "tesseract-core": [
+   "pytest-regressions"
+  ],
+  "reproject": [
+   "pytest-arraydiff"
+  ],
+  "sail": [
+   "pytest-snapshot",
+   "syrupy"
+  ],
+  "CMIP-GHG": [
+   "pytest-regressions"
+  ]
+ }
+}

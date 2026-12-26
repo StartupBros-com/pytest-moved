@@ -1,0 +1,640 @@
+{
+ "rule": "The 24 packages of the first trial. Every entry in their changelogs and GitHub releases (read December 25, 2026) that says wrong, incorrect, inaccurate, erroneous or miscalculated, names a pull request merged since January 1, 2024 that changes code, and says that a number the package returned was wrong. The first pull request an entry names. Chosen by reading the entries, before any of them was run.",
+ "bugs": [
+  {
+   "package": "pingouin",
+   "repo": "raphaelvallat/pingouin",
+   "pr": 536,
+   "merged": "2026-09-26",
+   "sha": "87fbe65d7a6371ac18d8aa217a25cbd26f357a0b",
+   "code": [
+    "src/pingouin/bayesian.py",
+    "src/pingouin/config.py",
+    "src/pingouin/correlation.py",
+    "src/pingouin/effsize.py",
+    "src/pingouin/equivalence.py",
+    "src/pingouin/multicomp.py",
+    "src/pingouin/nonparametric.py",
+    "src/pingouin/pairwise.py",
+    "src/pingouin/parametric.py",
+    "src/pingouin/power.py",
+    "src/pingouin/regression.py",
+    "src/pingouin/reliability.py",
+    "src/pingouin/utils.py"
+   ],
+   "entry": "- :py:func:`pingouin.pairwise_tests`: when a global rounding option was set, all pairs but the first were rounded before the multiple comparison correction, giving wrong ``p_corr``. More generally, rounding options no longer leak into internal computations in any function. (`PR536 <https://github.com/raphaelvallat/pingouin/pull/536>`_)"
+  },
+  {
+   "package": "pingouin",
+   "repo": "raphaelvallat/pingouin",
+   "pr": 537,
+   "merged": "2026-09-26",
+   "sha": "e42a8b1a9c192abeb0c1731e2c47649a2c8f150b",
+   "code": [
+    "src/pingouin/bayesian.py",
+    "src/pingouin/circular.py",
+    "src/pingouin/config.py",
+    "src/pingouin/contingency.py",
+    "src/pingouin/correlation.py",
+    "src/pingouin/parametric.py",
+    "src/pingouin/plotting.py",
+    "src/pingouin/utils.py"
+   ],
+   "entry": "- :py:func:`pingouin.chi2_independence`: rows with missing values were counted in the sample size (wrong Cramer's V and power), and Yates' correction over-corrected cells close to the expected count. (`PR537 <https://github.com/raphaelvallat/pingouin/pull/537>`_)"
+  },
+  {
+   "package": "pingouin",
+   "repo": "raphaelvallat/pingouin",
+   "pr": 529,
+   "merged": "2026-09-26",
+   "sha": "d2255eb22449020c67fbee52c3a5a9ff133c22a2",
+   "code": [
+    "src/pingouin/parametric.py"
+   ],
+   "entry": "- :py:func:`pingouin.welch_anova` did not drop missing values (slightly wrong ``np2``), and :py:func:`pingouin.homoscedasticity` returned NaN when a sample had missing values. (`PR529 <https://github.com/raphaelvallat/pingouin/pull/529>`_, `PR531 <https://github.com/raphaelvallat/pingouin/pull/531>`_)"
+  },
+  {
+   "package": "pingouin",
+   "repo": "raphaelvallat/pingouin",
+   "pr": 510,
+   "merged": "2026-03-28",
+   "sha": "530e7239391c899f4bcb10a3810e58666ca5e0b8",
+   "code": [
+    "src/pingouin/correlation.py"
+   ],
+   "entry": "- :py:func:`pingouin.partial_corr` and :py:func:`pingouin.pcorr`: fixed numerical instability that could return wildly incorrect results when input variables differed by many orders of magnitude (e.g. 1e-4 vs 1e4). The fix standardizes the data before computing the covariance matrix, which is mathematically equivalent but numerically stable. (`PR510 <https://github.com/raphaelvallat/pingouin/pull/510>`_)"
+  },
+  {
+   "package": "pingouin",
+   "repo": "raphaelvallat/pingouin",
+   "pr": 503,
+   "merged": "2026-03-14",
+   "sha": "dbd48ac8d314dd03a7a100dcb328194c5c1afc10",
+   "code": [
+    "src/pingouin/bayesian.py"
+   ],
+   "entry": "- :py:func:`pingouin.bayesfactor_pearson`: fixed catastrophic float64 cancellation in one-sided tests for strongly negative ``r`` values, which previously returned arbitrarily large incorrect Bayes Factors. (`PR503 <https://github.com/raphaelvallat/pingouin/pull/503>`_)"
+  },
+  {
+   "package": "pvlib",
+   "repo": "pvlib/pvlib-python",
+   "pr": 1969,
+   "merged": "2024-03-11",
+   "sha": "3c7b5dae782a00012b0855fef5519c52faefe400",
+   "code": [
+    "pvlib/iotools/__init__.py",
+    "pvlib/iotools/solargis.py",
+    "pvlib/iotools/solcast.py"
+   ],
+   "entry": "* Fixed incorrect unit conversion of precipitable water used for the Solcast iotools functions. (:pull:`1969`)"
+  },
+  {
+   "package": "pvlib",
+   "repo": "pvlib/pvlib-python",
+   "pr": 2712,
+   "merged": "2026-03-17",
+   "sha": "3ad5a9e526967dddb94cc3f240fa141e363d7d78",
+   "code": [
+    "pvlib/scaling.py"
+   ],
+   "entry": "* Fix a bug in :py:func:`pvlib.scaling.latlon_to_xy` where latitude scaling was incorrectly applied to both latitude and longitude components. (:issue:`2614`, :pull:`2712`)"
+  },
+  {
+   "package": "pvlib",
+   "repo": "pvlib/pvlib-python",
+   "pr": 2930,
+   "merged": "2026-11-03",
+   "sha": "c5de586d73bbb8875a4e87468894e7b34871a575",
+   "code": [
+    "pvlib/bifacial/loss_models.py"
+   ],
+   "entry": "* Fix :py:func:`pvlib.bifacial.power_mismatch_deline` incorrect derivation of total RMAD from rear RMAD. (:issue:`2929`, :pull:`2930`)"
+  },
+  {
+   "package": "scikit-posthocs",
+   "repo": "maximtrp/scikit-posthocs",
+   "pr": 138,
+   "merged": "2026-12-19",
+   "sha": "e8c8fdbb8366a23435882ba9bb8d4bd2f8188e35",
+   "code": [
+    "scikit_posthocs/_omnibus.py"
+   ],
+   "entry": "- **`test_osrt(alternative=\"less\")`** no longer gives wrong results for unsigned integers, by @israelcervantes31416 in #138"
+  },
+  {
+   "package": "scikit-posthocs",
+   "repo": "maximtrp/scikit-posthocs",
+   "pr": 101,
+   "merged": "2026-09-19",
+   "sha": "58f0ddfaddf8973c6dcc0471670667c290b1ef74",
+   "code": [
+    "scikit_posthocs/_outliers.py"
+   ],
+   "entry": "* Fix outliers_gesd mask pointing at the wrong observations by @Aryan-Kochhar in https://github.com/maximtrp/scikit-posthocs/pull/101"
+  },
+  {
+   "package": "scikit-posthocs",
+   "repo": "maximtrp/scikit-posthocs",
+   "pr": 99,
+   "merged": "2026-09-09",
+   "sha": "58bd852128f2dfac6e95e4695d0e1b7974b248f2",
+   "code": [
+    "scikit_posthocs/_posthocs.py"
+   ],
+   "entry": "- Fixed incorrect statistics and p-values when inputs contain missing values or group labels. Missing rows are now excluded before ranking, sample-size, variance, and degrees-of-freedom calculations in Dunn, Conover, Nemenyi, LSD, SNK, Duncan, van der Waerden, NPM, Mack-Wolfe, OSRT, and Jonckheere tests. See #99."
+  },
+  {
+   "package": "scikit-posthocs",
+   "repo": "maximtrp/scikit-posthocs",
+   "pr": 98,
+   "merged": "2026-09-09",
+   "sha": "30365ad96834feefbd17d11e1410bd27328cc778",
+   "code": [
+    "scikit_posthocs/_posthocs.py"
+   ],
+   "entry": "- Fixed `posthoc_wilcoxon(sort=True)` reordering values within groups and comparing the wrong observation pairs. Sorting now changes only group order and preserves pair alignment. See #98."
+  },
+  {
+   "package": "networkx",
+   "repo": "networkx/networkx",
+   "pr": 8879,
+   "merged": "2026-08-29",
+   "sha": "73cb92bbaed12828848f2609340442119e7e0fe8",
+   "code": [
+    "networkx/algorithms/centrality/group.py"
+   ],
+   "entry": "- BUG: group betweenness gives incorrect values for undirected connected graph (`#8879 <https://github.com/networkx/networkx/pull/8879>`_)."
+  },
+  {
+   "package": "networkx",
+   "repo": "networkx/networkx",
+   "pr": 8880,
+   "merged": "2026-08-30",
+   "sha": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+   "code": [
+    "networkx/algorithms/centrality/group.py"
+   ],
+   "entry": "- BUG: Group betweenness centrality counts paths incorrectly for directed but not strongly connected (`#8880 <https://github.com/networkx/networkx/pull/8880>`_)."
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2543,
+   "merged": "2026-11-16",
+   "sha": "a2677891cf60e654d00efe0f307e0966fe8c1803",
+   "code": [
+    "photutils/isophote/integrator.py"
+   ],
+   "entry": "- Fixed the sampling of the isophotes. The ``'bilinear'`` mode extrapolated the values before the first pixel center, and the ``'nearest_neighbor'`` mode sampled the wrong pixel for half of the points, which offset the fitted centers by about half a pixel, and skipped the last image row and column. Both modes sampled the start of the elliptical path twice and now cover the full ellipse once. The ``'mean'`` and ``'median'`` modes now have the correct sector areas near polar angles of 0 and pi, al"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2497,
+   "merged": "2026-10-12",
+   "sha": "c808fb590528042dbaa97768ab1351efd20108c0",
+   "code": [
+    "photutils/geometry/core.pyx"
+   ],
+   "entry": "- Fixed the ``exact`` method of ``EllipticalAperture`` and ``EllipticalAnnulus`` (and their sky variants) returning incorrect overlap fractions, including values greater than 1, when a pixel edge is tangent to the ellipse or a pixel corner lies exactly on it. [#2497]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2317,
+   "merged": "2026-07-13",
+   "sha": "f473b80cba7e7c3af355e9e0ae9e0924d74d99de",
+   "code": [
+    "photutils/aperture/stats.py",
+    "photutils/detection/core.py",
+    "photutils/detection/irafstarfinder.py",
+    "photutils/detection/starfinder.py",
+    "photutils/segmentation/catalog.py"
+   ],
+   "entry": "- Fixed ``DAOStarFinder`` and ``IRAFStarFinder`` ``orientation`` output to return a value in the range (-90, 90] degrees instead of incorrectly wrapping it to [0, 360) degrees (which only ever produced values in the disjoint ranges [0, 90] and (270, 360)). This also makes it consistent with ``ApertureStats.orientation`` and ``SourceCatalog.orientation``. [#2317]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2371,
+   "merged": "2026-08-17",
+   "sha": "4a182610e56b436359aea9711c8f145803831d72",
+   "code": [
+    "photutils/profiles/core.py",
+    "photutils/profiles/curve_of_growth.py",
+    "photutils/profiles/radial_profile.py"
+   ],
+   "entry": "- Fixed ``RadialProfile.data_profile`` so that its values are always consistent with the current profile normalization. Previously, if ``normalize`` was called before ``data_profile`` was first accessed, the raw (unnormalized) values were returned, and a subsequent ``unnormalize`` call then incorrectly multiplied those raw values by the normalization. [#2371]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2384,
+   "merged": "2026-08-18",
+   "sha": "533dc94eda1a8fd2df6c555cd05ecabab954e805",
+   "code": [
+    "photutils/psf/_components.py"
+   ],
+   "entry": "- Fixed a bug where grouped fits could silently reuse a stale cached flat-model class when multiple PSF models of the same class (e.g., two different ``ImagePSF`` models) were used, producing incorrect photometry. The flat-model class cache is now stored per fitter instance. [#2384]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2388,
+   "merged": "2026-08-19",
+   "sha": "4f4d3cb865438214d5ce8cd65ee9562d537b2d5b",
+   "code": [
+    "photutils/psf/functional_models.py",
+    "photutils/psf/gridded_models.py",
+    "photutils/psf/image_models.py",
+    "photutils/psf/model_io.py",
+    "photutils/psf/model_plotting.py"
+   ],
+   "entry": "- Fixed a bug where the ``GaussianPSF`` and ``GaussianPRF`` bounding boxes treated a float ``theta`` value (in degrees) as radians, producing incorrect bounding-box extents for rotated models. [#2388]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2347,
+   "merged": "2026-08-07",
+   "sha": "1c45ce5715d7b88720aaed96bacb770b7fe2605e",
+   "code": [
+    "photutils/converters/image_models.py",
+    "photutils/psf/functional_models.py",
+    "photutils/psf/gridded_models.py",
+    "photutils/psf/groupers.py",
+    "photutils/psf/image_models.py",
+    "photutils/psf/model_io.py",
+    "photutils/psf/model_plotting.py"
+   ],
+   "entry": "- Fixed ``webbpsf_reader`` to swap the ``DET_YX{i}`` FITS header values when defining ``grid_xypos``. The reference ePSFs were previously swapped to the wrong detector positions for any grid whose x and y positions differ. [#2347]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2508,
+   "merged": "2026-10-12",
+   "sha": "1a73a913a6bfab1776b0b4ba67a1af5c0676a781",
+   "code": [
+    "photutils/psf/_components.py",
+    "photutils/psf/epsf_stars.py",
+    "photutils/psf/iterative.py",
+    "photutils/psf/model_io.py",
+    "photutils/psf/photometry.py",
+    "photutils/psf/utils.py",
+    "photutils/psf_matching/utils.py"
+   ],
+   "entry": "- Fixed ``LinkedEPSFStar.constrain_centers`` computing wrong star centers for a WCS whose latitude axis comes first (e.g., ``CTYPE1 = 'DEC--TAN'``). [#2508]"
+  },
+  {
+   "package": "photutils",
+   "repo": "astropy/photutils",
+   "pr": 2198,
+   "merged": "2026-03-02",
+   "sha": "2769ec31a6fb2f336758779cf63f2b751861cb6b",
+   "code": [
+    "photutils/segmentation/catalog.py",
+    "photutils/segmentation/core.py",
+    "photutils/segmentation/deblend.py",
+    "photutils/segmentation/detect.py",
+    "photutils/segmentation/finder.py",
+    "photutils/segmentation/utils.py"
+   ],
+   "entry": "- Fixed a bug in ``SourceCatalog`` where the (x, y) coordinates were swapped in the ``map_coordinates`` call used to interpolate the background at source centroids, causing ``background_centroid`` to return incorrect values. [#2198]"
+  },
+  {
+   "package": "pygam",
+   "repo": "dswah/pyGAM",
+   "pr": 404,
+   "merged": "2025-11-27",
+   "sha": "adfe850d7dfc9c57fb0d707569e5fa0127bc1480",
+   "code": [
+    "pygam/distributions.py",
+    "pygam/pygam.py"
+   ],
+   "entry": "- [BUG] fix incorrect scale parameter in Distribution by @dswah in https://github.com/dswah/pyGAM/pull/404"
+  },
+  {
+   "package": "scikit-bio",
+   "repo": "scikit-bio/scikit-bio",
+   "pr": 2618,
+   "merged": "2026-10-06",
+   "sha": "9a036cdf707c36246235ca051efb4cc52b405edd",
+   "code": [
+    "setup.py",
+    "skbio/tree/bp/_ba.pyx",
+    "skbio/tree/bp/_bitarray/bit_array.c",
+    "skbio/tree/bp/_bp.py",
+    "skbio/tree/bp/_bp.pyx",
+    "skbio/tree/bp/_bp_cy.pyx",
+    "skbio/tree/bp/_bp_io.pyx",
+    "skbio/tree/bp/_bp_numba.py"
+   ],
+   "entry": "* Fixed `BPTree.lca` returning wrong answers. With `i > j` it could return the wrong node, even for opening parentheses; given a node's closing parenthesis it could return a closing parenthesis rather than a node; and `lca(i, i)` returned the parent of a tip, reading past the end of the topology array for the root's closing parenthesis. Either parenthesis of a node now names it, the order of the two arguments does not matter, and a node is its own lowest common ancestor ([#2618](https://github.c"
+  },
+  {
+   "package": "scikit-bio",
+   "repo": "scikit-bio/scikit-bio",
+   "pr": 2572,
+   "merged": "2026-09-07",
+   "sha": "86678a684fb455f038cfba38dd42b79d38fb8d6c",
+   "code": [
+    "skbio/stats/composition/__init__.py",
+    "skbio/stats/composition/_ancom.py",
+    "skbio/stats/composition/_ancombc.py",
+    "skbio/stats/composition/_dirmult.py",
+    "skbio/stats/composition/_utils.py"
+   ],
+   "entry": "* Fixed `ancombc` producing inaccurate global test results. The global test is now available through `ANCOMBCResult.global_test()` (see below) ([#2572](https://github.com/scikit-bio/scikit-bio/pull/2572))."
+  },
+  {
+   "package": "scikit-bio",
+   "repo": "scikit-bio/scikit-bio",
+   "pr": 2509,
+   "merged": "2026-07-26",
+   "sha": "47773071ad9a9c3ebea558b803b27cd80cd7cda6",
+   "code": [
+    "skbio/stats/distance/_permanova.py"
+   ],
+   "entry": "* Fixed inaccurate pseudo-F statistics from `permanova` on float32 distance matrices ([#2509](https://github.com/scikit-bio/scikit-bio/pull/2509))."
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 9862,
+   "merged": "2026-06-26",
+   "sha": "303b0033ab295c2264b1168bd1c6d2b4abaad7af",
+   "code": [
+    "statsmodels/genmod/families/varfuncs.py"
+   ],
+   "entry": "- ``families.Binomial.deriv()`` was missing a division by ``n`` and returned an incorrect value; it now correctly returns ``1 - 2 * mu / n``. :pr:`9862`"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 9907,
+   "merged": "2026-08-11",
+   "sha": "3d94a596f5ae2f9e0f13f96d18534d9bbdb08822",
+   "code": [
+    "statsmodels/base/model.py"
+   ],
+   "entry": "- ``wald_test_terms`` reported the raw number of constraint rows as ``df_constraint``, rather than the rank-adjusted degrees of freedom that ``wald_test`` itself already computes; this was wrong for rank-deficient models (e.g. incomplete factorial designs). :pr:`9907`"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 10171,
+   "merged": "2026-08-23",
+   "sha": "24e2337391451a6c264a9355fbde1c2514ac27d4",
+   "code": [
+    "statsmodels/tsa/exponential_smoothing/base.py",
+    "statsmodels/tsa/stattools/_stattools.py"
+   ],
+   "entry": "- ``breakvar_heteroskedasticity_test`` (and the state space/ETS ``test_heteroskedasticity`` methods built on it) referred the ratio of two sums of squares directly to ``F(numer_dof, denom_dof)``; that ratio is only ``F``-distributed after rescaling by ``denom_dof / numer_dof``, so p-values were wrong whenever missing observations left the two subsets with different numbers of usable residuals. Balanced samples were unaffected. :pr:`10171`"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 9979,
+   "merged": "2026-08-24",
+   "sha": "a149402577e87dd23be27737b53123ab7d02d6d8",
+   "code": [
+    "statsmodels/tsa/statespace/kalman_smoother.py"
+   ],
+   "entry": "- The state space univariate filter/smoother (used for exact diffuse initialization, and as the automatic fallback whenever the multivariate filter hits a singular forecast-error covariance) computed the smoothed measurement disturbance in a whitened basis and never transformed it back, so ``smoothed_measurement_disturbance`` was wrong by an observation-dependent factor for any model that exercised this code path -- off by as much as 124 in one of the affected test cases. The corresponding distu"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 10196,
+   "merged": "2026-08-25",
+   "sha": "b9df412a088a775413cfcae5a4d50d13bb224161",
+   "code": [
+    "statsmodels/regression/linear_model.py",
+    "statsmodels/regression/process_regression.py"
+   ],
+   "entry": "- ``GLS.hessian_factor`` returned incorrect values for both non-scalar ``sigma`` cases: for a 1-d (heteroskedastic-weights) ``sigma`` it returned the whitening factor ``1 / sqrt(sigma)`` instead of the Hessian weight ``1 / sigma`` (:pr:`10196`), and for a full 2-d (non-diagonal) ``sigma`` its output does not correspond to the actual Hessian at all; rather than continue to return a plausible-looking but wrong answer, the 2-d case now raises ``NotImplementedError`` (:pr:`10203`, see *Breaking Chan"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 10177,
+   "merged": "2026-08-24",
+   "sha": "de5d2ccf61c780e8b28aa8cab4dfec0ef7d22b66",
+   "code": [
+    "statsmodels/gam/smooth_basis.py"
+   ],
+   "entry": "- Correct the knot-centering computation in ``get_knots_bsplines`` for splines with few interior knots, where it previously produced incorrect (non-equally-spaced) knots or raised. :pr:`10177`"
+  },
+  {
+   "package": "statsmodels",
+   "repo": "statsmodels/statsmodels",
+   "pr": 10201,
+   "merged": "2026-08-25",
+   "sha": "af1dff6b163e7eb5d58fff616ee42d307ea780cc",
+   "code": [
+    "statsmodels/tsa/arima_process.py",
+    "statsmodels/tsa/filters/filtertools.py"
+   ],
+   "entry": "- ``miso_lfilter`` selected the wrong output column for any number of input variables other than 2 or 3 (an ``IndexError`` for 1 variable, silently wrong output with no error for 4 or more). :pr:`10201`"
+  },
+  {
+   "package": "xclim",
+   "repo": "Ouranosinc/xclim",
+   "pr": 2498,
+   "merged": "2026-12-18",
+   "sha": "61b5b8b5a6769aee40ff6eec35ce0c9c6372f3a6",
+   "code": [
+    "src/xclim/compute/_threshold.py"
+   ],
+   "entry": "* ``xclim.compute.heating_degree_days_approximation`` now converts the threshold to the units of ``tas`` instead of ``tasmax``, which gave wrong results when ``tasmax`` and ``tas`` had different units. (:pull:`2498`)."
+  },
+  {
+   "package": "xclim",
+   "repo": "Ouranosinc/xclim",
+   "pr": 2273,
+   "merged": "2025-11-14",
+   "sha": "ca49462e3baac5ce7189c8a489c44c786a3e9e5b",
+   "code": [
+    "src/xclim/indices/_threshold.py"
+   ],
+   "entry": "* One of the conditions in ``xclim.atmos.cooling_degree_days_approximation`` had an erroneous computation and has been fixed: ``(tasmax - tasmin)/4`` is replaced by ``(tasmax - thresh)/4``. (:issue:`2272`, :pull:`2273`)."
+  },
+  {
+   "package": "xclim",
+   "repo": "Ouranosinc/xclim",
+   "pr": 2067,
+   "merged": "2025-02-06",
+   "sha": "9845b7fbd40754c819e6038da5b201048e9418cc",
+   "code": [
+    "src/xclim/indices/_conversion.py"
+   ],
+   "entry": "* Fixed a bug where ``xclim.indicators.atmos.potential_evapotranspiration`` would return wrong results when `hurs` was provided in `%` (:pull:`2067`)."
+  },
+  {
+   "package": "xclim",
+   "repo": "Ouranosinc/xclim",
+   "pr": 1838,
+   "merged": "2024-07-26",
+   "sha": "b053b266294882d8a55529868b13c2009ce49900",
+   "code": [
+    "xclim/indices/_threshold.py",
+    "xclim/indices/generic.py",
+    "xclim/indices/run_length.py"
+   ],
+   "entry": "* Addressed a bug found in ``wet_spell_*`` indicators that was contributing to erroneous results. A new generic spell length statistic function (``xclim.indices.generic.spell_length_statistics``) is now used in wet and dry spells indicators. (:issue:`1834`, :pull:`1838`)."
+  }
+ ],
+ "left_out": [
+  {
+   "package": "pingouin",
+   "pr": 534,
+   "entry": "- :py:func:`pingouin.convert_effsize` and :py:func:`pingouin.compute_effsize_from_t` now raise a ``ValueError`` for ``'cohen_dz'`` and ``'cles'``, which previously returned incorrect values. (`PR534 <https://github.com/raphaelvallat/pingouin/pull/534>`_)"
+  },
+  {
+   "package": "pvlib",
+   "pr": 2841,
+   "entry": "* Fix incorrect column naming when parsing data from logical record 0500 using :py:func:`~pvlib.iotools.read_bsrn` or :py:func:`~pvlib.iotools.get_bsrn`. (:issue:`2835`, :pull:`2841`)"
+  },
+  {
+   "package": "pvlib",
+   "pr": 2887,
+   "entry": "* Fix the :py:func:`pvlib.spa.solar_position` docstring, which listed outputs ``elevation`` and ``apparent_elevation`` in the wrong order. (:issue:`2886`, :pull:`2887`)"
+  },
+  {
+   "package": "networkx",
+   "pr": 8277,
+   "entry": "- DOC: fix wrong reference in ``leiden`` docs (`#8277 <https://github.com/networkx/networkx/pull/8277>`_)."
+  },
+  {
+   "package": "networkx",
+   "pr": 8609,
+   "entry": "- Fixed incorrect description of modularity formula for directed graphs (`#8609 <https://github.com/networkx/networkx/pull/8609>`_)."
+  },
+  {
+   "package": "photutils",
+   "pr": 2553,
+   "entry": "- Fixed ``IsophoteList.to_table``, which raised an ``AttributeError`` for ``'main'`` or ``'all'`` in a list of column names (it now raises a ``ValueError``), rejected the column names of renamed properties, and emitted a deprecation warning for each isophote at the wrong location. The deprecated ``grad_rerror`` column name, which was removed by mistake in version 3.1.0, works again (with a deprecation warning) until version 4.0. [#2553, #2564]"
+  },
+  {
+   "package": "photutils",
+   "pr": 2616,
+   "entry": "- Fixed ``extract_stars`` using a nonboolean ``NDData`` mask as an index array, which masked the wrong cutout pixels (e.g., the first two rows of each cutout for an integer mask of zeros and ones). A nonboolean ``NDData`` mask now raises a ``TypeError``. [#2616]"
+  },
+  {
+   "package": "photutils",
+   "pr": 2617,
+   "entry": "- The ``kron_params`` and ``adaptive_max_shift`` and ``adaptive_max_moment`` inputs of ``SourceCatalog``, the ``radius`` input of ``SourceCatalog.circular_photometry``, the ``fraction`` input of ``SourceCatalog.flux_radius``, the ``scale`` input of ``SourceCatalog.make_adaptive_apertures``, the ``fwhm`` input of ``make_2dgaussian_kernel``, the ``n_sigma`` input of ``detect_threshold``, and the ``contrast`` input of ``deblend_sources`` and ``SourceFinder`` now raise a ``ValueError`` if they are N"
+  },
+  {
+   "package": "photutils",
+   "pr": 2363,
+   "entry": "- ``Background2D`` now raises a clear ``TypeError`` if the input ``mask`` or ``coverage_mask`` is not a boolean array. Previously, a nonboolean ``coverage_mask`` raised a cryptic ``IndexError`` (or could silently select the wrong pixels) when the background map was computed. [#2363]"
+  },
+  {
+   "package": "photutils",
+   "pr": 2503,
+   "entry": "- Fixed ``SourceCatalog.select_label`` and ``select_labels`` returning the wrong source or raising an ``IndexError`` for a label that is in the segmentation image but not in a sliced catalog. A ``ValueError`` is now raised. [#2503]"
+  },
+  {
+   "package": "photutils",
+   "pr": 2089,
+   "entry": "- Fixed a bug in ``EPSFBuilder`` where the output PSF would have the wrong shape if the input ``stars`` were nonsquare cutouts. [#2089, #2092]"
+  },
+  {
+   "package": "pastas",
+   "pr": 1126,
+   "entry": "* Fix fit report incorrectly showing Weights=Yes when no weights are set by @Copilot in https://github.com/pastas/pastas/pull/1126"
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2620,
+   "entry": "* Fixed `GrammaredSequence` subclasses with extended alphabets incorrectly inheriting cached character masks from their parent class ([#2620](https://github.com/scikit-bio/scikit-bio/pull/2620))."
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2621,
+   "entry": "* Corrected an inaccurate statement in the documentation of `Protein`, which should have 22 definite characters (including 'O' and 'U') instead of 20 ([#2621](https://github.com/scikit-bio/scikit-bio/pull/2621))."
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2635,
+   "entry": "* Fixed `BPTree`'s backward search of its index never finding position 0 when searching from position 1. No navigation method asked for that result, so none returned a wrong node ([#2635](https://github.com/scikit-bio/scikit-bio/pull/2635))."
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2634,
+   "entry": "* Fixed `BPTree`'s Newick reader overflowing its buffer, or crashing, on valid trees with tips that have no label (e.g. `(,);`), and assigning the labels after such a tip to the wrong nodes (e.g. `(,b);` named the first tip `b`). A double quote (`\"`) is now an ordinary character, as in the `TreeNode` reader, rather than a quote that could crash the reader, and input that is not a single tree, such as unbalanced parentheses or quotes, raises an error ([#2634](https://github.com/scikit-bio/scikit-"
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2577,
+   "entry": "* Fixed gzip readers incorrectly opening read/write file objects in write mode on Python 3.15. Thanks to Maximiliano Curia, Andreas Tille and @ChristaCode ([#2577](https://github.com/scikit-bio/scikit-bio/pull/2577))."
+  },
+  {
+   "package": "scikit-bio",
+   "pr": 2226,
+   "entry": "* Fixed an inaccurate statement in the documentation of `SubstitutionMatrix.is_ascii`. This attribute is True when all characters in the alphabet are ASCII codes (0 to 127), not extended ASCII codes (0 to 255) ([#2226](https://github.com/scikit-bio/scikit-bio/pull/2226))."
+  },
+  {
+   "package": "statsmodels",
+   "pr": 10184,
+   "entry": "- ``LikelihoodModel.fit(method=\"newton\")`` used the opposite sign convention from every other optimizer for its internal score/Hessian closures. This made no difference to the Newton step itself, but it meant the ``ridge_factor`` Hessian regularization (used to stabilize the solve when the Hessian is poorly conditioned) was applied with the wrong sign -- shrinking the regularized Hessian's magnitude instead of increasing it, the opposite of what regularization is supposed to do. This is most con"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 9396,
+   "entry": "- Remove an incorrect ``method`` assignment in GLM's ``summary2``. :pr:`9396`"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 9729,
+   "entry": "- Fix an incorrect length comparison in endpoint transformation logic. :pr:`9729`"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 9838,
+   "entry": "- Fix incorrect parameter names in ``deconvolve``, ``powerdiscrepancy``, and ``VECMResults.predict`` docstrings, and fix formula rendering in ``powerdiscrepancy``. :pr:`9838`, :pr:`9839`"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 10104,
+   "entry": "- Fix incorrect parameter types recorded in the regression docstrings. :pr:`10104`"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 7568,
+   "entry": "- :pr:`7568`: MAINT: Fix incorrect submodule name (statsmodels.family -> sm.families)"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 9838,
+   "entry": "- :pr:`9838`: DOC: fix incorrect parameter names in deconvolve, powerdiscrepancy and VECMResults.predict docstrings"
+  },
+  {
+   "package": "statsmodels",
+   "pr": 10203,
+   "entry": "- :pr:`10203`: BUG: Return NotImplementedError rather than wrong result in GLS.hessian_factor"
+  },
+  {
+   "package": "hyperspy",
+   "pr": 3410,
+   "entry": "- Fixes :meth:`~.axes.BaseDataAxis.convert_to_uniform_axis`, which was incorrectly raising an ``AttributeError`` when used on :class:`~.axes.FunctionalDataAxis`. (`#3410 <https://github.com/hyperspy/hyperspy/issues/3410>`_)"
+  },
+  {
+   "package": "hyperspy",
+   "pr": 3319,
+   "entry": "- Fix incorrect position of ``Texts`` marker when using mathtext. (`#3319 <https://github.com/hyperspy/hyperspy/issues/3319>`_)"
+  },
+  {
+   "package": "xclim",
+   "pr": 1721,
+   "entry": "* The codebase has been adjusted to address several (~400) `mypy`-related errors attributable to inaccurate function call signatures and variable name shadowing. (:issue:`1719`, :pull:`1721`)."
+  },
+  {
+   "package": "xclim",
+   "pr": 1554,
+   "entry": "* Fixed wrong `window` attributes in ``xclim.indices.standardized_precipitation_index``, ``xclim.indices.standardized_precipitation_evapotranspiration_index``. (:issue:`1552`, :pull:`1554`)."
+  }
+ ]
+}

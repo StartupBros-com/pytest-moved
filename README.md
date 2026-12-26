@@ -100,7 +100,7 @@ Tolerances play no part, so loosening one can't hide a change. (If someone chang
 
 The [first trial](pilot/) covers 24 research packages, 38,920 tests and 236,971 comparisons. It was made with an earlier version of this tool, which measured each move against the largest number in the comparison. The scripts, the results and what didn't work are all there.
 
-This version then ran on 100 research packages. Each stayed at its last release before September 2025, and only the libraries under it moved on to December 2026:
+This version then ran on 100 research packages ([see them all](https://startupbros-com.github.io/pytest-moved/), and [the data and scripts behind every number](evidence/)). Each stayed at its last release before September 2025, and only the libraries under it moved on to December 2026:
 
 - 202,761 tests pass before and after, and hold 901,475 comparisons.
 - 68 of those tests hold a number that moved by more than 0.1%, in 17 packages.

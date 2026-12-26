@@ -1,0 +1,635 @@
+{
+ "lifelines": {
+  "lifelines/tests/test_estimation.py::TestCoxTimeVaryingFitter::test_penalizer_can_be_an_array_and_check_it_behaves_as_expected": {
+   "kind": "wrong",
+   "what": "With pandas 3 the penalties go to the wrong columns, so the coefficients are wrong.",
+   "link": "https://github.com/CamDavidsonPilon/lifelines/pull/1684#issuecomment-8058734226"
+  },
+  "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_swapping_order_of_columns_in_a_df_is_okay": {
+   "kind": "wrong",
+   "what": "Predicted medians. They were wrong for 5 of 432 people before and still are for 3: lifelines searches a curve that goes back up as if it only fell, and numpy now searches in another way.",
+   "link": "https://github.com/CamDavidsonPilon/lifelines/issues/1766"
+  },
+  "lifelines/tests/test_estimation.py::TestAalenAdditiveFitter::test_aalen_additive_median_predictions_split_data": {
+   "kind": "unclear",
+   "what": "Also built on predicted medians from Aalen's model. Probably the same cause, not checked yet.",
+   "link": "https://github.com/CamDavidsonPilon/lifelines/issues/1766"
+  }
+ },
+ "pastas": {
+  "tests/test_model.py::TestModelExportImport::test_copy": {
+   "kind": "wrong",
+   "what": "The standard error of a fitted parameter collapses from 28.7 to 0.001 while the fit stays the same.",
+   "link": "https://github.com/pastas/pastas/issues/1420"
+  },
+  "tests/test_model.py::TestModelExportImport::test_to_file_and_load": {
+   "kind": "wrong",
+   "what": "The standard error of a fitted parameter collapses from 28.7 to 0.001 while the fit stays the same.",
+   "link": "https://github.com/pastas/pastas/issues/1420"
+  }
+ },
+ "photutils": {
+  "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_new": {
+   "kind": "real",
+   "what": "astropy 8.0.2 fixed the step size of its fitter, so fitted fluxes and their errors shift slightly (0.9% at most). The new ones may well be better."
+  },
+  "psf/tests/test_photometry.py::test_psf_photometry": {
+   "kind": "real",
+   "what": "astropy 8.0.2 fixed the step size of its fitter, so fitted fluxes and their errors shift slightly (0.9% at most). The new ones may well be better."
+  },
+  "psf/tests/test_model_helpers.py::test_make_psf_model[kwargs3-tols3]": {
+   "kind": "not a result",
+   "what": "Rounding: how far a fit lands from the exact answer, about a millionth of a pixel."
+  },
+  "psf/tests/test_photometry.py::test_iterative_psf_photometry_mode_all": {
+   "kind": "not a result",
+   "what": "Rounding: a position that should be zero, off by less than a millionth of a pixel."
+  },
+  "aperture/tests/test_stats.py::TestSourceCatalogAgreement::test_fully_masked_source": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "aperture/tests/test_stats.py::TestSourceCatalogAgreement::test_negative_data_zeroing": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "aperture/tests/test_stats.py::TestSourceCatalogAgreement::test_non_negative_data": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "segmentation/tests/test_catalog.py::test_sky_centroid_err_covariance": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs.py::TestPixelToSkyCovariance::test_matches_spherical_offsets[0.0-flipped_wcs]": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs.py::TestPixelToSkyCovariance::test_matches_spherical_offsets[0.0-sip_wcs]": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs.py::TestPixelToSkyCovariance::test_matches_spherical_offsets[0.0-swapped_wcs]": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs_helpers.py::TestJacobianEvaluation::test_pixel_to_sky_helpers_single_call[svd_scales]": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs_helpers.py::TestJacobianEvaluation::test_world_axis_order": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs_helpers.py::TestSVDScales::test_pixel_to_sky_simple_isotropic": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "utils/tests/test_wcs_helpers.py::TestSVDScales::test_sky_to_pixel_simple_isotropic": {
+   "kind": "not a result",
+   "what": "The direction of something round, or a term that should be 0. Astropy 8.1 differs in the last digit, and that decides the angle of a single pixel or of a map with square pixels. Every source with a longer side keeps its angle."
+  },
+  "aperture/tests/test_stats.py::TestInputDtypes::test_float32_inputs_not_copied": {
+   "kind": "not a result",
+   "what": "How much memory was used."
+  }
+ },
+ "seaborn": {
+  "tests/_core/test_scales.py::TestContinuous::test_log_tick_default": {
+   "kind": "real",
+   "what": "matplotlib 3.11 puts fewer ticks outside a log axis: 6 instead of 8."
+  },
+  "tests/_core/test_plot.py::TestThemeConfig::test_html_repr": {
+   "kind": "not a result",
+   "what": "Counts the rows of a table of settings. matplotlib has more settings now."
+  },
+  "tests/test_axisgrid.py::TestJointGrid::test_space": {
+   "kind": "unclear",
+   "what": "The height of a plot changes by 0.2%. Cause not traced."
+  },
+  "tests/test_rcmod.py::TestAxesStyle::test_reset_defaults": {
+   "kind": "not a result",
+   "what": "The test loops over matplotlib's settings. The newer version has more of them, so different settings were compared. A flaw in how the tool matches long loops."
+  },
+  "tests/test_rcmod.py::TestAxesStyle::test_reset_orig": {
+   "kind": "not a result",
+   "what": "The test loops over matplotlib's settings. The newer version has more of them, so different settings were compared. A flaw in how the tool matches long loops."
+  },
+  "tests/test_rcmod.py::TestAxesStyle::test_set_is_alias": {
+   "kind": "not a result",
+   "what": "The test loops over matplotlib's settings. The newer version has more of them, so different settings were compared. A flaw in how the tool matches long loops."
+  }
+ },
+ "skops": {
+  "skops/io/tests/test_persist.py::test_can_persist_fitted[QuantileTransformer()]": {
+   "kind": "real",
+   "what": "scikit-learn 1.10 computes quantiles in another way. Announced in its release notes."
+  },
+  "skops/io/tests/test_persist.py::test_can_persist_fitted[SGDOneClassSVM(max_iter=5)]": {
+   "kind": "real",
+   "what": "scikit-learn 1.8 and 1.9 fixed this model's stopping rule and its penalty. Announced in the release notes."
+  },
+  "skops/io/tests/test_persist.py::test_can_persist_fitted[RidgeClassifierCV()]": {
+   "kind": "not a result",
+   "what": "The model's results are the same. scikit-learn stores one more thing on it, so different fields were compared. A flaw in how the tool matches loops."
+  },
+  "skops/io/tests/test_persist.py::test_can_persist_fitted[GridSearchCV(estimator=LogisticRegression(random_state=0,solver='liblinear'),param_grid={'C':[1,2,3,4,5]})]": {
+   "kind": "not a result",
+   "what": "The model's results are the same. scikit-learn stores one more thing on it, so different fields were compared. A flaw in how the tool matches loops."
+  },
+  "skops/io/tests/test_persist.py::test_can_persist_fitted[RandomizedSearchCV(estimator=LogisticRegression(random_state=0,solver='liblinear'),n_iter=3,param_distributions={'C':[1,2,3,4,5]})]": {
+   "kind": "not a result",
+   "what": "The model's results are the same. scikit-learn stores one more thing on it, so different fields were compared. A flaw in how the tool matches loops."
+  },
+  "skops/io/tests/test_persist.py::test_compression_level": {
+   "kind": "not a result",
+   "what": "The size of a saved file."
+  },
+  "skops/io/tests/test_utils.py::test_whichmodule_does_not_raise_for_every_module": {
+   "kind": "not a result",
+   "what": "How many modules raise an error when they are searched."
+  }
+ },
+ "geopandas": {
+  "geopandas/tests/test_extension_array.py::TestMethods::test_argsort_missing": {
+   "kind": "real",
+   "what": "pandas 3 sorts missing values last instead of giving them -1. Announced in its release notes."
+  }
+ },
+ "pynndescent": {
+  "pynndescent/tests/test_pynndescent_.py::test_output_when_verbose_is_true": {
+   "kind": "not a result",
+   "what": "The clock time in a printed message."
+  },
+  "pynndescent/tests/test_pynndescent_.py::test_transformer_output_when_verbose_is_true": {
+   "kind": "not a result",
+   "what": "The clock time in a printed message."
+  }
+ },
+ "plotnine": {
+  "tests/test_layers.py::TestRasterizing::test_geom_path": {
+   "kind": "not a result",
+   "what": "The size of an image file on disk."
+  }
+ },
+ "uproot": {
+  "tests/test_0001_source_class.py::test_http_size_port[False]": {
+   "kind": "not a result",
+   "what": "How many threads happened to be alive."
+  },
+  "tests/test_0001_source_class.py::test_http_fail[False]": {
+   "kind": "not a result",
+   "what": "How many threads happened to be alive."
+  }
+ },
+ "numpy-quaternion": {
+  "tests/test_quaternion.py::test_integrate_angular_velocity": {
+   "kind": "real",
+   "what": "Largest error of an integrated rotation: 9.6e-05 before, 2.5e-10 after. The test allows 1e-04. It calls scipy's dop853 solver, which changed between 1.16.1 and 1.18.1. The new answer is the better one."
+  }
+ },
+ "nevergrad": {
+  "nevergrad/optimization/test_optimizerlib.py::test_optimizers[LogBFGSCMA]": {
+   "kind": "real",
+   "what": "Where an optimizer stops: 0.779 before, 0.793 after. The test only asks for one decimal."
+  }
+ },
+ "datashader": {
+  "datashader/tests/test_datatypes.py::TestRaggedMethods::test_argsort_missing": {
+   "kind": "real",
+   "what": "pandas 3 sorts missing values last in argsort where it used to return -1. pandas announced it."
+  }
+ },
+ "mne": {
+  "mne/viz/tests/test_topomap.py::test_plot_topomap_interactive[None]": {
+   "kind": "not a result",
+   "what": "The pixels of a drawn figure, after a matplotlib update."
+  },
+  "mne/preprocessing/tests/test_ctps.py::test_ctps": {
+   "kind": "not a result",
+   "what": "The phase of a signal that is exactly zero there, so rounding decides it."
+  },
+  "mne/tests/test_transforms.py::test_tps": {
+   "kind": "not a result",
+   "what": "Rounding: a fitted surface, off by at most 0.00007 near zero."
+  },
+  "mne/tests/test_bem.py::test_make_sphere_model": {
+   "kind": "real",
+   "what": "How well a sphere model fits: 0.37% error before, 0.42% after. The test allows 1%. Cause not traced."
+  },
+  "mne/viz/tests/test_topomap.py::test_plot_topomap_interactive[constrained]": {
+   "kind": "not a result",
+   "what": "The pixels of a drawn figure, after a matplotlib update."
+  }
+ },
+ "lancedb": {
+  "python/tests/test_table.py::test_compact_cleanup": {
+   "kind": "not a result",
+   "what": "Bytes freed on disk."
+  }
+ },
+ "rio-tiler": {
+  "tests/test_io_image.py::test_non_geo_image": {
+   "kind": "real",
+   "what": "The pixels of a JPEG photo. With the newer rasterio 11% of its values decode differently, by up to 35 of 255."
+  },
+  "tests/test_io_rasterio.py::test_Reader_Options": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_io_rasterio.py::test_imageData_output": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_io_rasterio.py::test_tile_valid_default": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_io_rasterio.py::test_tiling_ignores_padding_if_web_friendly_internal_tiles_exist": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_reader.py::test_resampling_returns_different_results": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_reader.py::test_resampling_with_diff_padding_returns_different_results": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_reader.py::test_tile_read_crs": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[average]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[bilinear]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[cubic]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[cubic_spline]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[gauss]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[lanczos]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[mode]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_read_resampling[rms]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_resampling_diff": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[average]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[bilinear]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[cubic]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[cubic_spline]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[lanczos]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[max]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[med]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[min]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[mode]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[q1]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[q3]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[rms]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  },
+  "tests/test_resampling.py::test_warp_resampling[sum]": {
+   "kind": "real",
+   "what": "Map pixels. Updating rasterio alone (1.4.3 to 1.5.2, with GDAL 3.9.3 to 3.12.2 inside it) changes 9.4% of the pixels of one map tile read at a low zoom. At a high zoom nothing changes."
+  }
+ },
+ "edgartools": {
+  "tests/test_entity_facts.py::TestEntityFactsParser::test_financial_statement_formatting": {
+   "kind": "not a result",
+   "what": "How pandas prints a table."
+  }
+ },
+ "arviz": {
+  "arviz/tests/base_tests/test_stats.py::test_weight_predictions": {
+   "kind": "not a result",
+   "what": "A date and time in the text xarray prints."
+  }
+ },
+ "qutip": {
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_discrete_level_model_fermionic_bath_with_coupled_bosonic_bath[hamiltonian-qobj]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_discrete_level_model_fermionic_bath_with_coupled_bosonic_bath[hamiltonian-qobjevo_const]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_discrete_level_model_fermionic_bath_with_coupled_bosonic_bath[liouvillian-qobj]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_discrete_level_model_fermionic_bath_with_coupled_bosonic_bath[liouvillian-qobjevo_const]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_pure_dephasing_model_drude_lorentz_baths[pade-noterminator]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolver::test_pure_dephasing_model_drude_lorentz_baths[pade-terminator]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolverWithEnv::test_pure_dephasing_model_drude_lorentz_baths[pade-noterminator]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/heom/test_bofin_solvers.py::TestHEOMSolverWithEnv::test_pure_dephasing_model_drude_lorentz_baths[pade-terminator]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/test_integrator.py::TestIntegrator::test_se_integration[dop853]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/test_integrator.py::TestIntegratorCte::test_se_integration[dop853]": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  },
+  "solver/test_propagator.py::testPropObj": {
+   "kind": "not a result",
+   "what": "Rounding: values that should be zero, or differences far inside the solver's own tolerance."
+  }
+ },
+ "lmfit": {
+  "tests/test_model_saveload.py::test_save_load_modelresult": {
+   "kind": "not a result",
+   "what": "The length of a saved text file."
+  }
+ },
+ "umap-learn": {
+  "umap/tests/test_umap_on_iris.py::test_precomputed_knn_on_iris": {
+   "kind": "not a result",
+   "what": "How many warnings were raised."
+  }
+ },
+ "hyperspy": {
+  "tests/component/test_backcompatibility.py::test_load_polynomial": {
+   "kind": "not a result",
+   "what": "Fitted numbers that should be 0, and are within 0.002 of it."
+  },
+  "tests/model/test_linear_model.py::TestFitAlgorithms::test_compare_ridge[True]": {
+   "kind": "not a result",
+   "what": "Fitted numbers that should be 0, and are within 0.002 of it."
+  }
+ },
+ "scikit-image": {
+  "tests/skimage/feature/test_hog.py::test_hog_orientations_circle": {
+   "kind": "real",
+   "what": "SciPy 2.0's blur differs in the last digit, and 8 pixels sit exactly on the line between 2 directions, so they get counted on the other side."
+  },
+  "tests/skimage/measure/test_label.py::test_no_option": {
+   "kind": "not a result",
+   "what": "The number given to each blob in a random picture."
+  }
+ },
+ "arch": {
+  "tests/univariate/test_append.py::test_append_rescale[ConstantMean-1000.0]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_scalar[ARXWrapper-NGARCH-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_scalar[ARXWrapper-NGARCH-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_scalar[ConstantMean-GARCH-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_scalar[ConstantMean-GARCH-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-column-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-column-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-column-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-flat-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-flat-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-flat-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-row-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-row-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[column-row-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-column-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-column-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-column-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-flat-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-flat-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-flat-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-row-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-row-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[flat-row-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-column-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-column-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-column-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-flat-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-flat-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-flat-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-row-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-row-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[row-row-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-column-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-column-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-column-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-flat-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-flat-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-flat-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-row-array]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-row-list]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_append_sequence_layouts[scalar-row-tuple]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_arch_model_factory[egarch-HAR-skewt]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_arch_model_factory[garch-AR-skewt]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_arch_model_factory[garch-AR-t]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_arch_model_factory[garch-HAR-skewt]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  },
+  "tests/univariate/test_append.py::test_fix_after_append[vol5-ConstantMean]": {
+   "kind": "real",
+   "what": "SciPy 2.0's optimizer stops at a slightly different point. The fits are equally good: on S&P 500 returns, 8 models give the same log-likelihood to 6 decimals."
+  }
+ },
+ "colour-science": {
+  "colour/recovery/tests/test_mallett2019.py::TestSpectralPrimaryDecompositionMallett2019::test_spectral_primary_decomposition_Mallett2019": {
+   "kind": "not a result",
+   "what": "Rounding: 0 against 0.00000000002."
+  }
+ }
+}

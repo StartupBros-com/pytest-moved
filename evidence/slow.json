@@ -1,0 +1,342 @@
+[
+ {
+  "package": "datashader",
+  "warm": [
+   {
+    "seconds": 224.2,
+    "cpu": 223.3,
+    "last": "924 passed, 284 skipped, 186 deselected, 13 xfailed in 211.49s (0:03:31)"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 219.4,
+    "cpu": 219.4,
+    "last": "924 passed, 284 skipped, 186 deselected, 13 xfailed in 208.07s (0:03:28)"
+   },
+   {
+    "seconds": 220.7,
+    "cpu": 220.7,
+    "last": "924 passed, 284 skipped, 186 deselected, 13 xfailed in 208.48s (0:03:28)"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 218.8,
+    "cpu": 218.8,
+    "last": "924 passed, 284 skipped, 186 deselected, 13 xfailed in 207.42s (0:03:27)"
+   },
+   {
+    "seconds": 217.4,
+    "cpu": 217.4,
+    "last": "924 passed, 284 skipped, 186 deselected, 13 xfailed in 205.43s (0:03:25)"
+   }
+  ]
+ },
+ {
+  "package": "geopandas",
+  "warm": [
+   {
+    "seconds": 32.1,
+    "cpu": 23.7,
+    "last": "156 failed, 2104 passed, 525 skipped, 23 xfailed, 2 xpassed in 28.71s"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 25.4,
+    "cpu": 22.6,
+    "last": "156 failed, 2104 passed, 525 skipped, 23 xfailed, 2 xpassed in 23.05s"
+   },
+   {
+    "seconds": 25.5,
+    "cpu": 22.7,
+    "last": "156 failed, 2104 passed, 525 skipped, 23 xfailed, 2 xpassed in 22.98s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 27.2,
+    "cpu": 24.5,
+    "last": "156 failed, 2104 passed, 525 skipped, 23 xfailed, 2 xpassed in 24.87s"
+   },
+   {
+    "seconds": 28.0,
+    "cpu": 24.4,
+    "last": "156 failed, 2104 passed, 525 skipped, 23 xfailed, 2 xpassed in 25.63s"
+   }
+  ]
+ },
+ {
+  "package": "lifelines",
+  "warm": [
+   {
+    "seconds": 191.5,
+    "cpu": 191.5,
+    "last": "26 failed, 507 passed, 76 skipped, 10 xfailed, 1 xpassed in 190.47s (0:03:10)"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 180.5,
+    "cpu": 180.5,
+    "last": "27 failed, 506 passed, 76 skipped, 10 xfailed, 1 xpassed in 179.67s (0:02:59)"
+   },
+   {
+    "seconds": 185.0,
+    "cpu": 185.6,
+    "last": "26 failed, 507 passed, 76 skipped, 10 xfailed, 1 xpassed in 184.30s (0:03:04)"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 159.8,
+    "cpu": 160.5,
+    "last": "29 failed, 504 passed, 76 skipped, 10 xfailed, 1 xpassed in 158.98s (0:02:38)"
+   },
+   {
+    "seconds": 156.1,
+    "cpu": 156.9,
+    "last": "29 failed, 504 passed, 76 skipped, 10 xfailed, 1 xpassed in 155.22s (0:02:35)"
+   }
+  ]
+ },
+ {
+  "package": "networkx",
+  "warm": [
+   {
+    "seconds": 51.9,
+    "cpu": 49.0,
+    "last": "1 failed, 6348 passed, 68 skipped in 49.03s"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 46.9,
+    "cpu": 47.0,
+    "last": "1 failed, 6348 passed, 68 skipped in 44.72s"
+   },
+   {
+    "seconds": 46.4,
+    "cpu": 46.4,
+    "last": "1 failed, 6348 passed, 68 skipped in 44.26s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 53.3,
+    "cpu": 53.1,
+    "last": "1 failed, 6348 passed, 68 skipped in 50.99s"
+   },
+   {
+    "seconds": 54.0,
+    "cpu": 54.0,
+    "last": "1 failed, 6348 passed, 68 skipped in 51.59s"
+   }
+  ]
+ },
+ {
+  "package": "numpy-quaternion",
+  "warm": [
+   {
+    "seconds": 4.6,
+    "cpu": 4.0,
+    "last": "103 passed, 65 xfailed in 4.21s"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 3.7,
+    "cpu": 3.7,
+    "last": "103 passed, 65 xfailed in 3.40s"
+   },
+   {
+    "seconds": 3.7,
+    "cpu": 3.7,
+    "last": "103 passed, 65 xfailed in 3.39s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 12.9,
+    "cpu": 12.9,
+    "last": "103 passed, 65 xfailed in 12.49s"
+   },
+   {
+    "seconds": 12.8,
+    "cpu": 12.8,
+    "last": "103 passed, 65 xfailed in 12.39s"
+   }
+  ]
+ },
+ {
+  "package": "pastas",
+  "warm": [
+   {
+    "seconds": 39.2,
+    "cpu": 37.3,
+    "last": "36 failed, 416 passed, 6 skipped in 35.32s"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 40.4,
+    "cpu": 38.5,
+    "last": "36 failed, 416 passed, 6 skipped in 36.55s"
+   },
+   {
+    "seconds": 39.7,
+    "cpu": 37.9,
+    "last": "37 failed, 415 passed, 6 skipped in 35.78s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 43.4,
+    "cpu": 40.2,
+    "last": "36 failed, 416 passed, 6 skipped in 39.49s"
+   },
+   {
+    "seconds": 40.3,
+    "cpu": 39.6,
+    "last": "38 failed, 414 passed, 6 skipped in 36.48s"
+   }
+  ]
+ },
+ {
+  "package": "photutils",
+  "warm": [
+   {
+    "seconds": 57.2,
+    "cpu": 55.1,
+    "last": "1569 passed, 173 skipped in 55.82s"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 54.7,
+    "cpu": 54.3,
+    "last": "1569 passed, 173 skipped in 53.50s"
+   },
+   {
+    "seconds": 54.3,
+    "cpu": 54.2,
+    "last": "1569 passed, 173 skipped in 53.13s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 55.5,
+    "cpu": 55.4,
+    "last": "1569 passed, 173 skipped in 54.21s"
+   },
+   {
+    "seconds": 55.0,
+    "cpu": 54.8,
+    "last": "1569 passed, 173 skipped in 53.81s"
+   }
+  ]
+ },
+ {
+  "package": "rio-tiler",
+  "warm": [
+   {
+    "seconds": 108.5,
+    "cpu": 107.9,
+    "last": "1 failed, 296 passed, 1 skipped in 107.55s (0:01:47)"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 106.9,
+    "cpu": 106.8,
+    "last": "1 failed, 296 passed, 1 skipped in 106.29s (0:01:46)"
+   },
+   {
+    "seconds": 107.2,
+    "cpu": 107.5,
+    "last": "1 failed, 296 passed, 1 skipped in 106.54s (0:01:46)"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 107.9,
+    "cpu": 108.3,
+    "last": "1 failed, 296 passed, 1 skipped in 107.11s (0:01:47)"
+   },
+   {
+    "seconds": 108.2,
+    "cpu": 108.4,
+    "last": "1 failed, 296 passed, 1 skipped in 107.42s (0:01:47)"
+   }
+  ]
+ },
+ {
+  "package": "seaborn",
+  "warm": [
+   {
+    "seconds": 115.2,
+    "cpu": 106.6,
+    "last": "3 failed, 2303 passed, 69 skipped, 6 xfailed in 103.20s (0:01:43)"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 112.2,
+    "cpu": 106.6,
+    "last": "3 failed, 2303 passed, 69 skipped, 6 xfailed in 101.19s (0:01:41)"
+   },
+   {
+    "seconds": 111.7,
+    "cpu": 104.1,
+    "last": "3 failed, 2303 passed, 69 skipped, 6 xfailed in 100.80s (0:01:40)"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 114.4,
+    "cpu": 108.9,
+    "last": "3 failed, 2303 passed, 69 skipped, 6 xfailed in 103.61s (0:01:43)"
+   },
+   {
+    "seconds": 113.3,
+    "cpu": 107.4,
+    "last": "3 failed, 2303 passed, 69 skipped, 6 xfailed in 102.97s (0:01:42)"
+   }
+  ]
+ },
+ {
+  "package": "uproot",
+  "warm": [
+   {
+    "seconds": 90.0,
+    "cpu": 47.6,
+    "last": "6 failed, 712 passed, 134 skipped in 85.23s (0:01:25)"
+   }
+  ],
+  "without": [
+   {
+    "seconds": 61.9,
+    "cpu": 45.3,
+    "last": "6 failed, 711 passed, 135 skipped in 57.53s"
+   },
+   {
+    "seconds": 58.8,
+    "cpu": 44.8,
+    "last": "6 failed, 712 passed, 134 skipped in 54.42s"
+   }
+  ],
+  "with": [
+   {
+    "seconds": 62.3,
+    "cpu": 45.9,
+    "last": "6 failed, 711 passed, 135 skipped in 57.96s"
+   },
+   {
+    "seconds": 60.9,
+    "cpu": 45.9,
+    "last": "6 failed, 712 passed, 134 skipped in 56.60s"
+   }
+  ]
+ }
+]
