@@ -1,0 +1,55 @@
+{
+ "package": "photutils",
+ "pr": 2497,
+ "merged": "2026-10-12",
+ "sha": "c808fb590528042dbaa97768ab1351efd20108c0",
+ "entry": "- Fixed the ``exact`` method of ``EllipticalAperture`` and ``EllipticalAnnulus`` (and their sky variants) returning incorrect overlap fractions, including values greater than 1, when a pixel edge is tangent to the ellipse or a pixel corner lies exactly on it. [#2497]",
+ "parent": "7cf50c9fb08a3e9ebc66709b7a88a4e3d76de49f",
+ "exit": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "green": 147,
+ "compared": 2053,
+ "newly_failing": 0,
+ "rerun": 0,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   30,
+   30
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}

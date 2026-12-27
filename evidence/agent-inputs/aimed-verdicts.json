@@ -1,0 +1,253 @@
+{
+ "counted": 22,
+ "of": 25,
+ "cases": [
+  {
+   "change": "networkx-change1",
+   "shown": true,
+   "which_number": "test_gbc_complete_bipartite_groups, group_betweenness_centrality on K(4,4) with group [0,4,1,5]: #3 (normalized) 0.1875 -> 0.166667, #4 (unnormalized) 1.125 -> 1.",
+   "why": "group.py: `dvxy = sigma_m[v][x] * sigma[x][y] / sigma[v][y]` becomes all sigma_m. A brute-force enumeration of shortest paths gives exactly 1.0 and 0.16667, so the old values were wrong on an undirected connected graph.",
+   "clear_to_a_person": "Yes, a centrality on a small complete bipartite graph moving from 1.125 to exactly 1 shows the old result was off by a meaningful 12.5%.",
+   "package": "networkx",
+   "pr": 8879,
+   "counted": true
+  },
+  {
+   "change": "networkx-change2",
+   "shown": true,
+   "which_number": "test_gbc_directed_path_single_groups #1 [0]: group_betweenness_centrality(DiGraph path 0->...->5, [0], normalized=True), -0.25 -> 0 (#2 unnormalized -5 -> 0).",
+   "why": "group.py adds a directed, not strongly connected branch that subtracts only the (u,v) reachable pairs with an endpoint in the group. The old shared fallback added 2 per node reachable from the group node, giving 10 for node 0, when only 5 paths had been counted. A source node has betweenness 0.",
+   "clear_to_a_person": "Yes: a negative betweenness centrality is impossible, so its change to 0 clearly matters.",
+   "package": "networkx",
+   "pr": 8880,
+   "counted": true
+  },
+  {
+   "change": "photutils-change1",
+   "shown": true,
+   "which_number": "test_grid_circle_tangent_to_pixel_edges, elliptical_overlap_grid #4 (#3 [24] is the same pixel), r=0.5 circle filling one pixel's inscribed circle: 0.392699 -> 0.785398. Also test_grid_one_pixel_one_corner_on_circle_others_outside #1: pixel x[0.6,2.6] y[-1.2,0.8], unit circle, 0 -> 0.111824.",
+   "why": "core.pyx: the old `elif on1: area = 0.0` branch is replaced by overlap_area_vertex_on_unit_circle, and the in2/on2 branch now uses chord_end. The exact area of a circle of radius 0.5 inside the pixel is pi/4 = 0.785398, so the old value was half. Numerical integration for the corner case gives a fraction of 0.111824, so the old 0 was wrong.",
+   "clear_to_a_person": "Yes, a circle wholly inside a pixel reporting half its area, or zero overlap where the circle plainly enters the pixel, is obviously a change that matters.",
+   "package": "photutils",
+   "pr": 2497,
+   "counted": true
+  },
+  {
+   "change": "photutils-change2",
+   "shown": true,
+   "which_number": "test_RadialProfile_normalize_max_then_fits_and_data_profile, RadialProfile.data_profile, #24 (first read after normalize()) and #37 (after unnormalize()), star with amp 100 at (20,20), radii 0..12: array size 439 -> 441. Its values also changed: #24 was raw and is now divided by the normalization, and #37 was raw times the normalization and is now raw. moved.txt reports only the size.",
+   "why": "radial_profile.py: data_profile becomes a property returning self._data_profile[1] / self.normalization_value, and _normalize_hook/_unnormalize_hook are removed. Before, the hook skipped an uncached data_profile on normalize, then multiplied the raw values by the normalization (about 100) on unnormalize. This test reads data_profile first after normalize, exactly the entry's case. The size change itself comes from the separate bounding-box edit (floor(center+r)+1) in the same file.",
+   "clear_to_a_person": "No, seeing only 439 -> 441 suggests two more edge pixels were included and hides the normalization error of about 100 times in the values.",
+   "package": "photutils",
+   "pr": 2371,
+   "counted": false,
+   "why_not_counted": "Overruled, to be careful: pytest-moved printed only a changed array size here, and the size changed for another reason. The wrong values changed too, but nobody reading the report would have seen that."
+  },
+  {
+   "change": "photutils-change3",
+   "shown": true,
+   "which_number": "test_PSFPhotometry_two_grouped_ImagePSFs_with_different_data, the second grouped PSFPhotometry run (ImagePSF sigma 1.36), #28 [0] 1524.97 -> 881.931 (true flux 900) and [2] 3710.88 -> 685.318 (true flux 700). The GriddedPSFModel test moves the same way.",
+   "why": "_components.py: the module-level _FLAT_MODEL_CACHE keyed on (n_sources, class name) is replaced by a per-fitter class_cache. The old second fitter reused the flat class holding a copy of the first ImagePSF (sigma 2.4), while the data were made with a sigma of about 1.36, so its fluxes were badly wrong.",
+   "clear_to_a_person": "Yes, a fitted flux dropping from 3711 to 685 for a source injected at 700 clearly matters.",
+   "package": "photutils",
+   "pr": 2384,
+   "counted": true
+  },
+  {
+   "change": "photutils-change4",
+   "shown": true,
+   "which_number": "test_Gaussian_bounding_box_and_make_model_image_rotated[GaussianPSF] and [GaussianPRF], bounding_box #3, theta=30, x_fwhm=9, y_fwhm=2, y0=19.6: y limits (-1.18163, 40.3816) -> (8.33798, 30.862).",
+   "why": "functional_models.py _calc_bounding_box now passes np.deg2rad(theta.value) to ellipse_extent when theta has no unit. With a=21.02 and b=4.67 (5.5 sigma), the y half-extent at 30 degrees is sqrt((a sin30)^2+(b cos30)^2)=11.26, which gives the new limits. The old limits are what 30 radians gives.",
+   "clear_to_a_person": "Yes, a bounding box for a 30-degree model changing this much is clearly a real change in the model's extent.",
+   "package": "photutils",
+   "pr": 2388,
+   "counted": true
+  },
+  {
+   "change": "photutils-change5",
+   "shown": true,
+   "which_number": "test_webbpsf_reader_non_square_detector_positions, webbpsf_reader(...).grid_xypos #1 [2] 40 -> 100, [5] 100 -> 40, [6] 40 -> 100, [7] 100 -> 40, with DET_YX headers (0,0),(0,100),(40,0),(40,100). The evaluated ePSFs also move here and in test_webbpsf_reader_header_keys_out_of_order.",
+   "why": "model_io.py: `xypos.append((float(vals[0]), float(vals[1])))` becomes `xypos.append((float(vals[1]), float(vals[0])))`, with keys sorted by index. The header is (y,x) and grid_xypos is (x,y), so the old positions were transposed.",
+   "clear_to_a_person": "Yes, grid x and y positions swapping between 40 and 100 for a file whose header says (y,x) is plainly significant.",
+   "package": "photutils",
+   "pr": 2347,
+   "counted": true
+  },
+  {
+   "change": "photutils-change6",
+   "shown": true,
+   "which_number": "test_SourceCatalog_background_centroid_tall_image_units_scalar_index, SourceCatalog.background_centroid #1: [34.2743, 107.909] -> [43.3241, 177.117]. The non-square gradient test goes [0] 43.3568 -> 34.3623.",
+   "why": "catalog.py: map_coordinates(self._background, (xcen, ycen)) becomes (ycen, xcen). The background is 1+0.5x+3y+0.01xy, which at (8.7,12.3) is 43.32 and at (12.3,8.7) is 34.32. The new values match the source positions and the old ones sampled the transposed, edge-clipped point.",
+   "clear_to_a_person": "Yes, the background at a source changing by tens of units on a known ramp clearly matters.",
+   "package": "photutils",
+   "pr": 2198,
+   "counted": true
+  },
+  {
+   "change": "pingouin-change1",
+   "shown": true,
+   "which_number": "test_pairwise_tests_mixed_with_round_3 #13 [5]: pingouin.pairwise_tests(dv='val', within='time', between='group', subject='id', padjust='bonf') on long_mixed() with options['round']=2; p_corr for time*group at t2 went 0.42 -> 0.43. Also test_pairwise_tests_simple_with_round_option_and_padjust #39 [0] (round.column.p_val=1): p_unc 0.2 -> 0.213248.",
+   "why": "The old pairwise_tests restored options['round'] inside the per-pair loop, so later pairs' p-values were rounded before multicomp. The fix wraps the internal calls in _no_rounding(), which also disables the round.column.* overrides. Recomputed: unrounded p_unc for that row is 0.14479 and x3 = 0.43437, which rounds to 0.43. The old 0.42 is 3 x 0.14. scipy ttest_rel gives 0.213248 for t1 vs t2.",
+   "clear_to_a_person": "Yes: a corrected p-value that differs from three times the unrounded p (or a p_unc of 0.2 against 0.213) under a display rounding option shows rounding changed the computation, although 0.42 vs 0.43 alone is subtle.",
+   "package": "pingouin",
+   "pr": 536,
+   "counted": true
+  },
+  {
+   "change": "pingouin-change2",
+   "shown": true,
+   "which_number": "test_chi2_independence_yates_small_deviation_and_single_level #8 [0]: chi2_independence on the 2x2 table [[10,10],[10,11]], pval 0.87282 -> 1 (#6: chi2 0.025625 -> 0). Also test_chi2_independence_with_missing_values #10 [0]: Cramer's V 0.193842 -> 0.202462 (60 rows, 5 with x NaN).",
+   "why": "In contingency.py the Yates step 'observed + 0.5*sign(expected-observed)' became sign(diff)*min(0.5,|diff|). Expected[0,0] is 20*20/41 = 9.756, and the old code moved 10 to 9.5, past it. 'n = data.shape[0]' became 'n = observed.to_numpy().sum()'. The ratio 0.202462/0.193842 equals sqrt(60/55).",
+   "clear_to_a_person": "Yes: a table within half a count of independence should give chi2 = 0 and p = 1 under capped Yates correction, so 0.873 to 1 is a visible correction of the statistic.",
+   "package": "pingouin",
+   "pr": 537,
+   "counted": true
+  },
+  {
+   "change": "pingouin-change3",
+   "shown": true,
+   "which_number": "test_welch_anova_nan_group_labels #8 [0]: welch_anova(data=_one_way() with g NaN in rows 0, 9, 20, 33, dv='dv', between='g'), np2 0.252097 -> 0.241452. Also test_welch_anova_group_with_only_nan_dv: ddof1 3 -> 2, F 2.02534 -> 3.04656, p 0.132792 -> 0.0772846.",
+   "why": "The fix adds 'data = data[[dv, between]].dropna()' in welch_anova. The old grand mean included rows with no group label: my recomputation gives np2 0.252097 with them and 0.241451 without. For the all-NaN group, scipy f_oneway(equal_var=False) on the three observed groups gives F=3.04656 and p=0.07728, which the old code missed by counting 4 groups.",
+   "clear_to_a_person": "Yes: np2 changing when only unlabelled rows are involved, and more so ddof1 = 3 with only three groups holding data, clearly shows missing data affected the result.",
+   "package": "pingouin",
+   "pr": 529,
+   "counted": true
+  },
+  {
+   "change": "pingouin-change4",
+   "shown": true,
+   "which_number": "test_partial_corr_very_different_magnitudes #1 [1]: partial_corr(x='x', y='y', covar=['z','w']) on data scaled by [1e-9, 1, 1e9, 1], r -1 -> 0.338023 (p 0 -> 0.0379266).",
+   "why": "In correlation.py, 'V = data.cov()' became 'V = ((data - data.mean()) / data.std()).cov()', which removes the ill-conditioning from scales 18 orders apart. Correlating least-squares residuals on standardized data independently gives r = 0.338023.",
+   "clear_to_a_person": "Yes: a partial correlation of exactly -1 with p = 0 turning into 0.34 is unmistakably a serious error.",
+   "package": "pingouin",
+   "pr": 510,
+   "counted": true
+  },
+  {
+   "change": "pingouin-change5",
+   "shown": true,
+   "which_number": "test_bayesfactor_pearson_very_strong_r_wrong_sign #2 [0]: bayesfactor_pearson one-sided with strong r of the opposite sign to the alternative, BF10 -6.61131e+22 -> 0.",
+   "why": "bayesian.py now computes bf10 and the directional term C in mpmath before adding or subtracting them, and clamps at 0 (bf10pos_mp, bf10neg_mp). The old float64 subtraction of two nearly equal huge numbers left only rounding noise. A Bayes factor cannot be negative.",
+   "clear_to_a_person": "Yes: a Bayes factor of -6.6e22 is impossible, so its change to 0 obviously matters.",
+   "package": "pingouin",
+   "pr": 503,
+   "counted": true
+  },
+  {
+   "change": "pygam-change1",
+   "shown": true,
+   "which_number": "test_lineargam_estimated_scale_fit_intervals, keep #7, LinearGAM(s(0)).fit statistics_['loglikelihood'] (80 points, noise sd 3): -247.757 -> -193.785",
+   "why": "pygam.py now stores distribution.scale = phi(...)**0.5, a standard deviation, instead of the variance. NormalDist.log_pdf passes self.scale/weights to norm.logpdf as the standard deviation, so the old code used sd=8.38 where the residual sd is 2.89. By hand, -40*log(2*pi*8.376) minus about 35 gives about -193.8, while sd=8.376 gives about -247.8.",
+   "clear_to_a_person": "Yes, to someone who knows Gaussian likelihoods: with 80 points of noise sd about 3, the log-likelihood should be about -194, and a change of 54 is clearly material, though confirming which is right takes a short calculation.",
+   "package": "pygam",
+   "pr": 404,
+   "counted": true
+  },
+  {
+   "change": "scikit-bio-change1",
+   "shown": true,
+   "which_number": "test_lca_every_pair_of_opening_positions_including_self, keep #1, BPTree.lca at [24], i=j=2 (tip a in the ten-node tree): 1 -> 2",
+   "why": "The old _bp.pyx lca tested is_ancestor(i,j) both ways and otherwise returned parent(rmq(i,j)+1), which for i==j on a tip gives its parent c (position 1). The new kernel lca, reached through BPTree.lca, makes a node its own lowest common ancestor. The entry names lca(i, i) returning a tip's parent.",
+   "clear_to_a_person": "Yes: the lowest common ancestor of a node with itself is that node, so 1 -> 2 for lca(2,2) is clearly a fix.",
+   "package": "scikit-bio",
+   "pr": 2618,
+   "counted": true
+  },
+  {
+   "change": "scikit-bio-change2",
+   "shown": true,
+   "which_number": "test_ancombc_covariates_with_global_test, keep #2, global test W for feature 0 at [0]: 2351.72 -> 4464.8 (also [4] 12538.7 -> 14693.3 and [8] 869.023 -> 1476.93)",
+   "why": "_ancombc.py: the old _global_test used np.einsum(\"ni,nij,ni->n\", term, inv, term), and the new _global_stats uses \"ni,nij,nj->n\". The old subscripts compute sum_i b_i^2*sum_j M_ij, not the Wald quadratic form b'Mb. I rebuilt the test data with numpy and solved for the two bias offsets on feature 0. The old and correct formulas then reproduce the old and new W of features 1 and 2 as well.",
+   "clear_to_a_person": "No: a W statistic going from 2352 to 4465 shows something changed a lot, but nothing in the number or its input shows which value is right without recomputing the quadratic form.",
+   "package": "scikit-bio",
+   "pr": 2572,
+   "counted": true
+  },
+  {
+   "change": "scikit-bio-change3",
+   "shown": true,
+   "which_number": "test_permanova_float32_tiny_distances_underflow, keep #1, permanova pseudo-F at [0] (float32 distances scaled by 1e-22): 1.22581 -> 1.23459",
+   "why": "_permanova.py: `(distmat.data**2).sum()` became `.sum(dtype=np.float64)`. The old float32 s_T also made s_A = s_T - s_W and the ratio float32 subnormals, and the old value equals 38/31 in subnormal units. The new value matches the float64 computation from the float32 squares. A full float64 calculation gives 1.2408, so the new value is closer but still not exact, because the elementwise squares are still float32. The other moved test (overflow, nan -> inf, true value about 2.49) does not count because neither version is right.",
+   "clear_to_a_person": "Not really: a 0.7% move in pseudo-F on distances of order 1e-22 looks like rounding noise on an extreme input unless the true value is computed.",
+   "package": "scikit-bio",
+   "pr": 2509,
+   "counted": true
+  },
+  {
+   "change": "scikit-posthocs-change1",
+   "shown": true,
+   "which_number": "test_osrt_uint32_values_with_zeros_sort_true #1 [0],[1]: test_osrt(v=uint32 [0,3,1,4,0,2,0,0,1], g in three groups of 3, alternative='less', sort=True), p 1 -> 0.412587, statistic -4.66e-10 -> 1.93649.",
+   "why": "_omnibus.py removes 'x[_val_col] = -x[_val_col]', which wraps unsigned integers modulo 2^32, and instead negates the mean difference 'dif' in compare(). By hand, the group 2 vs 3 contrast is (2 - 1/3)/0.8607 = 1.9365.",
+   "clear_to_a_person": "Yes: p going from 1 to 0.41 with a near-zero statistic becoming 1.94 on tiny nonnegative counts is clearly a material change.",
+   "package": "scikit-posthocs",
+   "pr": 138,
+   "counted": true
+  },
+  {
+   "change": "scikit-posthocs-change2",
+   "package": "scikit-posthocs",
+   "pr": 101,
+   "shown": false,
+   "counted": false,
+   "why_not_counted": "pytest-moved listed it only as \"same numbers, another order\": the flags moved to other rows, which is the bug, but that line calls itself mostly harmless"
+  },
+  {
+   "change": "scikit-posthocs-change3",
+   "shown": true,
+   "which_number": "test_wilcoxon_list_input #1 [1]: posthoc_wilcoxon(_wide(), sort=True), p for group 1 vs 2 went 0.00198555 -> 0.189348.",
+   "why": "_posthocs.py replaces sort_values(by=[_group_col, _val_col]) with sort_values(by=_group_col, kind='stable'). The old sort reordered each group by value and broke the pairing. scipy.stats.wilcoxon on the original pairs gives 0.189348, and on separately sorted samples gives 0.0019855.",
+   "clear_to_a_person": "Yes: a paired-test p-value going from 0.002 to 0.19 reverses the significance conclusion.",
+   "package": "scikit-posthocs",
+   "pr": 98,
+   "counted": true
+  },
+  {
+   "change": "statsmodels-change1",
+   "shown": true,
+   "which_number": "test_variance_Binomial_n10_call_and_deriv, keep #2, varfuncs.Binomial(n=10).deriv(mu) at [3], mu=5: -9 -> 0",
+   "why": "genmod/families/varfuncs.py, Binomial.deriv: `return 1 - 2*mu` became `p = self._clean(mu / self.n); return 1 - 2 * p`. V(mu)=mu*(1-mu/10), so V'(5)=1-2*5/10=0. The old value -9 left out the division by n, which is what the entry says.",
+   "clear_to_a_person": "Yes: the variance mu*(1-mu/10) peaks at mu=5, so a derivative there that goes from -9 to 0 is plainly a corrected wrong value.",
+   "package": "statsmodels",
+   "pr": 9862,
+   "counted": true
+  },
+  {
+   "change": "statsmodels-change2",
+   "shown": true,
+   "which_number": "test_ols_interaction_with_empty_cell, keep #3, wald_test_terms df_constraint at [3] (the C(a):C(b) term, with cell a=c,b=v removed): 2 -> 1",
+   "why": "base/model.py, wald_test_terms: `row = [..., constraint.shape[0]]` became the rank-adjusted `df_c = int(wt.df_num)` (or df_denom when use_t is false). With one of the 3x2 cells empty, one of the two interaction columns is all zero, so only 1 restriction is testable; 2 was the raw row count.",
+   "clear_to_a_person": "Yes to someone who knows ANOVA: an interaction in a 3x2 design with an empty cell has 1 degree of freedom, not 2.",
+   "package": "statsmodels",
+   "pr": 9907,
+   "counted": true
+  },
+  {
+   "change": "statsmodels-change3",
+   "package": "statsmodels",
+   "pr": 10177,
+   "shown": false,
+   "counted": false,
+   "why_not_counted": "no number moved by more than 0.1%"
+  },
+  {
+   "change": "statsmodels-change4",
+   "shown": true,
+   "which_number": "test_miso_lfilter_identity_ma_4_columns, keep #1, miso_lfilter([1.0], [[1,10,100,1000]], arange(24).reshape(6,4)) output at [0]: 2100 -> 3210",
+   "why": "tsa/filters/filtertools.py: `signal.correlate(x, ma[::-1, :])[:, (x.shape[1] + 1) // 2]` became `[:, x.shape[1] - 1]`. With no AR part, row 0 must be 0*1+1*10+2*100+3*1000=3210. The old code took column 2 instead of 3, a shifted variable lag, and returned 2100.",
+   "clear_to_a_person": "Yes: the input is small integers with power-of-ten weights, so the right dot product 3210 can be checked in one's head and 2100 is plainly wrong.",
+   "package": "statsmodels",
+   "pr": 10201,
+   "counted": true
+  },
+  {
+   "change": "xclim-change1",
+   "shown": true,
+   "which_number": "test_degree_days_below_approximation_tasmax_K_tas_degC, degree_days_below_approximation #1: [101635, 101537] -> [2425.07, 2409.98].",
+   "why": "_threshold.py: `thresh = convert_units_to(thresh, tasmax)` becomes `convert_units_to(thresh, tas)`. The old code put the threshold in kelvin (about 273 higher) and compared it with tas in degC, adding roughly 273 degree-days per day.",
+   "clear_to_a_person": "Yes, about 100000 annual heating degree days falling to about 2400 is unmistakable.",
+   "package": "xclim",
+   "pr": 2498,
+   "counted": true
+  }
+ ]
+}

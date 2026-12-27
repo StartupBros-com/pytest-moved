@@ -1,0 +1,2047 @@
+[
+ {
+  "package": "pingouin",
+  "pr": 536,
+  "merged": "2026-09-26",
+  "sha": "87fbe65d7a6371ac18d8aa217a25cbd26f357a0b",
+  "entry": "- :py:func:`pingouin.pairwise_tests`: when a global rounding option was set, all pairs but the first were rounded before the multiple comparison correction, giving wrong ``p_corr``. More generally, rounding options no longer leak into internal computations in any function. (`PR536 <https://github.com/raphaelvallat/pingouin/pull/536>`_)",
+  "parent": "80bc6f17e8b3c6991b9b97d3e6e4abf8171a21a3",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 149,
+  "compared": 2772,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 4,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "pingouin",
+  "pr": 537,
+  "merged": "2026-09-26",
+  "sha": "e42a8b1a9c192abeb0c1731e2c47649a2c8f150b",
+  "entry": "- :py:func:`pingouin.chi2_independence`: rows with missing values were counted in the sample size (wrong Cramer's V and power), and Yates' correction over-corrected cells close to the expected count. (`PR537 <https://github.com/raphaelvallat/pingouin/pull/537>`_)",
+  "parent": "87fbe65d7a6371ac18d8aa217a25cbd26f357a0b",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 149,
+  "compared": 3019,
+  "newly_failing": 0,
+  "rerun": 1,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_pingouin.py::test_chi2_independence_2x2_yates"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    1.0,
+    "test_inputs_pingouin.py::test_chi2_independence_2x2_yates|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|44"
+   ],
+   [
+    1.0,
+    "test_inputs_pingouin.py::test_chi2_independence_2x2_yates|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|47"
+   ],
+   [
+    0.1272238254285034,
+    "test_inputs_pingouin.py::test_chi2_independence_2x2_yates|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|46"
+   ],
+   [
+    0.05558103389544305,
+    "test_inputs_pingouin.py::test_chi2_independence_2x2_yates|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|48"
+   ],
+   [
+    0.026249999999999978,
+    "test_inputs_pingouin.py::test_chi2_independence_2x2_yates|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|34"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "pingouin",
+  "pr": 529,
+  "merged": "2026-09-26",
+  "sha": "d2255eb22449020c67fbee52c3a5a9ff133c22a2",
+  "entry": "- :py:func:`pingouin.welch_anova` did not drop missing values (slightly wrong ``np2``), and :py:func:`pingouin.homoscedasticity` returned NaN when a sample had missing values. (`PR529 <https://github.com/raphaelvallat/pingouin/pull/529>`_, `PR531 <https://github.com/raphaelvallat/pingouin/pull/531>`_)",
+  "parent": "951213941bba4d0dd99f951f9054180f7758f5d7",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 149,
+  "compared": 3109,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "pingouin",
+  "pr": 510,
+  "merged": "2026-03-28",
+  "sha": "530e7239391c899f4bcb10a3810e58666ca5e0b8",
+  "entry": "- :py:func:`pingouin.partial_corr` and :py:func:`pingouin.pcorr`: fixed numerical instability that could return wildly incorrect results when input variables differed by many orders of magnitude (e.g. 1e-4 vs 1e4). The fix standardizes the data before computing the covariance matrix, which is mathematically equivalent but numerically stable. (`PR510 <https://github.com/raphaelvallat/pingouin/pull/510>`_)",
+  "parent": "14994d6e77545823bb5e0c435649ec3574d5f585",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 3106,
+  "newly_failing": 0,
+  "rerun": 1,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_pingouin.py::test_pcorr_and_collinear_pcorr"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    0.898319688199841,
+    "test_inputs_pingouin.py::test_pcorr_and_collinear_pcorr|test_inputs_pingouin.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "pingouin",
+  "pr": 503,
+  "merged": "2026-03-14",
+  "sha": "dbd48ac8d314dd03a7a100dcb328194c5c1afc10",
+  "entry": "- :py:func:`pingouin.bayesfactor_pearson`: fixed catastrophic float64 cancellation in one-sided tests for strongly negative ``r`` values, which previously returned arbitrarily large incorrect Bayes Factors. (`PR503 <https://github.com/raphaelvallat/pingouin/pull/503>`_)",
+  "parent": "2b93bf2943dfdd674f8e1f511e67f234fa5d53cd",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 3106,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 138,
+  "merged": "2026-12-19",
+  "sha": "e8c8fdbb8366a23435882ba9bb8d4bd2f8188e35",
+  "entry": "- **`test_osrt(alternative=\"less\")`** no longer gives wrong results for unsigned integers, by @israelcervantes31416 in #138",
+  "parent": "b417f9a54f4885d7e50f48d7244ff3e2053e8217",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 750,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 101,
+  "merged": "2026-09-19",
+  "sha": "58f0ddfaddf8973c6dcc0471670667c290b1ef74",
+  "entry": "* Fix outliers_gesd mask pointing at the wrong observations by @Aryan-Kochhar in https://github.com/maximtrp/scikit-posthocs/pull/101",
+  "parent": "9ae5c77d77c86d85dd70b2ff8c543dc9c0cc1744",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 757,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 2,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [
+   "test_inputs_scikit_posthocs.py::test_outliers_gesd_filtered_and_mask",
+   "test_inputs_scikit_posthocs.py::test_outliers_gesd_integers_with_duplicates"
+  ],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-posthocs",
+  "pr": 98,
+  "merged": "2026-09-09",
+  "sha": "30365ad96834feefbd17d11e1410bd27328cc778",
+  "entry": "- Fixed `posthoc_wilcoxon(sort=True)` reordering values within groups and comparing the wrong observation pairs. Sorting now changes only group order and preserves pair alignment. See #98.",
+  "parent": "58bd852128f2dfac6e95e4695d0e1b7974b248f2",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 757,
+  "newly_failing": 0,
+  "rerun": 1,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_scikit_posthocs.py::test_posthoc_wilcoxon_long_frame_sort_true_pairs_by_value"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    0.8947368421052632,
+    "test_inputs_scikit_posthocs.py::test_posthoc_wilcoxon_long_frame_sort_true_pairs_by_value|test_inputs_scikit_posthocs.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "networkx",
+  "pr": 8879,
+  "merged": "2026-08-29",
+  "sha": "73cb92bbaed12828848f2609340442119e7e0fe8",
+  "entry": "- BUG: group betweenness gives incorrect values for undirected connected graph (`#8879 <https://github.com/networkx/networkx/pull/8879>`_).",
+  "parent": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 149,
+  "compared": 764,
+  "newly_failing": 0,
+  "rerun": 4,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "networkx",
+  "pr": 8880,
+  "merged": "2026-08-30",
+  "sha": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+  "entry": "- BUG: Group betweenness centrality counts paths incorrectly for directed but not strongly connected (`#8880 <https://github.com/networkx/networkx/pull/8880>`_).",
+  "parent": "73cb92bbaed12828848f2609340442119e7e0fe8",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 149,
+  "compared": 764,
+  "newly_failing": 0,
+  "rerun": 4,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2497,
+  "merged": "2026-10-12",
+  "sha": "c808fb590528042dbaa97768ab1351efd20108c0",
+  "entry": "- Fixed the ``exact`` method of ``EllipticalAperture`` and ``EllipticalAnnulus`` (and their sky variants) returning incorrect overlap fractions, including values greater than 1, when a pixel edge is tangent to the ellipse or a pixel corner lies exactly on it. [#2497]",
+  "parent": "7cf50c9fb08a3e9ebc66709b7a88a4e3d76de49f",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 2701,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2371,
+  "merged": "2026-08-17",
+  "sha": "4a182610e56b436359aea9711c8f145803831d72",
+  "entry": "- Fixed ``RadialProfile.data_profile`` so that its values are always consistent with the current profile normalization. Previously, if ``normalize`` was called before ``data_profile`` was first accessed, the raw (unnormalized) values were returned, and a subsequent ``unnormalize`` call then incorrectly multiplied those raw values by the normalization. [#2371]",
+  "parent": "3812cd9f2f325ee0ab03b91fee39c90ff0d5d52e",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 2692,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2384,
+  "merged": "2026-08-18",
+  "sha": "533dc94eda1a8fd2df6c555cd05ecabab954e805",
+  "entry": "- Fixed a bug where grouped fits could silently reuse a stale cached flat-model class when multiple PSF models of the same class (e.g., two different ``ImagePSF`` models) were used, producing incorrect photometry. The flat-model class cache is now stored per fitter instance. [#2384]",
+  "parent": "40ca53c54168a84e35ab51614050a3984638c45f",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 2692,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2388,
+  "merged": "2026-08-19",
+  "sha": "4f4d3cb865438214d5ce8cd65ee9562d537b2d5b",
+  "entry": "- Fixed a bug where the ``GaussianPSF`` and ``GaussianPRF`` bounding boxes treated a float ``theta`` value (in degrees) as radians, producing incorrect bounding-box extents for rotated models. [#2388]",
+  "parent": "6671c6a1d4b36fb6f6fb1cb70b543d553598393c",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 2688,
+  "newly_failing": 0,
+  "rerun": 1,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_photutils.py::test_analytic_psf_models"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    0.33601736734916793,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+   ],
+   [
+    0.33601736734916793,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|29"
+   ],
+   [
+    0.2854423347405584,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2854423347405584,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|28"
+   ],
+   [
+    0.2693519089919347,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.2693519089919347,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+   ],
+   [
+    0.2470789104106647,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    0.2470789104106647,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|31"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2347,
+  "merged": "2026-08-07",
+  "sha": "1c45ce5715d7b88720aaed96bacb770b7fe2605e",
+  "entry": "- Fixed ``webbpsf_reader`` to swap the ``DET_YX{i}`` FITS header values when defining ``grid_xypos``. The reference ePSFs were previously swapped to the wrong detector positions for any grid whose x and y positions differ. [#2347]",
+  "parent": "5d2e5d172f861c0aef6808594fc469897a725bb5",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 148,
+  "compared": 2692,
+  "newly_failing": 0,
+  "rerun": 3,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_photutils.py::test_analytic_psf_models",
+   "test_inputs_photutils.py::test_gridded_psf_model_single_psf_and_copy",
+   "test_inputs_photutils.py::test_webbpsf_reader"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    "new",
+    "test_inputs_photutils.py::test_gridded_psf_model_single_psf_and_copy|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+   ],
+   [
+    1.5351911375822096,
+    "test_inputs_photutils.py::test_analytic_psf_models|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+   ],
+   [
+    0.023740237131481927,
+    "test_inputs_photutils.py::test_webbpsf_reader|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "photutils",
+  "pr": 2198,
+  "merged": "2026-03-02",
+  "sha": "2769ec31a6fb2f336758779cf63f2b751861cb6b",
+  "entry": "- Fixed a bug in ``SourceCatalog`` where the (x, y) coordinates were swapped in the ``map_coordinates`` call used to interpolate the background at source centroids, causing ``background_centroid`` to return incorrect values. [#2198]",
+  "parent": "7f8d273829cdf40faa5daa0de4eff30470b3679e",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 2726,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    36,
+    36
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "pygam",
+  "pr": 404,
+  "merged": "2025-11-27",
+  "sha": "adfe850d7dfc9c57fb0d707569e5fa0127bc1480",
+  "entry": "- [BUG] fix incorrect scale parameter in Distribution by @dswah in https://github.com/dswah/pyGAM/pull/404",
+  "parent": "d9789ceb769cdf654ee607e4cb13d595689fd943",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 789,
+  "newly_failing": 0,
+  "rerun": 66,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[gamma]",
+   "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[inv_gauss]",
+   "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[normal]",
+   "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.1]",
+   "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.9]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-identity-positive]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-inverse-positive]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[inv_gauss-inv_squared-positive]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[normal-identity-gauss]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[normal-inverse-positive]",
+   "test_inputs_pygam.py::test_gam_distribution_and_link[normal-log-positive]",
+   "test_inputs_pygam.py::test_gam_link_and_distribution_objects_with_coef_callbacks",
+   "test_inputs_pygam.py::test_gammagam_estimated_scale",
+   "test_inputs_pygam.py::test_gammagam_known_scale_weights",
+   "test_inputs_pygam.py::test_gridsearch_default_lam_gcv",
+   "test_inputs_pygam.py::test_gridsearch_objective_return_scores[AIC]",
+   "test_inputs_pygam.py::test_gridsearch_objective_return_scores[AICc]",
+   "test_inputs_pygam.py::test_invgaussgam_fit",
+   "test_inputs_pygam.py::test_invgaussgam_known_scale",
+   "test_inputs_pygam.py::test_lineargam_auto_terms_fit_statistics",
+   "test_inputs_pygam.py::test_lineargam_by_variable_spline",
+   "test_inputs_pygam.py::test_lineargam_callable_penalty",
+   "test_inputs_pygam.py::test_lineargam_categorical_spline_dtype",
+   "test_inputs_pygam.py::test_lineargam_constant_feature",
+   "test_inputs_pygam.py::test_lineargam_duplicate_terms_deduplicated",
+   "test_inputs_pygam.py::test_lineargam_factor_dummy_coding",
+   "test_inputs_pygam.py::test_lineargam_intercept_only",
+   "test_inputs_pygam.py::test_lineargam_known_scale_gives_ubre",
+   "test_inputs_pygam.py::test_lineargam_large_response_scale_and_offset",
+   "test_inputs_pygam.py::test_lineargam_linear_term_lam_zero_and_no_penalty",
+   "test_inputs_pygam.py::test_lineargam_max_iter_one_and_logs",
+   "test_inputs_pygam.py::test_lineargam_more_coefs_than_samples",
+   "test_inputs_pygam.py::test_lineargam_multiple_penalties_with_lams",
+   "test_inputs_pygam.py::test_lineargam_narrow_edge_knots_extrapolation",
+   "test_inputs_pygam.py::test_lineargam_one_dimensional_x",
+   "test_inputs_pygam.py::test_lineargam_pandas_frame_and_integer_response",
+   "test_inputs_pygam.py::test_lineargam_periodic_basis",
+   "test_inputs_pygam.py::test_lineargam_periodic_basis_explicit_edge_knots",
+   "test_inputs_pygam.py::test_lineargam_plural_kwargs_lam_nsplines_order",
+   "test_inputs_pygam.py::test_lineargam_refit_warm_start",
+   "test_inputs_pygam.py::test_lineargam_sample_weights",
+   "test_inputs_pygam.py::test_lineargam_scalar_kwargs_broadcast",
+   "test_inputs_pygam.py::test_lineargam_spline_constraint[concave]",
+   "test_inputs_pygam.py::test_lineargam_spline_constraint[convex]",
+   "test_inputs_pygam.py::test_lineargam_spline_constraint[monotonic_dec]",
+   "test_inputs_pygam.py::test_lineargam_spline_constraint[monotonic_inc]",
+   "test_inputs_pygam.py::test_lineargam_spline_linear_factor_terms",
+   "test_inputs_pygam.py::test_lineargam_spline_order[0]",
+   "test_inputs_pygam.py::test_lineargam_spline_order[1]",
+   "test_inputs_pygam.py::test_lineargam_spline_order[5]",
+   "test_inputs_pygam.py::test_lineargam_spline_penalty[None]",
+   "test_inputs_pygam.py::test_lineargam_spline_penalty[l2]",
+   "test_inputs_pygam.py::test_lineargam_spline_penalty[periodic]",
+   "test_inputs_pygam.py::test_lineargam_tensor_by_variable",
+   "test_inputs_pygam.py::test_lineargam_tensor_of_linear_and_spline_terms",
+   "test_inputs_pygam.py::test_lineargam_tensor_with_constraints",
+   "test_inputs_pygam.py::test_lineargam_tensor_with_factor_marginal",
+   "test_inputs_pygam.py::test_lineargam_three_way_tensor",
+   "test_inputs_pygam.py::test_lineargam_two_constraints_on_one_term",
+   "test_inputs_pygam.py::test_lineargam_unscaled_large_features",
+   "test_inputs_pygam.py::test_lineargam_without_intercept",
+   "test_inputs_pygam.py::test_loglikelihood_and_score_with_weights[linear]",
+   "test_inputs_pygam.py::test_prediction_intervals_known_scale",
+   "test_inputs_pygam.py::test_sample_y_other_families[positive-GammaGAM]",
+   "test_inputs_pygam.py::test_sample_y_other_families[positive-InvGaussGAM]",
+   "test_inputs_pygam.py::test_summary_printed_numbers"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    1.4024631453782228,
+    "test_inputs_pygam.py::test_gammagam_estimated_scale|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    1.3718159152378016,
+    "test_inputs_pygam.py::test_prediction_intervals_known_scale|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    1.1039930623853982,
+    "test_inputs_pygam.py::test_lineargam_auto_terms_fit_statistics|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    1.0218978932113487,
+    "test_inputs_pygam.py::test_lineargam_large_response_scale_and_offset|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    1.0073295474489126,
+    "test_inputs_pygam.py::test_lineargam_spline_linear_factor_terms|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    1.0071903883907003,
+    "test_inputs_pygam.py::test_lineargam_auto_terms_fit_statistics|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    1.0004837130265412,
+    "test_inputs_pygam.py::test_lineargam_spline_linear_factor_terms|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    1.0,
+    "test_inputs_pygam.py::test_lineargam_known_scale_gives_ubre|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    1.0,
+    "test_inputs_pygam.py::test_invgaussgam_known_scale|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    1.0,
+    "test_inputs_pygam.py::test_gammagam_known_scale_weights|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    0.9999978265136221,
+    "test_inputs_pygam.py::test_lineargam_large_response_scale_and_offset|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.9876186495193522,
+    "test_inputs_pygam.py::test_gam_link_and_distribution_objects_with_coef_callbacks|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    0.9839944334359264,
+    "test_inputs_pygam.py::test_lineargam_plural_kwargs_lam_nsplines_order|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.9628284252267503,
+    "test_inputs_pygam.py::test_summary_printed_numbers|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.9628282561853923,
+    "test_inputs_pygam.py::test_loglikelihood_and_score_with_weights[linear]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.9476621742589914,
+    "test_inputs_pygam.py::test_loglikelihood_and_score_with_weights[linear]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.9398797907161006,
+    "test_inputs_pygam.py::test_sample_y_other_families[positive-GammaGAM]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.78268454054128,
+    "test_inputs_pygam.py::test_lineargam_plural_kwargs_lam_nsplines_order|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.75,
+    "test_inputs_pygam.py::test_lineargam_known_scale_gives_ubre|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.7381689486332526,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-inverse-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.7233306722136604,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-identity-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.6837722339831621,
+    "test_inputs_pygam.py::test_invgaussgam_known_scale|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+   ],
+   [
+    0.614494396424003,
+    "test_inputs_pygam.py::test_gridsearch_default_lam_gcv|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+   ],
+   [
+    0.6062897280429791,
+    "test_inputs_pygam.py::test_lineargam_refit_warm_start|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.600262931951827,
+    "test_inputs_pygam.py::test_lineargam_without_intercept|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.6002629318670442,
+    "test_inputs_pygam.py::test_lineargam_duplicate_terms_deduplicated|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.6000000000000001,
+    "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[normal]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+   ],
+   [
+    0.6,
+    "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[normal]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+   ],
+   [
+    0.6,
+    "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[gamma]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+   ],
+   [
+    0.6,
+    "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[inv_gauss]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+   ],
+   [
+    0.5980824924875779,
+    "test_inputs_pygam.py::test_sample_y_other_families[positive-InvGaussGAM]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.5880674816731908,
+    "test_inputs_pygam.py::test_lineargam_scalar_kwargs_broadcast|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.5603781337561786,
+    "test_inputs_pygam.py::test_invgaussgam_fit|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.5584443562417643,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-inverse-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.5570712515696864,
+    "test_inputs_pygam.py::test_gammagam_estimated_scale|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.556928549549811,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-log-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.5527864045000421,
+    "test_inputs_pygam.py::test_gammagam_known_scale_weights|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+   ],
+   [
+    0.5510126665401939,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[inv_gauss-inv_squared-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.5189278147399746,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-inverse-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.516045056942053,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[gamma-identity-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.5024301393242656,
+    "test_inputs_pygam.py::test_lineargam_three_way_tensor|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.5,
+    "test_inputs_pygam.py::test_lineargam_known_scale_gives_ubre|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+   ],
+   [
+    0.5,
+    "test_inputs_pygam.py::test_gam_link_and_distribution_objects_with_coef_callbacks|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.49468821434611054,
+    "test_inputs_pygam.py::test_lineargam_sample_weights|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.42274864425221936,
+    "test_inputs_pygam.py::test_lineargam_three_way_tensor|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.4188807624068473,
+    "test_inputs_pygam.py::test_lineargam_linear_term_lam_zero_and_no_penalty|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.4129429285553801,
+    "test_inputs_pygam.py::test_lineargam_duplicate_terms_deduplicated|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.4129429285031323,
+    "test_inputs_pygam.py::test_lineargam_without_intercept|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.4118745807544009,
+    "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.9]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.40513250835109765,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-inverse-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.40372862396572284,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-log-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.40201563106657295,
+    "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.9]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.39982728536253054,
+    "test_inputs_pygam.py::test_gridsearch_default_lam_gcv|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+   ],
+   [
+    0.3986186249011297,
+    "test_inputs_pygam.py::test_lineargam_scalar_kwargs_broadcast|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3970422965611393,
+    "test_inputs_pygam.py::test_lineargam_unscaled_large_features|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.39521071178636796,
+    "test_inputs_pygam.py::test_lineargam_categorical_spline_dtype|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3887196515020333,
+    "test_inputs_pygam.py::test_lineargam_pandas_frame_and_integer_response|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.37998897236015106,
+    "test_inputs_pygam.py::test_lineargam_unscaled_large_features|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.37840476160737724,
+    "test_inputs_pygam.py::test_lineargam_factor_dummy_coding|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.3750283354865273,
+    "test_inputs_pygam.py::test_lineargam_one_dimensional_x|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.37502833548652703,
+    "test_inputs_pygam.py::test_lineargam_max_iter_one_and_logs|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.37296722123495485,
+    "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.1]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.37181504658439285,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[None]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3619888053543749,
+    "test_inputs_pygam.py::test_lineargam_tensor_with_factor_marginal|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3582831815491357,
+    "test_inputs_pygam.py::test_expectilegam_fit_expectile[0.1]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3543993590333921,
+    "test_inputs_pygam.py::test_lineargam_linear_term_lam_zero_and_no_penalty|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.35159939053855926,
+    "test_inputs_pygam.py::test_distribution_v_deviance_logpdf_phi_sample[normal]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+   ],
+   [
+    0.3503270814816155,
+    "test_inputs_pygam.py::test_lineargam_multiple_penalties_with_lams|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.34884059671073187,
+    "test_inputs_pygam.py::test_lineargam_tensor_of_linear_and_spline_terms|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.34595855113407886,
+    "test_inputs_pygam.py::test_lineargam_periodic_basis|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.34305526357511595,
+    "test_inputs_pygam.py::test_lineargam_tensor_by_variable|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.34241250799549217,
+    "test_inputs_pygam.py::test_lineargam_spline_order[1]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3411039331895942,
+    "test_inputs_pygam.py::test_lineargam_spline_order[0]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.340315954167774,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[periodic]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3362116823040327,
+    "test_inputs_pygam.py::test_lineargam_callable_penalty|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3323513939360095,
+    "test_inputs_pygam.py::test_lineargam_factor_dummy_coding|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.33196086993284263,
+    "test_inputs_pygam.py::test_invgaussgam_fit|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3295106745133248,
+    "test_inputs_pygam.py::test_lineargam_constant_feature|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3284848047203258,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[l2]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.32124081450018105,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-identity-gauss]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.32043751582350505,
+    "test_inputs_pygam.py::test_lineargam_spline_order[0]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.31979038464141296,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[convex]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3192974873526088,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[monotonic_dec]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.318338417138617,
+    "test_inputs_pygam.py::test_lineargam_spline_order[5]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.3124955921283133,
+    "test_inputs_pygam.py::test_lineargam_tensor_by_variable|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.3121196987731926,
+    "test_inputs_pygam.py::test_lineargam_narrow_edge_knots_extrapolation|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.31207678363205377,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[concave]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.30458694573870454,
+    "test_inputs_pygam.py::test_lineargam_by_variable_spline|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.30084629393446727,
+    "test_inputs_pygam.py::test_lineargam_spline_order[1]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.298839825736646,
+    "test_inputs_pygam.py::test_lineargam_tensor_of_linear_and_spline_terms|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.29872556600670885,
+    "test_inputs_pygam.py::test_lineargam_callable_penalty|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2967569994521777,
+    "test_inputs_pygam.py::test_lineargam_two_constraints_on_one_term|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.29631709649677684,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[inv_gauss-inv_squared-positive]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.29564207931537095,
+    "test_inputs_pygam.py::test_lineargam_pandas_frame_and_integer_response|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.29494339395298735,
+    "test_inputs_pygam.py::test_lineargam_multiple_penalties_with_lams|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2939194854440102,
+    "test_inputs_pygam.py::test_lineargam_constant_feature|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.29302893031449234,
+    "test_inputs_pygam.py::test_lineargam_one_dimensional_x|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2930289303144923,
+    "test_inputs_pygam.py::test_lineargam_max_iter_one_and_logs|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2928932188134525,
+    "test_inputs_pygam.py::test_gam_link_and_distribution_objects_with_coef_callbacks|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+   ],
+   [
+    0.29275748126276224,
+    "test_inputs_pygam.py::test_lineargam_refit_warm_start|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.290226270671019,
+    "test_inputs_pygam.py::test_lineargam_periodic_basis|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2891890370982874,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[None]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2844662983069513,
+    "test_inputs_pygam.py::test_lineargam_tensor_with_factor_marginal|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.28365662342503983,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[periodic]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2828892494228494,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[monotonic_dec]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.28211403326410667,
+    "test_inputs_pygam.py::test_lineargam_spline_penalty[l2]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.26572142424594963,
+    "test_inputs_pygam.py::test_lineargam_tensor_with_constraints|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.26222338393124084,
+    "test_inputs_pygam.py::test_gam_distribution_and_link[normal-identity-gauss]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.24849786690655382,
+    "test_inputs_pygam.py::test_lineargam_spline_order[5]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2380180376970808,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[convex]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.2371736480746225,
+    "test_inputs_pygam.py::test_lineargam_sample_weights|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.2337156868272931,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[concave]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.1726345484019892,
+    "test_inputs_pygam.py::test_lineargam_narrow_edge_knots_extrapolation|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.16117255449964582,
+    "test_inputs_pygam.py::test_lineargam_tensor_with_constraints|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.15697691308931364,
+    "test_inputs_pygam.py::test_lineargam_two_constraints_on_one_term|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.15017420609288634,
+    "test_inputs_pygam.py::test_lineargam_by_variable_spline|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.0999857399387907,
+    "test_inputs_pygam.py::test_gridsearch_objective_return_scores[AIC]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.09957353340315485,
+    "test_inputs_pygam.py::test_gridsearch_objective_return_scores[AICc]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+   ],
+   [
+    0.06773394452735584,
+    "test_inputs_pygam.py::test_lineargam_more_coefs_than_samples|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.02598064218779729,
+    "test_inputs_pygam.py::test_lineargam_categorical_spline_dtype|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.024749611078958653,
+    "test_inputs_pygam.py::test_lineargam_periodic_basis_explicit_edge_knots|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+   ],
+   [
+    0.019626171864686407,
+    "test_inputs_pygam.py::test_lineargam_more_coefs_than_samples|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.007964656452631213,
+    "test_inputs_pygam.py::test_lineargam_intercept_only|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.00796463161210219,
+    "test_inputs_pygam.py::test_lineargam_spline_constraint[monotonic_inc]|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ],
+   [
+    0.007219368779651035,
+    "test_inputs_pygam.py::test_lineargam_periodic_basis_explicit_edge_knots|test_inputs_pygam.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2618,
+  "merged": "2026-10-06",
+  "sha": "9a036cdf707c36246235ca051efb4cc52b405edd",
+  "entry": "* Fixed `BPTree.lca` returning wrong answers. With `i > j` it could return the wrong node, even for opening parentheses; given a node's closing parenthesis it could return a closing parenthesis rather than a node; and `lca(i, i)` returned the parent of a tip, reading past the end of the topology array for the root's closing parenthesis. Either parenthesis of a node now names it, the order of the two arguments does not matter, and a node is its own lowest common ancestor ([#2618](https://github.c",
+  "parent": "76d0c5f71fe12fab7768c96473aa4635c8e00359",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 147,
+  "compared": 927,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2572,
+  "merged": "2026-09-07",
+  "sha": "86678a684fb455f038cfba38dd42b79d38fb8d6c",
+  "entry": "* Fixed `ancombc` producing inaccurate global test results. The global test is now available through `ANCOMBCResult.global_test()` (see below) ([#2572](https://github.com/scikit-bio/scikit-bio/pull/2572)).",
+  "parent": "33600ee57ee3918789d1b27c869212226f95d142",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 147,
+  "compared": 927,
+  "newly_failing": 2,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [
+   "test_inputs_scikit_bio.py::test_ancombc_global_and_continuous",
+   "test_inputs_scikit_bio.py::test_ancombc_two_groups"
+  ],
+  "status": "ran"
+ },
+ {
+  "package": "scikit-bio",
+  "pr": 2509,
+  "merged": "2026-07-26",
+  "sha": "47773071ad9a9c3ebea558b803b27cd80cd7cda6",
+  "entry": "* Fixed inaccurate pseudo-F statistics from `permanova` on float32 distance matrices ([#2509](https://github.com/scikit-bio/scikit-bio/pull/2509)).",
+  "parent": "3fdd67933d08ff46083a5ff2fb9a7a954c7433d0",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 932,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9862,
+  "merged": "2026-06-26",
+  "sha": "303b0033ab295c2264b1168bd1c6d2b4abaad7af",
+  "entry": "- ``families.Binomial.deriv()`` was missing a division by ``n`` and returned an incorrect value; it now correctly returns ``1 - 2 * mu / n``. :pr:`9862`",
+  "parent": "46f2e6ddd2d2aed4599c85bdd51459b050185213",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 150,
+  "compared": 3722,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "statsmodels",
+  "pr": 9907,
+  "merged": "2026-08-11",
+  "sha": "3d94a596f5ae2f9e0f13f96d18534d9bbdb08822",
+  "entry": "- ``wald_test_terms`` reported the raw number of constraint rows as ``df_constraint``, rather than the rank-adjusted degrees of freedom that ``wald_test`` itself already computes; this was wrong for rank-deficient models (e.g. incomplete factorial designs). :pr:`9907`",
+  "parent": "193dd640a9244fcb2a2391f7ca060b93a85cc3d5",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 146,
+  "compared": 3582,
+  "newly_failing": 0,
+  "rerun": 6,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10177,
+  "merged": "2026-08-24",
+  "sha": "de5d2ccf61c780e8b28aa8cab4dfec0ef7d22b66",
+  "entry": "- Correct the knot-centering computation in ``get_knots_bsplines`` for splines with few interior knots, where it previously produced incorrect (non-equally-spaced) knots or raised. :pr:`10177`",
+  "parent": "02e6dc5ab45bd25011f4f52ca1675fb312977944",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 144,
+  "compared": 3480,
+  "newly_failing": 0,
+  "rerun": 5,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [
+   "test_inputs_statsmodels.py::test_regression_fdr_knockoff_effects"
+  ],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [
+   [
+    0.25,
+    "test_inputs_statsmodels.py::test_regression_fdr_knockoff_effects|test_inputs_statsmodels.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+   ]
+  ],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "statsmodels",
+  "pr": 10201,
+  "merged": "2026-08-25",
+  "sha": "af1dff6b163e7eb5d58fff616ee42d307ea780cc",
+  "entry": "- ``miso_lfilter`` selected the wrong output column for any number of input variables other than 2 or 3 (an ``IndexError`` for 1 variable, silently wrong output with no error for 4 or more). :pr:`10201`",
+  "parent": "4287f1eda5a170f98dc462d9c2710d64cf0d40f5",
+  "exit": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "green": 144,
+  "compared": 3478,
+  "newly_failing": 0,
+  "rerun": 5,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ },
+ {
+  "package": "xclim",
+  "pr": 2498,
+  "merged": "2026-12-18",
+  "sha": "61b5b8b5a6769aee40ff6eec35ce0c9c6372f3a6",
+  "entry": "* ``xclim.compute.heating_degree_days_approximation`` now converts the threshold to the units of ``tas`` instead of ``tasmax``, which gave wrong results when ``tasmax`` and ``tas`` had different units. (:pull:`2498`).",
+  "parent": "f14417a189379df1afc24dc782b10c51b7976535",
+  "exit": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "green": 148,
+  "compared": 776,
+  "newly_failing": 0,
+  "rerun": 0,
+  "draws": [
+   0,
+   0
+  ],
+  "drawn": {
+   "inside": 0,
+   "small": 0,
+   "moved": 0,
+   "unjudged": 0
+  },
+  "reordered": 0,
+  "near_zero": 0,
+  "gone": 0,
+  "recount": 0,
+  "unreadable": 0,
+  "not_kept": {
+   "sampled": [
+    0,
+    0
+   ],
+   "in_long_loops": [
+    0,
+    0
+   ],
+   "shortened_asserts": [
+    0,
+    0
+   ]
+  },
+  "moved_tests": [],
+  "shifted_tests": [],
+  "undecided_tests": [],
+  "moved": [],
+  "shifted": [],
+  "reordered_tests": [],
+  "failing_now": [],
+  "status": "ran"
+ }
+]

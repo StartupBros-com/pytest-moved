@@ -1,0 +1,12 @@
+{
+ "SALib-change1": "SALib-sonnet-1",
+ "lifelines-change1": "lifelines-sonnet-1",
+ "pastas-change1": "pastas-sonnet-1",
+ "pingouin-change1": "pingouin-haiku-1",
+ "pingouin-change2": "pingouin-haiku-2",
+ "pingouin-change3": "pingouin-sonnet-1",
+ "pvlib-change1": "pvlib-sonnet-1",
+ "scikit-posthocs-change1": "scikit-posthocs-haiku-1",
+ "scikit-posthocs-change2": "scikit-posthocs-haiku-2",
+ "scikit-posthocs-change3": "scikit-posthocs-sonnet-1"
+}

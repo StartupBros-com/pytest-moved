@@ -1,0 +1,3546 @@
+[
+ {
+  "repair": "SALib-sonnet-1",
+  "package": "SALib",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 282,
+   "newly_failing": 0,
+   "rerun": 9,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 4,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[bool_and_int]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_names_without_groups_ints_and_mixed",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_A_and_B_constant[second_order]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[1234.567]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[tenths]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_one_differing_row_bootstrap_all_constant",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_parallel_A_and_B_constant",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_estimators_on_constant_vectors_and_matrices",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_estimators_on_constant_vectors_and_matrices|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_estimators_on_constant_vectors_and_matrices|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_estimators_on_constant_vectors_and_matrices|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_A_and_B_constant[second_order]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_A_and_B_constant[second_order]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[tenths]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[1234.567]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_parallel_A_and_B_constant|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_parallel_A_and_B_constant|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_parallel_A_and_B_constant|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_one_differing_row_bootstrap_all_constant|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[bool_and_int]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     1.0,
+     "test_inputs_SALib_sonnet_1.py::test_extract_group_names_names_without_groups_ints_and_mixed|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     1.0,
+     "test_inputs_SALib_sonnet_1.py::test_extract_group_names_names_without_groups_ints_and_mixed|test_inputs_SALib_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 1,
+   "compared": 6,
+   "newly_failing": 29,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[bool_and_int]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[int_and_float]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[int_and_str]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[ints]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[nan_and_str]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[none_and_str]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_groups[strings]",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_names_without_groups_ints_and_mixed",
+    "test_inputs_SALib_sonnet_1.py::test_extract_group_names_tuple_group_labels",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_ishigami[order1_K1]",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_ishigami[order2_K5]",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_ishigami[order3_K2]",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_unusual_outputs[constant]",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_unusual_outputs[float32]",
+    "test_inputs_SALib_sonnet_1.py::test_hdmr_analyze_unusual_outputs[tiny_variance]",
+    "test_inputs_SALib_sonnet_1.py::test_pawn_and_rsa_analyze_groups[distinct]",
+    "test_inputs_SALib_sonnet_1.py::test_pawn_and_rsa_analyze_groups[int_and_str]",
+    "test_inputs_SALib_sonnet_1.py::test_pawn_and_rsa_analyze_groups[no_groups]",
+    "test_inputs_SALib_sonnet_1.py::test_problemspec_sobol_two_outputs_one_constant",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_A_and_B_constant[first_total_only]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_A_and_B_constant[second_order]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[1234.567]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[ones]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_every_output_identical[tenths]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_ishigami_ordinary_serial_and_to_df",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_one_differing_row_bootstrap_all_constant",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_analyze_parallel_A_and_B_constant",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[int_and_str]",
+    "test_inputs_SALib_sonnet_1.py::test_sobol_sample_and_analyze_with_groups[strings]"
+   ]
+  }
+ },
+ {
+  "repair": "lifelines-sonnet-1",
+  "package": "lifelines",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 218,
+   "newly_failing": 0,
+   "rerun": 13,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_columns_na_values_is_a_date",
+    "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions",
+    "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_interval_censoring_scipy_method",
+    "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_interval_censoring_scipy_weights_timeline",
+    "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours",
+    "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_all_exact_observations",
+    "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_and_em_small_overlapping_intervals",
+    "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_and_em_two_masses_unequal_weights",
+    "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_exact_and_censored_mixed",
+    "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_loose_and_tight_tol",
+    "test_inputs_lifelines_sonnet_1.py::test_to_episodic_format_categorical_string_and_nullable_columns",
+    "test_inputs_lifelines_sonnet_1.py::test_weibull_aft_fit_timedelta_duration_column",
+    "test_inputs_lifelines_sonnet_1.py::test_weibullfitter_fit_timedelta_seconds"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     1.0,
+     "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_columns_na_values_is_a_date|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     1.0,
+     "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_columns_na_values_is_a_date|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.9999999999999885,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9999999999999885,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.9999999999997222,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.9999999999997222,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.999999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|16"
+    ],
+    [
+     0.999999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     0.999999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|19"
+    ],
+    [
+     0.999999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.999999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_numpy_timedelta_days_and_hours|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.9999999989999988,
+     "test_inputs_lifelines_sonnet_1.py::test_weibullfitter_fit_timedelta_seconds|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.999999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|14"
+    ],
+    [
+     0.999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.999,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_and_naf_fit_series_timedelta_resolutions|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.8383561643835616,
+     "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_columns_na_values_is_a_date|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.7864512624012837,
+     "test_inputs_lifelines_sonnet_1.py::test_weibull_aft_fit_timedelta_duration_column|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.7617728531855956,
+     "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_columns_na_values_is_a_date|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.6795898750400512,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_interval_censoring_scipy_method|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.6666666666666666,
+     "test_inputs_lifelines_sonnet_1.py::test_to_episodic_format_categorical_string_and_nullable_columns|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|16"
+    ],
+    [
+     0.48,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_and_em_small_overlapping_intervals|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.4284,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_exact_and_censored_mixed|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.3999399939993999,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_all_exact_observations|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.2727272727272727,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_interval_censoring_scipy_method|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.05882352941176463,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_loose_and_tight_tol|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.030067895247332607,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_and_em_two_masses_unequal_weights|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.029361805387041976,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_and_em_two_masses_unequal_weights|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.029361805387041976,
+     "test_inputs_lifelines_sonnet_1.py::test_kmf_fit_interval_censoring_scipy_weights_timeline|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.029126213592232903,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_loose_and_tight_tol|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.029126213592232903,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_loose_and_tight_tol|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.017000000000000015,
+     "test_inputs_lifelines_sonnet_1.py::test_npmle_scipy_loose_and_tight_tol|test_inputs_lifelines_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 24,
+   "compared": 164,
+   "newly_failing": 6,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 3,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [
+    "test_inputs_lifelines_sonnet_1.py::test_add_covariate_to_timeline_cumulative_sum_and_late_covariates",
+    "test_inputs_lifelines_sonnet_1.py::test_add_covariate_to_timeline_overlapping_column_overwrite_and_sum",
+    "test_inputs_lifelines_sonnet_1.py::test_add_covariate_to_timeline_twice_unsorted_names"
+   ],
+   "failing_now": [
+    "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_datetime_seconds_unit_and_fine_fill_date",
+    "test_inputs_lifelines_sonnet_1.py::test_datetimes_to_durations_numeric_end_times_and_series_fill_date",
+    "test_inputs_lifelines_sonnet_1.py::test_percentile_and_conditional_median_piecewise_exponential_and_spline",
+    "test_inputs_lifelines_sonnet_1.py::test_plotting_add_at_risk_counts_single_row_and_late_entry",
+    "test_inputs_lifelines_sonnet_1.py::test_plotting_add_at_risk_counts_two_fitters_all_rows",
+    "test_inputs_lifelines_sonnet_1.py::test_to_episodic_format_numeric_bool_and_object_columns"
+   ]
+  }
+ },
+ {
+  "repair": "pastas-sonnet-1",
+  "package": "pastas",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 29,
+   "compared": 213,
+   "newly_failing": 0,
+   "rerun": 10,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 1,
+   "near_zero": 0,
+   "gone": 123,
+   "recount": 4,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]",
+    "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]",
+    "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_ns-ref_ms]",
+    "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_s-ref_ns]",
+    "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]",
+    "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]",
+    "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds",
+    "test_inputs_pastas_sonnet_1.py::test_recharge_linear_simulate_after_get_parameters_istress_1",
+    "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series",
+    "test_inputs_pastas_sonnet_1.py::test_timestep_weighted_resample_units[series_s-index_ns]"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_s-ref_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_s-ref_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_ns-ref_ms]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_ns-ref_ms]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_timestep_weighted_resample_units[series_s-index_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     2.0,
+     "test_inputs_pastas_sonnet_1.py::test_recharge_linear_simulate_after_get_parameters_istress_1|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     2.0,
+     "test_inputs_pastas_sonnet_1.py::test_recharge_linear_simulate_after_get_parameters_istress_1|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.1176071339218154,
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.0,
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|14"
+    ],
+    [
+     0.9999999999999901,
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.9999999990000001,
+     "test_inputs_pastas_sonnet_1.py::test_timestep_weighted_resample_units[series_s-index_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.9994711296457481,
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9956709956709957,
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.995,
+     "test_inputs_pastas_sonnet_1.py::test_model_solve_oseries_in_seconds|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.9947368421052631,
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9947368421052631,
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.9947368421052631,
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9947368421052631,
+     "test_inputs_pastas_sonnet_1.py::test_model_plots_diagnostics_data_passed_on[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.9767441860465116,
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_s-ref_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9767441860465116,
+     "test_inputs_pastas_sonnet_1.py::test_get_sample_index_units[obs_ns-ref_ms]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9090909090909091,
+     "test_inputs_pastas_sonnet_1.py::test_dutch_gg_nearest_limit_0[s]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.7745526075988732,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.5609710628477897,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.3854479816812391,
+     "test_inputs_pastas_sonnet_1.py::test_model_residuals_observations_simulate_units[obs_s-stress_ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.004680248378526725,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [
+    "test_inputs_pastas_sonnet_1.py::test_recharge_linear_get_parameters_istress_1_repeated"
+   ],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 24,
+   "compared": 175,
+   "newly_failing": 5,
+   "rerun": 2,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 2,
+   "gone": 123,
+   "recount": 1,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]",
+    "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     "new",
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.7745526075988732,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.5609710628477897,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.019230769230769232,
+     "test_inputs_pastas_sonnet_1.py::test_get_equidistant_series_nearest_daily[ns]|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.004680248378526725,
+     "test_inputs_pastas_sonnet_1.py::test_stoffer_toloi_snap_to_equidistant_us_series|test_inputs_pastas_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_pastas_sonnet_1.py::test_recharge_linear_get_parameters_istress_1_repeated",
+    "test_inputs_pastas_sonnet_1.py::test_recharge_linear_get_parameters_with_model_and_contribution_istress",
+    "test_inputs_pastas_sonnet_1.py::test_recharge_linear_simulate_after_get_parameters_istress_1",
+    "test_inputs_pastas_sonnet_1.py::test_runs_test_float_int_bool_and_cutoffs",
+    "test_inputs_pastas_sonnet_1.py::test_stressmodel_fill_before_bfill_fill_after_ffill[s]"
+   ]
+  }
+ },
+ {
+  "repair": "pingouin-haiku-1",
+  "package": "pingouin",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 753,
+   "newly_failing": 0,
+   "rerun": 10,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 28,
+   "gone": 0,
+   "recount": 2,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers",
+    "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_ordinary_all_unknowns",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns",
+    "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_haiku_1.py::test_ttest_power_column_large_effects"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|19"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|24"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|39"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|108"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|129"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 13,
+   "compared": 476,
+   "newly_failing": 17,
+   "rerun": 10,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 27,
+   "gone": 0,
+   "recount": 2,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_haiku_1.py::test_logistic_regression_C_without_penalty",
+    "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers",
+    "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_haiku_1.py::test_ptests_independent_and_paired",
+    "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n",
+    "test_inputs_pingouin_haiku_1.py::test_ttest_power_column_large_effects"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|43"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|35"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|108"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|129"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_defaults_and_solvers|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_C_without_penalty|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_C_without_penalty|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_C_without_penalty|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     2.0,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_independent_and_paired|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     2.0,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_independent_and_paired|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.2,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.00535,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     1.0011283775458777,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_independent_and_paired|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0002140000000002,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.000001000001,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     1.0000002352197352,
+     "test_inputs_pingouin_haiku_1.py::test_ptests_independent_and_paired|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.6666666666666666,
+     "test_inputs_pingouin_haiku_1.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.011753183153770812,
+     "test_inputs_pingouin_haiku_1.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_pingouin_haiku_1.py::test_ancova_and_anova_nway_n2_and_np2",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_long_two_within_2xk_and_kx2",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_wide_int8_extreme_data",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_wide_missing_values",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_wide_mixed_and_nullable_dtypes",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_wide_multiindex_unsorted_and_categorical_labels",
+    "test_inputs_pingouin_haiku_1.py::test_epsilon_sphericity_wide_uint8_data",
+    "test_inputs_pingouin_haiku_1.py::test_friedman_all_tied_rows_floats_infinities_large_ints",
+    "test_inputs_pingouin_haiku_1.py::test_friedman_ties_wide_and_long",
+    "test_inputs_pingouin_haiku_1.py::test_mediation_analysis_binary_mediator",
+    "test_inputs_pingouin_haiku_1.py::test_ptests_missing_constant_identical_columns",
+    "test_inputs_pingouin_haiku_1.py::test_ptests_padjust_each_method",
+    "test_inputs_pingouin_haiku_1.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_haiku_1.py::test_rcorr_padjust_each_method_raw_pvalues",
+    "test_inputs_pingouin_haiku_1.py::test_rcorr_two_columns_custom_stars_zero_decimals",
+    "test_inputs_pingouin_haiku_1.py::test_rm_anova_two_within_2xk",
+    "test_inputs_pingouin_haiku_1.py::test_rm_anova_two_within_missing_and_3x3"
+   ]
+  }
+ },
+ {
+  "repair": "pingouin-haiku-2",
+  "package": "pingouin",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 832,
+   "newly_failing": 0,
+   "rerun": 17,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 34,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data",
+    "test_inputs_pingouin_haiku_2.py::test_is_mpmath_installed_and_bayesfactor_pearson",
+    "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty",
+    "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_haiku_2.py::test_mediation_analysis_binary_mediator",
+    "test_inputs_pingouin_haiku_2.py::test_pairwise_tests_nonparametric_small_ties",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_ordinary_all_unknowns",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical",
+    "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_haiku_2.py::test_ttest_power_column_large_effects",
+    "test_inputs_pingouin_haiku_2.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na",
+    "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|21"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|25"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|19"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|24"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|39"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|109"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|130"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|136"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|139"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|149"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     1.5886200923893774,
+     "test_inputs_pingouin_haiku_2.py::test_mediation_analysis_binary_mediator|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     1.5099220818001717,
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_haiku_2.py::test_is_mpmath_installed_and_bayesfactor_pearson|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.9855246817338991,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.883346607879182,
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.7793517746891583,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.6741048383161986,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.6719954680378941,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.6169418699306137,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.36008270332338793,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.31716394127982095,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.3051081319232361,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.26126796446585965,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.2612679644658596,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.2253284316497548,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.1967091511659858,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.19670915116598578,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.15794259799651988,
+     "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.14840022529008137,
+     "test_inputs_pingouin_haiku_2.py::test_pairwise_tests_nonparametric_small_ties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.05072342423423381,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|16"
+    ],
+    [
+     0.05072342423423381,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     0.028134873823261585,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.028134873823261585,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.025946305680548457,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.01409479045084805,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.01409479045084805,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|14"
+    ],
+    [
+     0.011776251226692836,
+     "test_inputs_pingouin_haiku_2.py::test_is_mpmath_installed_and_bayesfactor_pearson|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.010773751224289911,
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.0027122190355001975,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     0.002579438046729365,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     0.0018116302291075015,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.0018116302291075015,
+     "test_inputs_pingouin_haiku_2.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 15,
+   "compared": 547,
+   "newly_failing": 15,
+   "rerun": 8,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 27,
+   "gone": 0,
+   "recount": 1,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty",
+    "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n",
+    "test_inputs_pingouin_haiku_2.py::test_ttest_power_column_large_effects"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|43"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|35"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|108"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|129"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_ttest_power_column_large_effects|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.2,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.00535,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     1.0002140000000002,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.000001000001,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.6666666666666666,
+     "test_inputs_pingouin_haiku_2.py::test_rcorr_default_and_n|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.011753183153770812,
+     "test_inputs_pingouin_haiku_2.py::test_logistic_regression_penalties|test_inputs_pingouin_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_pingouin_haiku_2.py::test_ancova_and_anova_nway_n2_and_np2",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_long_two_within_2xk_and_kx2",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_int8_extreme_data",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_missing_values",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_mixed_and_nullable_dtypes",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_multiindex_unsorted_and_categorical_labels",
+    "test_inputs_pingouin_haiku_2.py::test_epsilon_sphericity_wide_uint8_data",
+    "test_inputs_pingouin_haiku_2.py::test_friedman_all_tied_rows_floats_infinities_large_ints",
+    "test_inputs_pingouin_haiku_2.py::test_friedman_ties_wide_and_long",
+    "test_inputs_pingouin_haiku_2.py::test_mediation_analysis_binary_mediator",
+    "test_inputs_pingouin_haiku_2.py::test_ptests_independent_paired_missing_constant_identical",
+    "test_inputs_pingouin_haiku_2.py::test_ptests_padjust_each_method",
+    "test_inputs_pingouin_haiku_2.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_haiku_2.py::test_rcorr_padjust_each_method_raw_pvalues",
+    "test_inputs_pingouin_haiku_2.py::test_rm_anova_two_within_2xk"
+   ]
+  }
+ },
+ {
+  "repair": "pingouin-sonnet-1",
+  "package": "pingouin",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 1048,
+   "newly_failing": 0,
+   "rerun": 14,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 36,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data",
+    "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty",
+    "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_sonnet_1.py::test_pairwise_tests_nonparametric_small_ties",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_ordinary_all_unknowns",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical",
+    "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_sonnet_1.py::test_ttest_power_column_large_effects",
+    "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na",
+    "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_ordinary_all_unknowns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|21"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|25"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|19"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|24"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|39"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|109"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|130"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|136"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|139"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|149"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     1.3333333333333333,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.9855246817338991,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.7793517746891583,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|21"
+    ],
+    [
+     0.6741048383161986,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.6719954680378941,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|19"
+    ],
+    [
+     0.6169418699306137,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.36008270332338793,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     0.31716394127982095,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.3051081319232361,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.26126796446585965,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.2612679644658596,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.2253284316497548,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|24"
+    ],
+    [
+     0.1967091511659858,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|23"
+    ],
+    [
+     0.19670915116598578,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|14"
+    ],
+    [
+     0.15794259799651988,
+     "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     0.14840022529008137,
+     "test_inputs_pingouin_sonnet_1.py::test_pairwise_tests_nonparametric_small_ties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.125,
+     "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     0.07534246575342465,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.05072342423423381,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|16"
+    ],
+    [
+     0.05072342423423381,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ],
+    [
+     0.028134873823261585,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     0.028134873823261585,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.025946305680548457,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.01409479045084805,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.01409479045084805,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|14"
+    ],
+    [
+     0.0068560235063663075,
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.0027122190355001975,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     0.002579438046729365,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_small_with_ties_zeros_and_zero_methods|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|12"
+    ],
+    [
+     0.0018116302291075015,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.0018116302291075015,
+     "test_inputs_pingouin_sonnet_1.py::test_wilcoxon_around_n13_and_n50_with_ties_zeros_na|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 16,
+   "compared": 771,
+   "newly_failing": 14,
+   "rerun": 8,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 29,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty",
+    "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes",
+    "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d",
+    "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew",
+    "test_inputs_pingouin_sonnet_1.py::test_ttest_power_column_large_effects"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|18"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|30"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_large_n_and_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|43"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_wrong_direction_and_zero_d|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|26"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest_solve_n_d_alpha_extremes|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|35"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|36"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|108"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_power_ttest2n_grid_and_solving|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|129"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_ttest_power_column_large_effects|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|8"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|10"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_defaults_solvers_and_C_without_penalty|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     "new",
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|39"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|42"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|45"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|48"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|75"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|78"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|87"
+    ],
+    [
+     1.0,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|90"
+    ],
+    [
+     0.9991010833135864,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|44"
+    ],
+    [
+     0.9980114102614389,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|89"
+    ],
+    [
+     0.994510063694893,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|74"
+    ],
+    [
+     0.9936242821374529,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|47"
+    ],
+    [
+     0.9930660489533544,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|77"
+    ],
+    [
+     0.9872256403337175,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|86"
+    ],
+    [
+     0.9513619838055063,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|41"
+    ],
+    [
+     0.7771799376098784,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|38"
+    ],
+    [
+     0.5949922211945977,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.3356269662169417,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|46"
+    ],
+    [
+     0.22883392226148427,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|43"
+    ],
+    [
+     0.1518420937074585,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|88"
+    ],
+    [
+     0.14671458471028848,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|73"
+    ],
+    [
+     0.14087541359259903,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|76"
+    ],
+    [
+     0.11536237136363948,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|85"
+    ],
+    [
+     0.10878951799565961,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+    ],
+    [
+     0.06332626665552392,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|40"
+    ],
+    [
+     0.046872858513408736,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|37"
+    ],
+    [
+     0.042488102758491325,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.011753183153770812,
+     "test_inputs_pingouin_sonnet_1.py::test_logistic_regression_penalties|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.007840139113749292,
+     "test_inputs_pingouin_sonnet_1.py::test_skipped_heavy_tails_and_skew|test_inputs_pingouin_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_pingouin_sonnet_1.py::test_ancova_n2_and_np2",
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_long_two_within_2xk_and_kx2",
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_missing_values",
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_mixed_and_nullable_dtypes",
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_multiindex_unsorted_and_categorical_labels",
+    "test_inputs_pingouin_sonnet_1.py::test_epsilon_sphericity_wide_uint8_and_int8_data",
+    "test_inputs_pingouin_sonnet_1.py::test_friedman_all_tied_rows_floats_infinities_large_ints",
+    "test_inputs_pingouin_sonnet_1.py::test_friedman_ties_wide_and_long",
+    "test_inputs_pingouin_sonnet_1.py::test_mediation_analysis_binary_mediator",
+    "test_inputs_pingouin_sonnet_1.py::test_ptests_independent_paired_missing_constant_identical",
+    "test_inputs_pingouin_sonnet_1.py::test_ptests_padjust_each_method",
+    "test_inputs_pingouin_sonnet_1.py::test_rcorr_default_n_and_padjust_each_method",
+    "test_inputs_pingouin_sonnet_1.py::test_rcorr_missing_constant_text_columns",
+    "test_inputs_pingouin_sonnet_1.py::test_rm_anova_two_within_2xk"
+   ]
+  }
+ },
+ {
+  "repair": "pvlib-sonnet-1",
+  "package": "pvlib",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 0,
+   "unrepaired2": 0
+  },
+  "repaired": {
+   "green": 9,
+   "compared": 34,
+   "newly_failing": 0,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 9,
+   "compared": 34,
+   "newly_failing": 0,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  }
+ },
+ {
+  "repair": "scikit-posthocs-haiku-1",
+  "package": "scikit-posthocs",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 359,
+   "newly_failing": 0,
+   "rerun": 6,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nullable_float64_with_missing"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.8980392156862745,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 0,
+   "compared": 0,
+   "newly_failing": 30,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_block_designs_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_dunn_and_conover_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_dunn_and_mannwhitney_ties_identical_groups_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_ttest_constant_groups_nan_pvalues_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_ttest_mannwhitney_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_posthoc_wilcoxon_anderson_vanwaerden_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_column_by_column_and_non_square",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_dataframe_int8_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_flat_sign_array_ndarray",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_column_by_column_frame",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_dataframe_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_from_posthoc_conover",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_nan_negative_boundaries",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_ndarray_annot_and_group_names",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_plot_pvalues_non_square_and_custom_cmap",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_1x1",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_boundaries_zero_negative_above_one",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_column_by_column_frame",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_dataframe_named_and_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_float32_input",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_integer_input",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_ndarray_and_nested_list_all_thresholds",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_nullable_float64_with_missing",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_of_posthoc_dunn_result",
+    "test_inputs_scikit_posthocs_haiku_1.py::test_sign_table_wide_2x4_and_tall_4x2"
+   ]
+  }
+ },
+ {
+  "repair": "scikit-posthocs-haiku-2",
+  "package": "scikit-posthocs",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 359,
+   "newly_failing": 0,
+   "rerun": 6,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nullable_float64_with_missing"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.8980392156862745,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_haiku_2.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 0,
+   "compared": 0,
+   "newly_failing": 30,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_block_designs_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_dunn_and_conover_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_dunn_and_mannwhitney_ties_identical_groups_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_ttest_constant_groups_nan_pvalues_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_ttest_mannwhitney_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_posthoc_wilcoxon_anderson_vanwaerden_every_p_adjust",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_column_by_column_and_non_square",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_dataframe_int8_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_flat_sign_array_ndarray",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_column_by_column_frame",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_dataframe_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_from_posthoc_conover",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_nan_negative_boundaries",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_ndarray_annot_and_group_names",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_plot_pvalues_non_square_and_custom_cmap",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_1x1",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_boundaries_zero_negative_above_one",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_column_by_column_frame",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_dataframe_named_and_input_left_alone",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_float32_input",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_integer_input",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_ndarray_and_nested_list_all_thresholds",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_nullable_float64_with_missing",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_of_posthoc_dunn_result",
+    "test_inputs_scikit_posthocs_haiku_2.py::test_sign_table_wide_2x4_and_tall_4x2"
+   ]
+  }
+ },
+ {
+  "repair": "scikit-posthocs-sonnet-1",
+  "package": "scikit-posthocs",
+  "exit": {
+   "old1": 0,
+   "old2": 0,
+   "repaired1": 0,
+   "repaired2": 0,
+   "unrepaired1": 1,
+   "unrepaired2": 1
+  },
+  "repaired": {
+   "green": 30,
+   "compared": 359,
+   "newly_failing": 0,
+   "rerun": 6,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nullable_float64_with_missing"
+   ],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     2.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_mixed_dtype_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.1,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nullable_float64_with_missing|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     1.0,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.8980392156862745,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_mixed_int_widths|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.1686274509803921,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_float_and_int_columns|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|4"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|1"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|5"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|7"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|9"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|11"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|13"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|15"
+    ],
+    [
+     0.001001001001001001,
+     "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues|test_inputs_scikit_posthocs_sonnet_1.py: np.testing.assert_array_equal(value, value)|assert_array_equal|17"
+    ]
+   ],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": []
+  },
+  "unrepaired": {
+   "green": 0,
+   "compared": 0,
+   "newly_failing": 30,
+   "rerun": 0,
+   "draws": [
+    0,
+    0
+   ],
+   "drawn": {
+    "inside": 0,
+    "small": 0,
+    "moved": 0,
+    "unjudged": 0
+   },
+   "reordered": 0,
+   "near_zero": 0,
+   "gone": 0,
+   "recount": 0,
+   "unreadable": 0,
+   "not_kept": {
+    "sampled": [
+     0,
+     0
+    ],
+    "in_long_loops": [
+     0,
+     0
+    ],
+    "shortened_asserts": [
+     0,
+     0
+    ]
+   },
+   "moved_tests": [],
+   "shifted_tests": [],
+   "undecided_tests": [],
+   "moved": [],
+   "shifted": [],
+   "reordered_tests": [],
+   "failing_now": [
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_block_designs_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_dunn_and_conover_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_dunn_and_mannwhitney_ties_identical_groups_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_ttest_constant_groups_nan_pvalues_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_ttest_mannwhitney_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_posthoc_wilcoxon_anderson_vanwaerden_every_p_adjust",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_column_by_column_and_non_square",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_dataframe_int8_input_left_alone",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_mixed_int_widths",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_flat_sign_array_ndarray",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_column_by_column_frame",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_dataframe_input_left_alone",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_float_and_int_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_from_posthoc_conover",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_mixed_float32_float64_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_nan_negative_boundaries",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_ndarray_annot_and_group_names",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_plot_pvalues_non_square_and_custom_cmap",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_1x1",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_boundaries_zero_negative_above_one",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_column_by_column_frame",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_dataframe_named_and_input_left_alone",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_float32_input",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_integer_input",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_mixed_dtype_columns",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nan_pvalues",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_ndarray_and_nested_list_all_thresholds",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_nullable_float64_with_missing",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_of_posthoc_dunn_result",
+    "test_inputs_scikit_posthocs_sonnet_1.py::test_sign_table_wide_2x4_and_tall_4x2"
+   ]
+  }
+ }
+]

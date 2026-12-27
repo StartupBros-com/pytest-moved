@@ -1,0 +1,55 @@
+{
+ "package": "photutils",
+ "pr": 2371,
+ "merged": "2026-08-17",
+ "sha": "4a182610e56b436359aea9711c8f145803831d72",
+ "entry": "- Fixed ``RadialProfile.data_profile`` so that its values are always consistent with the current profile normalization. Previously, if ``normalize`` was called before ``data_profile`` was first accessed, the raw (unnormalized) values were returned, and a subsequent ``unnormalize`` call then incorrectly multiplied those raw values by the normalization. [#2371]",
+ "parent": "3812cd9f2f325ee0ab03b91fee39c90ff0d5d52e",
+ "exit": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "green": 148,
+ "compared": 2076,
+ "newly_failing": 0,
+ "rerun": 0,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   30,
+   30
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}

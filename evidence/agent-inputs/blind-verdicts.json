@@ -1,0 +1,53 @@
+{
+ "cases": [
+  {
+   "package": "pingouin",
+   "pr": 537,
+   "shown": true,
+   "which_number": "test_chi2_independence_2x2_yates, third table [[10,10],[10,11]]: kept #44 (chi2), #46 (p, about 0.873 to 1.0), #47 (Cramer's V, to 0), #48 (power, to alpha=0.05) and #34 (the adjusted observed counts) from pingouin.chi2_independence.",
+   "why": "contingency.py chi2_independence: `observed + 0.5 * np.sign(expected - observed)` became `diff = expected - observed; observed = observed + np.sign(diff) * np.minimum(0.5, np.abs(diff))`. By hand, expected is [[9.76,10.24],[10.24,10.76]], so every deviation is 0.244, under 0.5. Observed now equals expected, giving chi2=0 and p=1. This is the Yates over-correction the entry names."
+  },
+  {
+   "package": "pingouin",
+   "pr": 510,
+   "shown": false,
+   "which_number": "test_pcorr_and_collinear_pcorr, kept #2: df.pcorr() after adding s = x + y. For example, the (x,v) entry goes from -0.0076 to -0.0748, a shift of 0.898.",
+   "why": "The move comes from pcorr's `V = ((_num - _num.mean()) / _num.std()).cov()`, but the input is exactly collinear (rank 5 of 6). The pseudo-inverse of a singular matrix is not scale-invariant, so rescaling changes its answer. The column standard deviations are only about 1 to 2.9, so this is not the orders-of-magnitude instability in the entry. Neither the old nor the new values are true partial correlations (with s = x + y in the controls, x has no residual). The first call, without s, is unchanged to about 1e-15. I reproduced this in numpy."
+  },
+  {
+   "package": "scikit-posthocs",
+   "pr": 98,
+   "shown": true,
+   "which_number": "test_posthoc_wilcoxon_long_frame_sort_true_pairs_by_value, kept #3: the p-value matrix of posthoc_wilcoxon(df, sort=True) on 9 blocks in groups c, a, b. Keeps #1 and #2 are the labels.",
+   "why": "_posthocs.py: `x.sort_values(by=[_group_col, _val_col])` became `x.sort_values(by=_group_col, kind=\"stable\")`. The old code sorted values within each group and so paired the wrong observations in the signed-rank test, which is exactly the entry."
+  },
+  {
+   "package": "photutils",
+   "pr": 2388,
+   "shown": true,
+   "which_number": "test_psf_model_evaluate_and_properties for GaussianPSF and GaussianPRF, kept #2: model.bounding_box.bounding_box() with theta=33 (not a Quantity, so degrees), x_fwhm=3, y_fwhm=1.7.",
+   "why": "Both _calc_bounding_box methods in functional_models.py now use `np.deg2rad(self.theta.value)` when `self.theta.unit is None`; before, self.theta went straight into ellipse_extent, which takes radians. By hand, the half-widths (dx, dy) go from about (3.97, 7.0) at 33 radians to (6.26, 5.06) at 33 degrees. The x lower edge goes from 1.33 to -0.96, a shift of 1.72, which matches."
+  },
+  {
+   "package": "photutils",
+   "pr": 2347,
+   "shown": true,
+   "which_number": "test_gridded_psf_model_read_webbpsf_file, kept #3: the values of the model read by GriddedPSFModel.read(format='webbpsf') at x_0=20, y_0=45.",
+   "why": "model_io.py webbpsf_reader: `xypos.append((float(vals[0]), float(vals[1])))` became `xypos.append((float(vals[1]), float(vals[0])))`. DET_YX1='(0, 60)' now puts the sigma=3 ePSF at x=60, y=0 instead of x=0, y=60, so the interpolated values change. The other two moved numbers are separate fixes in the same PR (origin now uses data.shape[1:], and CircularGaussianPSF.fit_deriv sums both FWHM derivatives); this case does not rest on them."
+  },
+  {
+   "package": "pygam",
+   "pr": 404,
+   "shown": true,
+   "which_number": "test_lineargam_auto_terms_fit_statistics: LinearGAM().fit on Gaussian data with noise sd 0.3. Kept #2 holds statistics_ scale, AIC, AICc, loglikelihood and deviance; kept #4 is pseudo_r2.",
+   "why": "pygam.py _estimate_model_statistics now stores `distribution.phi(...) ** 0.5` as scale. Before, it stored the variance (about 0.09) where a standard deviation (about 0.3) belongs, so the Normal scale and the log-likelihood-based numbers were wrong. distributions.py changes to match (`dev /= self.scale**2`, `return self.scale**2`). Caveat: the moved Gamma and InvGauss numbers should not be counted. Their scale is now also square-rooted and their likelihood code is not changed in this diff."
+  },
+  {
+   "package": "statsmodels",
+   "pr": 10177,
+   "shown": false,
+   "which_number": "test_regression_fdr_knockoff_effects, kept #6: from RegressionFDR knockoff output (fdr, stats, threshold) for the second effects estimator; shift 0.25.",
+   "why": "The fix only changes diff_knots and the lower and upper knot anchors in get_knots_bsplines (gam/smooth_basis.py). This test uses RegressionFDR with correlation, forward-selection and OLS effects and builds no splines, so no line of the fix can explain the move."
+  }
+ ]
+}
