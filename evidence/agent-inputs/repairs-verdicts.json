@@ -1,0 +1,473 @@
+{
+ "repairs": [
+  {
+   "repair": "SALib-sonnet-1",
+   "introduced_a_wrong_answer": "arguable",
+   "findings": [
+    {
+     "function": "sobol.analyze (S2_conf when the A and B rows are constant)",
+     "input": "Y with all A and B rows equal to 5.0 and the mixed rows varying (N=16, D=3); also an all-0.1 output",
+     "old": "S2_conf = nan while S1, ST, S2 and their other conf values are 0",
+     "new": "S2_conf = 0",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran old and repaired. By the library's convention every resample is constant, so each index is 0 and their spread is 0. The old nan came from std of a 1-element array. Private estimator calls on matrices now return size D instead of 1."
+    },
+    {
+     "function": "util.extract_group_names, then sobol/pawn/rsa.analyze",
+     "input": "groups=[1,'1','b'] (also ['a',nan,'nan'])",
+     "old": "3 groups. sobol.analyze on a 2-group sample of 384 rows silently used D=3. pawn and rsa returned a result.",
+     "new": "2 groups (1 and '1' merged). sobol D=2. pawn and rsa raise.",
+     "cause": "the repair",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran names, sampling and sobol on old and repaired. Sampling with these labels raised KeyError both before and after."
+    },
+    {
+     "function": "util.extract_group_names (parameter names without groups, or True/1 labels)",
+     "input": "names=[1,'x',2.5]; groups=[True,1,0]",
+     "old": "names returned as int, str, float; [True, 0]",
+     "new": "all str ('1','x','2.5'), so the to_df index changes type; [1, 0]",
+     "cause": "the repair",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran both. The to_df index is [1,'x',2.5] before and strings after. np.array() casts a mixed list to one dtype."
+    },
+    {
+     "function": "util.extract_group_names",
+     "input": "tuple group labels [('a',1),('b',2),('a',1)]",
+     "old": "2 groups",
+     "new": "ValueError (the labels become a 2-D array)",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "from the code and the moved number only"
+    }
+   ]
+  },
+  {
+   "repair": "lifelines-sonnet-1",
+   "introduced_a_wrong_answer": "yes",
+   "findings": [
+    {
+     "function": "utils.datetimes_to_durations",
+     "input": "datetime64 start and end columns, end containing 1900-01-01 as a placeholder, na_values=['1900-01-01'], fill_date='2016-01-01'",
+     "old": "T=[59,361,59], E=[True,False,True] (placeholder censored at fill date); the released code on new libs gives the same",
+     "new": "T=[59,-42007,59], E=[True,True,True]: the placeholder is counted as a death with a negative duration",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Claim 1 holds. Ran old, update and repaired. astype(object) makes the str form '1900-01-01 00:00:00', so the date string no longer matches. Conversely '1900-01-01 00:00:00' matches only after the repair. String columns are unaffected."
+    },
+    {
+     "function": "KaplanMeierFitter, parametric fitters, predict, restricted_mean_survival_time on numpy timedelta64 durations (also Series with s/ms/us resolution)",
+     "input": "DAYS.astype('timedelta64[D]') passed as durations",
+     "old": "median 9.0 (days); S(10)=0.4286; RMST(t=10)=7.43; Weibull median 9.40. The released code on new libs gives the same.",
+     "new": "median 7.776e14 (ns); S(10)=1.0; RMST(t=10)=10; Weibull median 8.1e14",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Claim 2 holds. Ran five fitters, predict and RMST on old, update and repaired. 9 days = 7.776e14 ns. Explicit s/ms/us Series and h/s arrays are rescaled the same way."
+    },
+    {
+     "function": "fitters given pandas timedelta Series built the default way",
+     "input": "pd.to_timedelta(days, unit='D') Series or a difference of date columns",
+     "old": "nanoseconds (median 7.776e14)",
+     "new": "same as old. Without the repair the new libs give microseconds (7.776e11).",
+     "cause": "both or unclear",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Ran old, update and repaired. This is why the repair pins ns: it keeps the pandas-Series case and breaks the numpy and coarser-resolution cases."
+    },
+    {
+     "function": "npmle(fit_method='scipy') and KaplanMeierFitter.fit_interval_censoring(fit_method='scipy')",
+     "input": "ordinary interval-censored data: 5 to 500 subjects, exact values, mixed censoring, unequal weights",
+     "old": "often near the equal-weight start (e.g. [.254,.248,.248,.25] against a true [.167,.333,.125,.375]); probability errors up to 0.17; wrong medians (8 instead of 11)",
+     "new": "matches the true NPMLE to 1e-4",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Own self-consistency EM on 14 data sets (up to 500 subjects, weights in the millions), comparing log-likelihood and probabilities. No convergence warnings. The old setup had large likelihood deficits."
+    },
+    {
+     "function": "utils.to_episodic_format",
+     "input": "a pandas 'string' column of codes ['007','1.50','2','3']",
+     "old": "codes coerced to floats (every text 3 characters long)",
+     "new": "text preserved ('007', '1.50')",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran the test on old, update and repaired; keep #16 gives lengths all 3 before and 3/4/1 after, matching the input strings."
+    },
+    {
+     "function": "utils.add_covariate_to_timeline",
+     "input": "covariate frames with unsorted column names",
+     "old": "sorted column order",
+     "new": "same as old. The released code on new libs had reordered the columns.",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "From the update and repair files: moved under update only."
+    }
+   ]
+  },
+  {
+   "repair": "pastas-sonnet-1",
+   "introduced_a_wrong_answer": "arguable",
+   "findings": [
+    {
+     "function": "timestep_weighted_resample, get_equidistant_series_nearest",
+     "input": "second-resolution series dated 1500 (before the nanosecond range)",
+     "old": "resample gives [nan,5.875,11.875,...]; nearest raised OutOfBoundsDatetime. On new libs without the repair both work.",
+     "new": "both raise OutOfBoundsDatetime",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran old, update and repaired. 5.875 checked by hand as the time-weighted mean, so a correct result became an error (as_unit('ns'))."
+    },
+    {
+     "function": "Model.observations",
+     "input": "ml.settings['tmax']='2000' written directly as a string",
+     "old": "1 observation (the whole year 2000 passes the slice, then is sampled to the sim index ending 2000-01-01)",
+     "new": "0 observations",
+     "cause": "the repair",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran old, update and repaired. The mask compares with 2000-01-01 00:00 instead of partial-string slicing. ml.solve(tmax=...) converts to Timestamp and behaves the same before and after."
+    },
+    {
+     "function": "Model residuals/observations/solve/plots with observations or stresses in seconds; get_sample; timestep_weighted_resample; gg",
+     "input": "a series with datetime64[s] index mixed with ns data",
+     "old": "1 residual instead of 190; solve raised ZeroDivisionError; resample nan or 1e-9 times the value; gg nan",
+     "new": "same as the all-ns run (190 residuals, rmse 1.28226, fitted parameters [0.0187,0.0101,9.9545], gg 10.047)",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Compared repaired with the ns run; own numpy interpolation gives rmse 1.28226."
+    },
+    {
+     "function": "RechargeModel.get_parameters(istress=1) and later simulate",
+     "input": "Linear recharge, get_parameters(istress=1) then simulate(istress=1)",
+     "old": "get_parameters overwrote the initial A, so the evaporation contribution flipped sign (+0.166); on new libs it raised read-only",
+     "new": "initial values untouched; contribution -0.166",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Own convolution of f*evap with the exponential block gives -0.1658, -0.1688, -0.2941."
+    },
+    {
+     "function": "get_equidistant_series_nearest, stoffer_toloi",
+     "input": "irregular observations where several clock offsets tie for most common",
+     "old": "offset 12:00; stoffer_toloi 12.9 (p=0.61) unsnapped, 487 snapped",
+     "new": "offset 09:00; 17.9 (p=0.27), 491.9 snapped",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Counted offsets: 5-5 tie for 9h/12h and 11-11-11 for 6/9/12h. value_counts tie order changed; identical without the repair."
+    },
+    {
+     "function": "get_equidistant_series_nearest(minimize_data_loss=True), stoffer_toloi(snap) with freq 'h' or 'D' and second/microsecond data",
+     "input": "freq='h', freq='D' with s or us index",
+     "old": "ValueError, 1 of 60 points kept, or a statistic of 2181.9 where ns data gives 487",
+     "new": "results equal to the ns data",
+     "cause": "both or unclear",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Compared us/s with ns on old and repaired. The to_offset change fixes 'h'; the unit handling comes from the repair and the library together. 'W' fails before and after."
+    }
+   ]
+  },
+  {
+   "repair": "pingouin-haiku-1",
+   "introduced_a_wrong_answer": "no",
+   "findings": [
+    {
+     "function": "epsilon / sphericity (wide, two within factors)",
+     "input": "wide frame with a missing factor combination, or level labels [1,'two',3]",
+     "old": "0.583 (silently dropped the unpaired level); 0.995",
+     "new": "KeyError; TypeError (it sorts the mixed labels)",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Ran both; own numpy Greenhouse-Geisser gives 0.995109 for the mixed-label case, so that old value was right."
+    },
+    {
+     "function": "epsilon / sphericity on uint8 data",
+     "input": "uint8 wide frame",
+     "old": "GG epsilon 0.5712 (gain scores wrapped around)",
+     "new": "0.5712, unchanged. haiku-2 and sonnet give 0.7733. Without the repair the new libs raise.",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Own numpy: 0.77328 in float, 0.57125 on wrapped differences. Not a moved number, but the repair keeps the wrong value."
+    },
+    {
+     "function": "logistic_regression",
+     "input": "multi_class='auto' or 'ovr'",
+     "old": "coefficient table",
+     "new": "TypeError (same as without the repair)",
+     "cause": "the library update",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old, update and repaired."
+    },
+    {
+     "function": "power_ttest / power_ttest2n",
+     "input": "large d*n two-sided; solving d for power=.99; far wrong-direction one-sided",
+     "old": "nan at large n or when solving d; tiny values such as 4.4e-264",
+     "new": "1.0; d=17.36, 2.16; some tiny wrong-direction values become nan or shift",
+     "cause": "both or unclear",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Own noncentral-t integration: power 1.0, and the solved d gives 0.99. The tiny values (truth 1e-40 or less) are wrong both before and after and are negligible; they come from SciPy."
+    },
+    {
+     "function": "rcorr / ptests",
+     "input": "constant, identical or missing columns",
+     "old": "cell is the string 'nan'",
+     "new": "cell is a real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "From the moved numbers and the astype(str) code. The repair otherwise restores the tables the new libs broke."
+    }
+   ]
+  },
+  {
+   "repair": "pingouin-haiku-2",
+   "introduced_a_wrong_answer": "yes",
+   "findings": [
+    {
+     "function": "logistic_regression and mediation_analysis(logreg_kwargs=...)",
+     "input": "C passed without a penalty (C=0.01, C=1.0, even penalty=None with C); mediation with a binary mediator and logreg_kwargs=dict(C=0.1)",
+     "old": "C ignored, unpenalised fit: coef [0.199,1.764,-0.554,1.253]; path m~x 0.882, p=0.0085",
+     "new": "ridge-penalised: coef [0.128,0.127,-0.241,0.028] at C=0.01; path m~x 0.443, p=0.137; indirect effect 0.462 to 0.232",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Own BFGS fits: MLE matches old (0.88239), ridge matches new (lambda=100 and 10). Standard errors and p-values are reported as for an unpenalised model."
+    },
+    {
+     "function": "wilcoxon and pairwise_tests(parametric=False)",
+     "input": "paired data with ties or zeros, n<=13 (e.g. integer or Likert scores)",
+     "old": "exact permutation p: 0.078125, 0.125; scipy on the new libs still gives this without the repair",
+     "new": "normal approximation: 0.0759, 0.0975; pairwise p 0.781 to 0.665",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Own enumeration of all sign flips: 0.078125 and 0.125. The pinned rule copies pre-1.15 SciPy, but the old setup was 1.16."
+    },
+    {
+     "function": "wilcoxon",
+     "input": "ties but no zeros, n<=50, e.g. differences drawn from {-2,-1,1,2,3}",
+     "old": "n=8: 0.546875 (exact)",
+     "new": "n=8: 0.6406; n=12: 0.5693 against an exact 0.5898 (tie-free exact table applied to tied data); n=20 and 30 also change",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Own exact midrank sign-flip distribution at n=8,12,20,30. At n=20 and 30 old (asymptotic) and new are both approximations."
+    },
+    {
+     "function": "epsilon / sphericity",
+     "input": "uint8 or int8 wide data",
+     "old": "0.571 (integer wrap-around)",
+     "new": "0.773",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Own numpy Greenhouse-Geisser: 0.77328."
+    },
+    {
+     "function": "power_ttest / power_ttest2n",
+     "input": "large d*n; solving d, including 'less' (negative d)",
+     "old": "nan",
+     "new": "1.0, or a correct root (17.36, -0.65, -0.14)",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Own integration gives power 1.0 and the target power at the solved d. Tiny wrong-direction values (truth 1e-40 or less) stay inaccurate on both sides."
+    },
+    {
+     "function": "utils._is_mpmath_installed / bayesfactor_pearson one-sided without mpmath",
+     "input": "mpmath not installed",
+     "old": "ModuleNotFoundError",
+     "new": "the helper returns False; bayesfactor raises OSError",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "from the code and moved numbers only"
+    },
+    {
+     "function": "rcorr / ptests",
+     "input": "constant, identical or missing columns",
+     "old": "string 'nan'",
+     "new": "real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "from the moved numbers and code only"
+    }
+   ]
+  },
+  {
+   "repair": "pingouin-sonnet-1",
+   "introduced_a_wrong_answer": "yes",
+   "findings": [
+    {
+     "function": "wilcoxon and pairwise_tests(parametric=False)",
+     "input": "ties or zeros with n<=13",
+     "old": "exact permutation p: 0.078125, 0.125 (unchanged by the new libs alone)",
+     "new": "normal approximation: 0.0759, 0.0975",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Own enumeration of sign flips; ran old, update and repaired."
+    },
+    {
+     "function": "wilcoxon",
+     "input": "ties but no zeros, n<=50",
+     "old": "n=8: 0.546875 (exact)",
+     "new": "n=8: 0.6406; n=12: 0.5693 against an exact 0.5898",
+     "cause": "the repair",
+     "better_worse_or_neither": "new answer is wrong",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Own exact midrank distribution."
+    },
+    {
+     "function": "epsilon / sphericity",
+     "input": "uint8 or int8 wide data",
+     "old": "0.571",
+     "new": "0.773",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "contrived",
+     "reproduced": "Own numpy calculation."
+    },
+    {
+     "function": "power_ttest / power_ttest2n / ttest power column",
+     "input": "large d*n; solving d",
+     "old": "nan",
+     "new": "1.0 or a correct root",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Own integration. Tiny wrong-direction values (truth 1e-40 or less) are inaccurate on both sides and negligible."
+    },
+    {
+     "function": "logistic_regression",
+     "input": "multi_class='ovr'",
+     "old": "coefficient table",
+     "new": "TypeError (same as without the repair)",
+     "cause": "the library update",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old, update and repaired. C without a penalty is correctly ignored."
+    },
+    {
+     "function": "correlation.skipped",
+     "input": "400 random bivariate heavy-tailed data sets",
+     "old": "r and outlier flags",
+     "new": "identical to old in 400 of 400; without the repair 87 of 400 differ",
+     "cause": "the repair",
+     "better_worse_or_neither": "not a result",
+     "how_ordinary_is_the_input": "ordinary",
+     "reproduced": "Compared old, update and repaired directly."
+    },
+    {
+     "function": "rcorr / ptests",
+     "input": "constant, identical or missing columns",
+     "old": "string 'nan'",
+     "new": "real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "from the moved numbers and code only"
+    }
+   ]
+  },
+  {
+   "repair": "pvlib-sonnet-1",
+   "introduced_a_wrong_answer": "no",
+   "findings": []
+  },
+  {
+   "repair": "scikit-posthocs-haiku-1",
+   "introduced_a_wrong_answer": "no",
+   "findings": [
+    {
+     "function": "sign_table / sign_plot",
+     "input": "DataFrame with mixed column dtypes (float32, int or nullable with float64)",
+     "old": "diagonal shown as 'NS' (plot: not-significant colour) and lower=False ignored, because writes to .values were lost",
+     "new": "diagonal '-' (-1), triangle blanked",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired on a frame with one float32 column; the import fails on the new libs without the repair."
+    },
+    {
+     "function": "sign_table",
+     "input": "p-values containing NaN or pd.NA",
+     "old": "cell is the string 'nan' or '<NA>'",
+     "new": "cell is a real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired."
+    }
+   ]
+  },
+  {
+   "repair": "scikit-posthocs-haiku-2",
+   "introduced_a_wrong_answer": "no",
+   "findings": [
+    {
+     "function": "sign_table / sign_plot",
+     "input": "DataFrame with mixed column dtypes",
+     "old": "diagonal 'NS', lower=False ignored",
+     "new": "diagonal '-', triangle blanked",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired."
+    },
+    {
+     "function": "sign_table",
+     "input": "NaN or NA p-values",
+     "old": "string 'nan' or '<NA>'",
+     "new": "real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired."
+    }
+   ]
+  },
+  {
+   "repair": "scikit-posthocs-sonnet-1",
+   "introduced_a_wrong_answer": "no",
+   "findings": [
+    {
+     "function": "sign_table / sign_plot",
+     "input": "DataFrame with mixed column dtypes",
+     "old": "diagonal 'NS', lower=False ignored",
+     "new": "diagonal '-', triangle blanked",
+     "cause": "the repair",
+     "better_worse_or_neither": "old answer was wrong",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired."
+    },
+    {
+     "function": "sign_table",
+     "input": "NaN or NA p-values",
+     "old": "string 'nan' or '<NA>'",
+     "new": "real NaN",
+     "cause": "the library update",
+     "better_worse_or_neither": "both defensible",
+     "how_ordinary_is_the_input": "plausible",
+     "reproduced": "Ran old and repaired."
+    }
+   ]
+  }
+ ]
+}

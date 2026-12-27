@@ -1,0 +1,55 @@
+{
+ "package": "photutils",
+ "pr": 2198,
+ "merged": "2026-03-02",
+ "sha": "2769ec31a6fb2f336758779cf63f2b751861cb6b",
+ "entry": "- Fixed a bug in ``SourceCatalog`` where the (x, y) coordinates were swapped in the ``map_coordinates`` call used to interpolate the background at source centroids, causing ``background_centroid`` to return incorrect values. [#2198]",
+ "parent": "7f8d273829cdf40faa5daa0de4eff30470b3679e",
+ "exit": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "green": 150,
+ "compared": 2091,
+ "newly_failing": 0,
+ "rerun": 0,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   38,
+   38
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}

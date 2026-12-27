@@ -1,0 +1,55 @@
+{
+ "package": "photutils",
+ "pr": 2384,
+ "merged": "2026-08-18",
+ "sha": "533dc94eda1a8fd2df6c555cd05ecabab954e805",
+ "entry": "- Fixed a bug where grouped fits could silently reuse a stale cached flat-model class when multiple PSF models of the same class (e.g., two different ``ImagePSF`` models) were used, producing incorrect photometry. The flat-model class cache is now stored per fitter instance. [#2384]",
+ "parent": "40ca53c54168a84e35ab51614050a3984638c45f",
+ "exit": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "green": 148,
+ "compared": 2075,
+ "newly_failing": 0,
+ "rerun": 0,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   30,
+   30
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}

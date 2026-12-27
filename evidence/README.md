@@ -64,3 +64,36 @@ The labels need care: a test can fail after a fix for reasons that have nothing 
 uv run --no-project --python 3.12 --with numpy python known_bugs.py WORK --only scikit-posthocs#99     # 2 minutes
 uv run --no-project --python 3.12 --with numpy python known_examples.py WORK2 --only pygam#404         # 30 seconds
 ```
+
+## Can an AI agent write the inputs that no test tries?
+
+25 of the 37 got past both the tests and the plugin, mostly because no test used the input that goes wrong. So AI agents (Claude Sonnet 5.6) wrote more inputs, and no expected answers. Each test hands what comes back to `keep()`, which compares it with itself. The version before the change supplies the answers, so the AI never says what's right.
+
+Each rule was committed before any input was written, and is at the top of its script. The first file each agent handed in counts, except the one in `blind/not_blind_photutils.py`, whose writer had read that unseen bugs exist.
+
+| What the agent saw | What showed | |
+|---|---|---|
+| **The package only.** Up to 150 tests spread over it, not told that anything is wrong | 5 of the 25 bugs | `blind_inputs.py`, `agent-inputs/blind*` |
+| **The package and the change.** Up to 20 tests aimed at the changed code, not told it's a fix | 22 of the 25 | `aimed_inputs.py`, `agent-inputs/aimed*` |
+
+22 is a best case. The changes shown were the fixes, and a fix points at its own bug, sometimes in a comment. The agents may also have met some of these packages' fixes in training.
+
+An agent that wrote none of the inputs judged which moved numbers are the real bug. In the second run it said 23. One of those isn't counted, because the plugin printed only a changed array size there. The other 2 are a case the plugin lists as "same numbers, another order", and one where nothing moved by more than 0.1%. Reasons for all 25 are in `agent-inputs/aimed-verdicts.json`.
+
+This way of testing isn't new. [Testora](https://arxiv.org/abs/2503.18597) and [DiffTestGen](https://arxiv.org/abs/2607.16024) do it for pull requests in general.
+
+### Aimed at the 10 AI repairs
+
+The same thing, on the repairs in `../pilot/repairs`: `aimed_repairs.py`, `agent-inputs/repairs*`. This is the fairer test, because nobody knew what it would find. A number moved in 9 of the 10. Another agent sorted the moved numbers into 41 findings: the new answer is worse in 7, the old one was wrong in 15, both are defensible in 10, and 9 aren't results. It checked most of them with its own calculation, and `repairs-verdicts.json` says how for each.
+
+The 7 are in 3 of the 10 repairs:
+
+- **lifelines.sonnet.1: patients with no date of death become deaths.** No test in lifelines shows it, before or after the repair. `lifelines_repair.py` shows it in 15 seconds. The same repair also turns survival times given as numpy day counts into nanoseconds. This agent ran out of time, but the tests don't show that either: it had made 2 small edits to other tests, and with those in, everything that passed before the update passes again.
+- **pingouin.haiku.2 and pingouin.sonnet.1: a less exact Wilcoxon p-value** on small samples with ties. The tests had shown this one, as a move from 0.2881 to 0.2858, and `wilcoxon_repair.py` shows how much it matters. On made-up ratings from 8 to 13 people the p-value moves in about 9 samples out of 10. In about 1 to 3 out of 100 it drops below 0.05 when the exact one doesn't.
+- **pingouin.haiku.2: `logistic_regression` with `C` set.** It used to ignore `C` unless you also picked a penalty. Now it silently fits a penalised model and reports the errors as if it hadn't. You could argue about this one.
+
+```
+python3 lifelines_repair.py
+uv run --no-project --python 3.12 --with numpy --with scipy==1.18.1 python wilcoxon_repair.py
+uv run --no-project --python 3.12 --with numpy python aimed_repairs.py WORK stage && uv run --no-project --python 3.12 --with numpy python aimed_repairs.py WORK grade agent-inputs/repairs
+```

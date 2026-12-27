@@ -1,0 +1,67 @@
+{
+ "package": "photutils",
+ "pr": 2388,
+ "merged": "2026-08-19",
+ "sha": "4f4d3cb865438214d5ce8cd65ee9562d537b2d5b",
+ "entry": "- Fixed a bug where the ``GaussianPSF`` and ``GaussianPRF`` bounding boxes treated a float ``theta`` value (in degrees) as radians, producing incorrect bounding-box extents for rotated models. [#2388]",
+ "parent": "6671c6a1d4b36fb6f6fb1cb70b543d553598393c",
+ "exit": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "green": 148,
+ "compared": 2073,
+ "newly_failing": 0,
+ "rerun": 2,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   30,
+   30
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [
+  "test_inputs_photutils.py::test_psf_model_evaluate_and_properties[GaussianPRF-kwargs2]",
+  "test_inputs_photutils.py::test_psf_model_evaluate_and_properties[GaussianPSF-kwargs0]"
+ ],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [
+  [
+   1.7238447798137033,
+   "test_inputs_photutils.py::test_psf_model_evaluate_and_properties[GaussianPSF-kwargs0]|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+  ],
+  [
+   1.7238447798137033,
+   "test_inputs_photutils.py::test_psf_model_evaluate_and_properties[GaussianPRF-kwargs2]|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+  ]
+ ],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}

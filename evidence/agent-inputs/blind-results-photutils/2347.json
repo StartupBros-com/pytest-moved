@@ -1,0 +1,72 @@
+{
+ "package": "photutils",
+ "pr": 2347,
+ "merged": "2026-08-07",
+ "sha": "1c45ce5715d7b88720aaed96bacb770b7fe2605e",
+ "entry": "- Fixed ``webbpsf_reader`` to swap the ``DET_YX{i}`` FITS header values when defining ``grid_xypos``. The reference ePSFs were previously swapped to the wrong detector positions for any grid whose x and y positions differ. [#2347]",
+ "parent": "5d2e5d172f861c0aef6808594fc469897a725bb5",
+ "exit": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "green": 148,
+ "compared": 2076,
+ "newly_failing": 0,
+ "rerun": 3,
+ "draws": [
+  0,
+  0
+ ],
+ "drawn": {
+  "inside": 0,
+  "small": 0,
+  "moved": 0,
+  "unjudged": 0
+ },
+ "reordered": 0,
+ "near_zero": 0,
+ "gone": 0,
+ "recount": 0,
+ "unreadable": 0,
+ "not_kept": {
+  "sampled": [
+   30,
+   30
+  ],
+  "in_long_loops": [
+   0,
+   0
+  ],
+  "shortened_asserts": [
+   0,
+   0
+  ]
+ },
+ "moved_tests": [
+  "test_inputs_photutils.py::test_gaussian_psf_fit_deriv",
+  "test_inputs_photutils.py::test_gridded_psf_model_interpolates_and_extrapolates",
+  "test_inputs_photutils.py::test_gridded_psf_model_read_webbpsf_file"
+ ],
+ "shifted_tests": [],
+ "undecided_tests": [],
+ "moved": [
+  [
+   "new",
+   "test_inputs_photutils.py::test_gridded_psf_model_interpolates_and_extrapolates|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|6"
+  ],
+  [
+   1.7446200970913481,
+   "test_inputs_photutils.py::test_gaussian_psf_fit_deriv|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|2"
+  ],
+  [
+   0.1974533859500721,
+   "test_inputs_photutils.py::test_gridded_psf_model_read_webbpsf_file|test_inputs_photutils.py: np.testing.assert_array_equal(value, value)|assert_array_equal|3"
+  ]
+ ],
+ "shifted": [],
+ "reordered_tests": [],
+ "failing_now": [],
+ "status": "ran"
+}
