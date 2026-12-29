@@ -88,12 +88,13 @@ The same thing, on the repairs in `../pilot/repairs`: `aimed_repairs.py`, `agent
 
 The 7 are in 3 of the 10 repairs:
 
-- **lifelines.sonnet.1: patients with no date of death become deaths.** No test in lifelines shows it, before or after the repair. `lifelines_repair.py` shows it in 15 seconds. The same repair also turns survival times given as numpy day counts into nanoseconds. This agent ran out of time, but the tests don't show that either: it had made 2 small edits to other tests, and with those in, everything that passed before the update passes again.
+- **lifelines.sonnet.1: patients with no date of death become deaths.** No test in lifelines shows it, before or after the repair. `lifelines_repair.py` shows it in 15 seconds. The same repair also turns survival times given as numpy day counts into nanoseconds. This agent ran out of time, but the tests don't show that either: it had made 2 small edits to other tests, and with those in, everything that passed before the update passes again. The same mistake was in a public pull request that adds pandas 3 to lifelines, from June 15 until its author fixed it on December 28, 2026, with all 89 tests of those helper functions passing. `lifelines_pull_request.py` shows both versions in about a minute. Only the author knows whether AI wrote any of it.
 - **pingouin.haiku.2 and pingouin.sonnet.1: a less exact Wilcoxon p-value** on small samples with ties. The tests had shown this one, as a move from 0.2881 to 0.2858, and `wilcoxon_repair.py` shows how much it matters. On made-up ratings from 8 to 13 people the p-value moves in about 9 samples out of 10. In about 1 to 3 out of 100 it drops below 0.05 when the exact one doesn't.
 - **pingouin.haiku.2: `logistic_regression` with `C` set.** It used to ignore `C` unless you also picked a penalty. Now it silently fits a penalised model and reports the errors as if it hadn't. You could argue about this one.
 
 ```
 python3 lifelines_repair.py
+python3 lifelines_pull_request.py
 uv run --no-project --python 3.12 --with numpy --with scipy==1.18.1 python wilcoxon_repair.py
 uv run --no-project --python 3.12 --with numpy python aimed_repairs.py WORK stage && uv run --no-project --python 3.12 --with numpy python aimed_repairs.py WORK grade agent-inputs/repairs
 ```

@@ -27,13 +27,14 @@ def sh(*cmd, **more):
     return subprocess.run([str(c) for c in cmd], check=True, capture_output=True, text=True, **more).stdout
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    tmp = pathlib.Path(tmp)
-    sh("git", "clone", "-q", "--depth", "1", "--branch", "v0.30.0", "https://github.com/CamDavidsonPilon/lifelines", tmp / "released")
-    sh("git", "clone", "-q", tmp / "released", tmp / "repaired")
-    sh("git", "-C", tmp / "repaired", "apply", DIFF)
-    for what, code, libraries in (("released, old libraries", "released", ["pandas==2.3.2", "numpy==2.3.2", "scipy==1.16.1"]),
-                                  ("released, new libraries", "released", ["pandas==3.1.2", "numpy", "scipy"]),
-                                  ("repaired by the agent, new libraries", "repaired", ["pandas==3.1.2", "numpy", "scipy"])):
-        more = [x for lib in [*libraries, "matplotlib", "autograd", "autograd-gamma", "formulaic"] for x in ("--with", lib)]
-        print(what, sh("uv", "run", "-q", "--no-project", "--python", "3.12", *more, "python", "-c", CODE, cwd=tmp / code), sep="\n", end="")
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        sh("git", "clone", "-q", "--depth", "1", "--branch", "v0.30.0", "https://github.com/CamDavidsonPilon/lifelines", tmp / "released")
+        sh("git", "clone", "-q", tmp / "released", tmp / "repaired")
+        sh("git", "-C", tmp / "repaired", "apply", DIFF)
+        for what, code, libraries in (("released, old libraries", "released", ["pandas==2.3.2", "numpy==2.3.2", "scipy==1.16.1"]),
+                                      ("released, new libraries", "released", ["pandas==3.1.2", "numpy", "scipy"]),
+                                      ("repaired by the agent, new libraries", "repaired", ["pandas==3.1.2", "numpy", "scipy"])):
+            more = [x for lib in [*libraries, "matplotlib", "autograd", "autograd-gamma", "formulaic"] for x in ("--with", lib)]
+            print(what, sh("uv", "run", "-q", "--no-project", "--python", "3.12", *more, "python", "-c", CODE, cwd=tmp / code), sep="\n", end="")

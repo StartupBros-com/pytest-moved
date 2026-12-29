@@ -30,7 +30,7 @@ You don't have to take my word for it. GitHub reruns this case on its own machin
 git clone https://github.com/StartupBros-com/pytest-moved && ./pytest-moved/demo/run.sh
 ```
 
-**Reported so far:** [the lifelines penalty](https://github.com/CamDavidsonPilon/lifelines/pull/1684#issuecomment-8058734226), [an error bar in pastas that can come out 10,000 times too small](https://github.com/pastas/pastas/issues/1420), and [wrong median survival times in lifelines](https://github.com/CamDavidsonPilon/lifelines/issues/1766).
+**Reported so far:** [the lifelines penalty](https://github.com/CamDavidsonPilon/lifelines/pull/1684#issuecomment-8058734226) (reproduced and [fixed in that pull request](https://github.com/huntermills707/lifelines/commit/7ff57b814881fe39ff13e8e698a84b41009a9f52) by its author on December 28, not merged or released yet), [an error bar in pastas that can come out 10,000 times too small](https://github.com/pastas/pastas/issues/1420), and [wrong median survival times in lifelines](https://github.com/CamDavidsonPilon/lifelines/issues/1766).
 
 ## Use it
 
